@@ -8,7 +8,16 @@ config_dir="${ED2_RUN_DIR:-${project_root}/config}"
 
 ED2_ROOT="${ED2_ROOT:-${repo_root}}"
 ED2_SIF="${ED2_SIF:-${ED2_ROOT}/containers/ed2-mpi-intel.sif}"
+ED2_MPI_DOCKER_IMAGE="${ED2_MPI_DOCKER_IMAGE:-edmodel/ed2:mpi-gnu-local}"
 ED2_INPUT_DEFAULT="${ED2_INPUT:-.ED2IN-default-mpi}"
+default_ranks=4
+if [[ "$(uname -s)" == Darwin ]] && command -v docker >/dev/null 2>&1; then
+   container_cmd=docker
+   ED2_INPUT_DEFAULT="${ED2_INPUT:-ED2IN-fla.smoke}"
+   if [[ $# -eq 0 ]]; then
+      default_ranks=1
+   fi
+fi
 
 if [[ $# -gt 0 && "${1}" =~ ^[0-9]+$ ]]; then
    ED2_MPI_RANKS="${1}"
@@ -16,10 +25,8 @@ if [[ $# -gt 0 && "${1}" =~ ^[0-9]+$ ]]; then
 elif [[ $# -gt 1 && "${!#}" =~ ^[0-9]+$ ]]; then
    ED2_MPI_RANKS="${!#}"
    set -- "${@:1:$(($# - 1))}"
-elif [[ $# -gt 0 ]]; then
-   ED2_MPI_RANKS="${ED2_MPI_RANKS:-4}"
 else
-   ED2_MPI_RANKS="${ED2_MPI_RANKS:-4}"
+   ED2_MPI_RANKS="${ED2_MPI_RANKS:-${default_ranks}}"
 fi
 
 I_MPI_PIN="${I_MPI_PIN:-0}"
@@ -35,19 +42,31 @@ if [[ ! -d "${config_dir}" ]]; then
    exit 2
 fi
 
-if [[ ! -s "${ED2_SIF}" ]]; then
-   echo "Missing MPI Apptainer image: ${ED2_SIF}" >&2
-   echo "Build it first with: ${ED2_ROOT}/scripts/build_mpi_sif.sh" >&2
-   exit 2
-fi
+config_dir="$(cd "${config_dir}" && pwd -P)"
 
-if command -v apptainer >/dev/null 2>&1; then
-   container_cmd=apptainer
-elif command -v singularity >/dev/null 2>&1; then
-   container_cmd=singularity
+if [[ "${container_cmd:-}" == docker ]]; then
+   image="${ED2_MPI_DOCKER_IMAGE}"
+   docker_mounts=(--volume "${ED2_ROOT}:${ED2_ROOT}")
+   if [[ "${config_dir}" != "${ED2_ROOT}" && "${config_dir}" != "${ED2_ROOT}/"* ]]; then
+      config_parent="$(dirname "${config_dir}")"
+      docker_mounts+=(--volume "${config_parent}:${config_parent}")
+   fi
 else
-   echo "Neither apptainer nor singularity is available in PATH." >&2
-   exit 127
+   image="${ED2_SIF}"
+   if [[ ! -s "${image}" ]]; then
+      echo "Missing MPI Apptainer image: ${image}" >&2
+      echo "Build it first with: ${ED2_ROOT}/scripts/build_mpi_sif.sh" >&2
+      exit 2
+   fi
+
+   if command -v apptainer >/dev/null 2>&1; then
+      container_cmd=apptainer
+   elif command -v singularity >/dev/null 2>&1; then
+      container_cmd=singularity
+   else
+      echo "Neither apptainer nor singularity is available in PATH." >&2
+      exit 127
+   fi
 fi
 
 prepare_output_dirs() {
@@ -154,6 +173,18 @@ used_default_run=false
 resolve_inputs "$@"
 validate_inputs
 
+if [[ "${container_cmd}" == docker ]]; then
+   if ! docker info --format '{{.ServerVersion}}' >/dev/null; then
+      echo "Start Docker and rerun this script." >&2
+      exit 1
+   fi
+   if ! docker image inspect "${image}" >/dev/null 2>&1; then
+      echo "Missing local MPI Docker image: ${image}" >&2
+      echo "From the ED2 root, build it with docker build -t ${image} -f containers/Dockerfile.mpi.gnu ." >&2
+      exit 2
+   fi
+fi
+
 export OMP_NUM_THREADS="${ED2_THREADS}"
 export APPTAINERENV_OMP_NUM_THREADS="${OMP_NUM_THREADS}"
 export SINGULARITYENV_OMP_NUM_THREADS="${OMP_NUM_THREADS}"
@@ -166,17 +197,13 @@ fi
 
 echo "ED2 root:       ${ED2_ROOT}"
 echo "Run directory:  ${config_dir}"
-echo "MPI SIF image:  ${ED2_SIF}"
+echo "MPI image:      ${image}"
 echo "Container:      ${container_cmd}"
 echo "MPI ranks:      ${ED2_MPI_RANKS}"
 echo "OMP threads:    ${OMP_NUM_THREADS}"
-echo "Intel MPI pin:  ${I_MPI_PIN}"
-echo "Stack before:   $(ulimit -s)"
 announce_run_list
 
 cd "${config_dir}"
-ulimit -s unlimited
-echo "Stack after:    $(ulimit -s)"
 
 for ed2_input in "${resolved_inputs[@]}"; do
    if [[ ! -s "${config_dir}/${ed2_input}" ]]; then
@@ -194,5 +221,13 @@ for ed2_input in "${resolved_inputs[@]}"; do
 
    prepare_output_dirs "${ed2_input}"
 
-   "${container_cmd}" exec    --bind "${ED2_ROOT}:${ED2_ROOT}"    "${ED2_SIF}"    bash -lc "cd '${config_dir}' && ulimit -s unlimited && export OMP_NUM_THREADS='${OMP_NUM_THREADS}' I_MPI_PIN='${I_MPI_PIN}' && exec mpirun -np '${ED2_MPI_RANKS}' ed2 -f '${ed2_input}'"
+   if [[ "${container_cmd}" == docker ]]; then
+      docker run --rm --ulimit stack=-1 --env OMP_NUM_THREADS \
+         "${docker_mounts[@]}" --workdir "${config_dir}" "${image}" \
+         mpirun --allow-run-as-root -np "${ED2_MPI_RANKS}" ed2 -f "${ed2_input}"
+   else
+      "${container_cmd}" exec --bind "${ED2_ROOT}:${ED2_ROOT}" "${image}" \
+         bash -lc 'cd "$1" && ulimit -s unlimited && export OMP_NUM_THREADS="$2" I_MPI_PIN="$3" && exec mpirun -np "$4" ed2 -f "$5"' \
+         bash "${config_dir}" "${OMP_NUM_THREADS}" "${I_MPI_PIN}" "${ED2_MPI_RANKS}" "${ed2_input}"
+   fi
 done

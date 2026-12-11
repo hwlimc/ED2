@@ -26,7 +26,7 @@ COPY RAPP     /ED2/RAPP
 COPY Ramspost /ED2/Ramspost
 
 WORKDIR /ED2/ED/build
-RUN ./install.sh -k ${ED2_KIND} -g -p docker.mpi.gnu
+RUN ./install.sh -k ${ED2_KIND} -g -p docker.gnu
 RUN if [ -e ed_*-opt ]; then mv ed_*-opt ed2; else mv ed_*-dbg ed2; fi
 
 ########################################################################

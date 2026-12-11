@@ -309,8 +309,8 @@ $ED_NL
    ! SFILOUT -- Path and prefix for history files.                                         !
    !---------------------------------------------------------------------------------------!
 
-   NL%FFILOUT = '../runs/spinup/analysis'
-   NL%SFILOUT = '../runs/spinup/history'
+   NL%FFILOUT = '../outputs/spinup/analysis'
+   NL%SFILOUT = '../outputs/spinup/history'
 
    !---------------------------------------------------------------------------------------!
 

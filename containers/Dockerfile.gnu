@@ -40,6 +40,7 @@ FROM ubuntu:22.04
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
+       openmpi-bin \
        libhdf5-openmpi-103 \
        libblas-dev \
        liblapack-dev \

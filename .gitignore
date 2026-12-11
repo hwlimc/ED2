@@ -187,23 +187,25 @@ ED/build/make/include.mk.*
 
 # Data
 projects/*/data/met/
+/ecmwf_tools/**/downloads/
+/ecmwf_tools/**/cache/
+__pycache__/
 
 # Runtime
-projects/*/runs/
+projects/*/runs/*
+!projects/fla/runs/spinup
+projects/fla/runs/spinup/
 
 # Logs
 *.log
 projects/*/logs/
 
 # Outputs
+/EDTS/test-outputs/
 projects/*/outputs/
 
 # Scratch
 scratch/
-*.sif
 *.tar
 
 .apptainer/
-
-
-

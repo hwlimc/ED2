@@ -1,0 +1,1998 @@
+
+• Ran git status --short --untracked-files=all -- FLAK/src | sed -n '1,80p'
+  └ ?? FLAK/src/doc/WISHLIST
+    ?? FLAK/src/doc/change_log_medvigy.txt
+    … +76 lines (ctrl + t to view transcript)
+    ?? FLAK/src/memory/fusion_fission_coms.f90
+    ?? FLAK/src/memory/grid_coms.f90
+
+• Explored
+  └ List FLAK
+
+──────────────────────────────────────────────────────────────────────────────
+
+• One detail I’m checking now is whether the Docker context has
+  a .dockerignore that would accidentally exclude the new FLAK files from
+  COPY.
+
+• Ran test -f .dockerignore; echo $?
+  └ 1
+
+• Explored
+  └ List ls -a
+    Search FLAK|Fla|ED/build|Dockerfile in .dockerignore
+
+──────────────────────────────────────────────────────────────────────────────
+
+• I’m checking available build tools before attempting a compile. If the local
+  machine lacks the Docker GNU compiler stack or OpenMPI wrappers, I’ll fall
+  back to validating the install layout and Dockerfile syntax rather than
+  forcing a partial build.
+
+• Ran which docker
+  └ /usr/local/bin/docker
+
+• Ran which mpif90
+  └ mpif90 not found
+
+• Ran which mpif90.openmpi
+  └ mpif90.openmpi not found
+
+• Ran which gfortran
+  └ /opt/homebrew/bin/gfortran
+
+• Ran which make
+  └ /usr/bin/make
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The local environment has gfortran, but not the OpenMPI wrapper used by
+  docker.gnu (mpif90.openmpi). I’m still going to run the FLAK install command
+  once; that will verify the copied install tree is wired correctly up to the
+  expected compiler boundary.
+
+• Ran ./install.sh -k E -g -p docker.gnu
+  └ make gendep
+
+    … +9 lines (ctrl + t to view transcript)
+    make[1]: *** [consts_coms.o] Error 1
+    make: *** [all] Error 2
+
+• Explored
+  └ Read include.mk.macos
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The install command reached the first compiler invocation from FLAK/build,
+  so the copied build tree is structurally valid; it stopped only because this
+  host does not have the Docker GNU OpenMPI wrapper. I’m checking whether the
+  macOS build profile is usable here before deciding the verification limit.
+
+• Ran echo ${HOMEBREW_PREFIX:-unset}
+  └ unset
+
+• Ran which gmake
+  └ /opt/homebrew/bin/gmake
+
+• Ran which gfortran-15
+  └ gfortran-15 not found
+
+• Ran which gcc-15
+  └ gcc-15 not found
+
+• Ran test -d /opt/homebrew/include; echo $?
+  └ 0
+
+• Ran test -f /opt/homebrew/include/hdf5.mod; echo $?
+  └ 1
+
+• Explored
+  └ Search bin-* in FLAK
+    Search *.mk in FLAK
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The failed local install created an ignored FLAK/build/bin-opt-E scratch
+  directory. I’m removing that scratch output so the repo doesn’t keep
+  generated files from the verification attempt.
+
+✔ You approved codex to always run commands that start with rm -rf FLAK/build/
+  bin-opt-E
+
+• Ran rm -rf FLAK/build/bin-opt-E
+  └ (no output)
+
+──────────────────────────────────────────────────────────────────────────────
+
+• Scratch build output is removed. I’m doing the final static checks now: FLAK
+  install files, Dockerfile references, and remaining name mismatches.
+
+• Ran test -x FLAK/build/install.sh; echo $?
+  └ 0
+
+• Explored
+  └ Search bin-* in FLAK
+    Search ED2IN-* in run
+    Search FLAK/build|FLAK/src|flak in Dockerfile.gnu
+    List FLAK
+    Search \bFla\b|Fla_|Fla-|/Fla in FLAK
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The static checks passed: no old Fla text paths remain outside binary data,
+  FLAK/build/install.sh is executable, and both Dockerfiles now build/copy
+  flak. I’m checking whether Docker has a lightweight syntax-check mode
+  available without doing a full build.
+
+• Ran docker --version
+  └ Docker version 29.3.1, build c2be9cc
+
+• Ran docker buildx build --help | rg -- '--check'
+  └       --check                         Shorthand for "--call=check"
+
+• Ran docker build --help | rg -- '--check'
+  └       --check                         Shorthand for "--call=check"
+
+──────────────────────────────────────────────────────────────────────────────
+
+• Docker supports --check, so I’m running that on both Dockerfiles. This
+  validates Dockerfile syntax and build checks without installing packages or
+  compiling the model.
+
+• Ran docker build --check -f Dockerfile.intel .
+  └ ERROR: permission denied while trying to connect to the docker API at
+    unix:///Users/hyli0001/.docker/run/docker.sock
+
+• Ran docker build --check -f Dockerfile.gnu .
+  └ ERROR: permission denied while trying to connect to the docker API at
+    unix:///Users/hyli0001/.docker/run/docker.sock
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The Docker syntax check needs access to the local Docker socket, which the
+  sandbox blocks. I’m rerunning the same non-building checks with approval.
+
+• Running docker build --check -f Dockerfile.gnu .
+
+✔ You approved codex to always run commands that start with docker build
+  --check
+
+✔ You approved codex to always run commands that start with docker build
+  --check
+
+• Ran docker build --check -f Dockerfile.gnu .
+  └ #0 building with "desktop-linux" instance using docker driver
+
+    … +15 lines (ctrl + t to view transcript)
+    #4 DONE 0.0s
+    Check complete, no warnings found.
+
+• Ran docker build --check -f Dockerfile.intel .
+  └ #0 building with "desktop-linux" instance using docker driver
+
+    … +34 lines (ctrl + t to view transcript)
+    build
+    --------------------
+
+──────────────────────────────────────────────────────────────────────────────
+
+• Dockerfile.gnu passed Docker’s check. Dockerfile.intel hit the existing
+  Intel-image platform warning on this arm64 host, so I’m rerunning that check
+  with --platform linux/amd64, which matches the Intel Dockerfile’s documented
+  target.
+
+• Ran docker build --check --platform linux/amd64 -f Dockerfile.intel .
+  └ #0 building with "desktop-linux" instance using docker driver
+
+    … +25 lines (ctrl + t to view transcript)
+    build
+    --------------------
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The plain docker build --check path still reports the host platform for the
+  Intel base image. I’m trying the buildx check form once, because it handles
+  platform selection more explicitly.
+
+✔ You approved codex to always run commands that start with docker buildx
+  build --check --platform linux/amd64 -f Dockerfile.intel .
+
+• Ran docker buildx build --check --platform linux/amd64 -f Dockerfile.intel .
+  └ #0 building with "desktop-linux" instance using docker driver
+
+    … +28 lines (ctrl + t to view transcript)
+    build
+    --------------------
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The Intel Dockerfile is already x86-only, and Docker’s check is flagging
+  that on this arm64 host. I’m making that platform explicit in
+  Dockerfile.intel for both build and runtime stages so the FLAK-enabled Intel
+  image does not accidentally mix an amd64 compiler stage with an arm64
+  runtime stage.
+
+• Edited Dockerfile.intel (+3 -2)
+     3  # --------------------------------------------------------------------
+        --
+     4 -FROM intel/oneapi-hpckit:2023.1.0-devel-ubuntu22.04 AS build
+     4 +ARG INTEL_IMAGE_PLATFORM=linux/amd64
+     5 +FROM --platform=${INTEL_IMAGE_PLATFORM} intel/oneapi-hpckit:2023.1.0-d
+        evel-ubuntu22.04 AS build
+     6
+       ⋮
+    47  # --------------------------------------------------------------------
+        --
+    47 -FROM ubuntu:22.04
+    48 +FROM --platform=${INTEL_IMAGE_PLATFORM} ubuntu:22.04
+    49
+
+──────────────────────────────────────────────────────────────────────────────
+
+• I’m rerunning the Docker checks after the Intel platform fix.
+
+• Ran docker build --check -f Dockerfile.gnu .
+  └ #0 building with "desktop-linux" instance using docker driver
+
+    … +9 lines (ctrl + t to view transcript)
+    #3 DONE 0.0s
+    Check complete, no warnings found.
+
+• Ran docker build --check -f Dockerfile.intel .
+  └ #0 building with "desktop-linux" instance using docker driver
+
+    … +12 lines (ctrl + t to view transcript)
+    #4 DONE 0.0s
+    Check complete, no warnings found.
+
+──────────────────────────────────────────────────────────────────────────────
+
+• Both Dockerfiles pass Docker’s non-building check now. I’m collecting the
+  final status and diff summary, then I’ll give you the exact verification
+  result.
+
+• Ran git diff -- .gitignore Dockerfile.gnu Dockerfile.intel | sed -n '1,240p'
+  └ diff --git a/.gitignore b/.gitignore
+    index 5ca2eb6a..cef093d9 100644
+    … +137 lines (ctrl + t to view transcript)
+
+     CMD ["/usr/bin/ed2"]
+
+• Ran git diff -- FLAK/run/ED2IN-FLAK FLAK/run/ED2IN-FLAK.smoke | sed -n
+  │ '1,220p'
+  └ diff --git a/FLAK/run/ED2IN-FLAK b/FLAK/run/ED2IN-FLAK
+    index 7d7ba8f6..b322aea2 100644
+    … +63 lines (ctrl + t to view transcript)
+    ------------------!
+
+
+• Explored
+  └ Search bin-* in FLAK
+    List FLAK
+
+• Ran git status --short -- .gitignore Dockerfile.gnu Dockerfile.intel FLAK/
+  │ build FLAK/src FLAK/Template FLAK/run/ED2IN-FLAK FLAK/run/
+  │ ED2IN-FLAK.smoke | sed -n '1,220p'
+  └  M .gitignore
+     M Dockerfile.gnu
+    … +4 lines (ctrl + t to view transcript)
+    ?? FLAK/build/
+    ?? FLAK/src/
+
+• Explored
+  └ Search \bFla\b|Fla_|Fla-|/Fla in FLAK
+
+──────────────────────────────────────────────────────────────────────────────
+
+• One incidental capitalization change in a namelist comment showed up in the
+  diff. I’m restoring that so the run-file edits are limited to the FLAK
+  naming and output paths.
+
+• Edited 2 files (+2 -2)
+  └ FLAK/run/ED2IN-FLAK (+1 -1)
+    248     !-----------------------------------------------------------------
+         ----------------------!
+    249 -   ! ATTACH_METADATA -- flag for attaching metadata to HDF datasets.
+          Attaching metadata   !
+    249 +   ! ATTACH_METADATA -- Flag for attaching metadata to HDF datasets.
+          Attaching metadata   !
+    250     !                    will aid new users in quickly identifying dat
+         aset descriptions but !
+
+  └ FLAK/run/ED2IN-FLAK.smoke (+1 -1)
+    248     !-----------------------------------------------------------------
+         ----------------------!
+    249 -   ! ATTACH_METADATA -- flag for attaching metadata to HDF datasets.
+          Attaching metadata   !
+    249 +   ! ATTACH_METADATA -- Flag for attaching metadata to HDF datasets.
+          Attaching metadata   !
+    250     !                    will aid new users in quickly identifying dat
+         aset descriptions but !
+
+• Explored
+  └ Search FLAK[a-z]|[a-z]FLAK|\bFla\b|Fla_|Fla-|/Fla in FLAK
+
+• Ran git diff -- FLAK/run/ED2IN-FLAK FLAK/run/ED2IN-FLAK.smoke | sed -n
+  │ '1,160p'
+  └ diff --git a/FLAK/run/ED2IN-FLAK b/FLAK/run/ED2IN-FLAK
+    index 7d7ba8f6..fa7e14fb 100644
+    … +45 lines (ctrl + t to view transcript)
+    ------------------!
+
+
+• Explored
+  └ Search bin-* in FLAK
+
+• Updated Plan
+  └ ✔ Rename Fla to FLAK and update run naming
+    ✔ Copy ED build/source structure into FLAK
+    ✔ Update Dockerfiles and ignore rules for FLAK
+    □ Run build or static verification
+
+──────────────────────────────────────────────────────────────────────────────
+
+• Verification is complete: both Dockerfiles pass docker build --check; the
+  only actual compile attempt stopped at the first compiler command because
+  this host lacks mpif90.openmpi, not because of the FLAK layout.
+
+• Updated Plan
+  └ ✔ Rename Fla to FLAK and update run naming
+    ✔ Copy ED build/source structure into FLAK
+    ✔ Update Dockerfiles and ignore rules for FLAK
+    ✔ Run build or static verification
+
+──────────────────────────────────────────────────────────────────────────────
+
+• Implemented.
+
+  Changes made:
+
+  - Renamed Fla to FLAK, including run files like ED2IN-FLAK and ED2IN-
+    FLAK.smoke.
+
+  - Updated FLAK namelist output paths to outputs/FLAK....
+  - Added ED-style build, src, and Template structure under FLAK.
+  - Updated Dockerfile.gnu and Dockerfile.intel so Docker builds FLAK and
+    installs /usr/bin/flak alongside /usr/bin/ed2.
+
+  - Added FLAK build-output ignore rules in .gitignore.
+  - Made the Intel Dockerfile explicitly linux/amd64, matching its x86-only
+    base image.
+
+  Verification:
+
+  - docker build --check -f Dockerfile.gnu . passed with no warnings.
+  - docker build --check -f Dockerfile.intel . passed with no warnings.
+  - FLAK/build/install.sh starts correctly, but a full local compile could not
+    complete on this host because mpif90.openmpi is not installed.
+
+─ Worked for 7m 31s ──────────────────────────────────────────────────────────
+
+
+› Do I need to keep other ED versions to be intalled in Docker?
+
+
+• No, not if the Docker image is meant to install/run FLAK only.
+
+  Since FLAK now has its own build/ and src/ tree, Docker can compile from:
+
+  WORKDIR /ED2/FLAK/build
+  RUN ./install.sh -k ${ED2_KIND} -g -p docker.gnu
+
+  It does not need to also build ED unless you want /usr/bin/ed2 in the same
+  image for comparison or backwards compatibility.
+
+  So the clean FLAK-only Docker setup would:
+
+  - copy only FLAK/build and FLAK/src
+  - build only FLAK
+  - copy only /usr/bin/flak
+  - set:
+
+  CMD ["/usr/bin/flak"]
+
+  BRAMS, ED, EDR, RAPP, and Ramspost are not needed for the FLAK offline ED-
+  style build unless you specifically want them present in the Docker image.
+
+
+› in dockerfile, # copy the source only, this prevents a full rebuild in case
+  of changes to Dockerfile or non source files
+  COPY BRAMS    /ED2/BRAMS
+  COPY ED       /ED2/ED
+  COPY EDR      /ED2/EDR
+  COPY FLAK/build /ED2/FLAK/build
+  COPY FLAK/src   /ED2/FLAK/src
+  COPY RAPP     /ED2/RAPP
+  COPY Ramspost /ED2/Ramspost
+
+  WORKDIR /ED2/ED/build
+  RUN ./install.sh -k ${ED2_KIND} -g -p docker.gnu
+  RUN if [ -e ed_*-opt ]; then mv ed_*-opt ed2; else mv ed_*-dbg ed2; fi
+
+  WORKDIR /ED2/FLAK/build
+  RUN ./install.sh -k ${ED2_KIND} -g -p docker.gnu
+  RUN if [ -e ed_*-opt ]; then mv ed_*-opt flak; else mv ed_*-dbg ed2-flak;
+  fi
+
+
+• I’ll simplify the Dockerfiles to build/install FLAK only and keep the binary
+  name consistent as flak in both opt and dbg cases.
+
+• Explored
+  └ Read Dockerfile.gnu, Dockerfile.intel
+
+• Ran git status --short -- Dockerfile.gnu Dockerfile.intel
+  └  M Dockerfile.gnu
+     M Dockerfile.intel
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The pasted GNU block has one real bug: debug builds rename the FLAK
+  executable to ed2-flak, but the runtime stage copies flak, so a debug Docker
+  build would fail. I’m fixing that and removing the ED build/copy from both
+  Dockerfiles.
+
+• Edited 2 files (+7 -27)
+  └ Dockerfile.gnu (+4 -14)
+     1  # --------------------------------------------------------------------
+        --
+     2 -# Build ED2 model
+     2 +# Build FLAK model
+     3  # --------------------------------------------------------------------
+        --
+       ⋮
+    25  # copy the source only, this prevents a full rebuild in case of change
+        s to Dockerfile or non source files
+    26 -COPY BRAMS    /ED2/BRAMS
+    27 -COPY ED       /ED2/ED
+    28 -COPY EDR      /ED2/EDR
+    26  COPY FLAK/build /ED2/FLAK/build
+    27  COPY FLAK/src   /ED2/FLAK/src
+    31 -COPY RAPP     /ED2/RAPP
+    32 -COPY Ramspost /ED2/Ramspost
+    33 -
+    34 -WORKDIR /ED2/ED/build
+    35 -RUN ./install.sh -k ${ED2_KIND} -g -p docker.gnu
+    36 -RUN if [ -e ed_*-opt ]; then mv ed_*-opt ed2; else mv ed_*-dbg ed2; fi
+    28
+       ⋮
+    30  RUN ./install.sh -k ${ED2_KIND} -g -p docker.gnu
+    40 -RUN if [ -e ed_*-opt ]; then mv ed_*-opt flak; else mv ed_*-dbg ed2-fl
+        ak; fi
+    31 +RUN if [ -e ed_*-opt ]; then mv ed_*-opt flak; else mv ed_*-dbg flak;
+        fi
+    32
+       ⋮
+    35  # --------------------------------------------------------------------
+        --
+    45 -# Minimal image with just ED2 model
+    36 +# Minimal image with just FLAK model
+    37  # --------------------------------------------------------------------
+        --
+       ⋮
+    48  WORKDIR /data
+    58 -COPY --from=build /ED2/ED/build/ed2 /usr/bin
+    49  COPY --from=build /ED2/FLAK/build/flak /usr/bin
+    50
+    61 -CMD ["/usr/bin/ed2"]
+    51 +CMD ["/usr/bin/flak"]
+
+  └ Dockerfile.intel (+3 -13)
+     1  # --------------------------------------------------------------------
+        --
+     2 -# Build ED2 model
+     2 +# Build FLAK model
+     3  # --------------------------------------------------------------------
+        --
+       ⋮
+    26  # copy the source only, this prevents a full rebuild in case of change
+        s to Dockerfile or non source files
+    27 -COPY BRAMS    /ED2/BRAMS
+    28 -COPY ED       /ED2/ED
+    29 -COPY EDR      /ED2/EDR
+    27  COPY FLAK/build /ED2/FLAK/build
+    28  COPY FLAK/src   /ED2/FLAK/src
+    32 -COPY RAPP     /ED2/RAPP
+    33 -COPY Ramspost /ED2/Ramspost
+    34 -
+    35 -WORKDIR /ED2/ED/build
+    36 -RUN ./install.sh -k ${ED2_KIND} -g -p docker.intel
+    37 -RUN if [ -e ed_*-opt ]; then mv ed_*-opt ed2; else mv ed_*-dbg ed2; fi
+    29
+       ⋮
+    36  # --------------------------------------------------------------------
+        --
+    46 -# Minimal image with just ED2 model
+    37 +# Minimal image with just FLAK model
+    38  # --------------------------------------------------------------------
+        --
+       ⋮
+    41  WORKDIR /data
+    51 -COPY --from=build /ED2/ED/build/ed2 /usr/bin
+    42  COPY --from=build /ED2/FLAK/build/flak /usr/bin
+    43
+    54 -CMD ["/usr/bin/ed2"]
+    44 +CMD ["/usr/bin/flak"]
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The Dockerfiles are now FLAK-only. I’m rerunning the Dockerfile checks to
+  make sure the simplified files still validate.
+
+• Ran docker build --check -f Dockerfile.intel .
+  └ #0 building with "desktop-linux" instance using docker driver
+
+    … +15 lines (ctrl + t to view transcript)
+    #5 DONE 0.0s
+    Check complete, no warnings found.
+
+• Ran docker build --check -f Dockerfile.gnu .
+  └ #0 building with "desktop-linux" instance using docker driver
+
+    … +12 lines (ctrl + t to view transcript)
+    #4 DONE 0.0s
+    Check complete, no warnings found.
+
+──────────────────────────────────────────────────────────────────────────────
+
+• Both simplified Dockerfiles pass Docker’s check. I’m taking one final look
+  at the relevant diff so the final answer can be exact.
+
+• Explored
+  └ Read Dockerfile.gnu
+
+• Ran git diff -- Dockerfile.gnu Dockerfile.intel | sed -n '1,220p'
+  └ diff --git a/Dockerfile.gnu b/Dockerfile.gnu
+    index 396eccd8..f7026232 100644
+    … +90 lines (ctrl + t to view transcript)
+    -CMD ["/usr/bin/ed2"]
+    +CMD ["/usr/bin/flak"]
+
+• Explored
+  └ Read Dockerfile.intel
+
+──────────────────────────────────────────────────────────────────────────────
+
+• Yes, that block should be FLAK-only. I updated both Dockerfiles accordingly.
+
+  Key fixes:
+
+  - Removed COPY BRAMS, COPY ED, COPY EDR, COPY RAPP, COPY Ramspost.
+  - Removed the /ED2/ED/build install step.
+  - Build only from /ED2/FLAK/build.
+  - Always rename the executable to flak, including debug builds.
+  - Runtime image copies only /ED2/FLAK/build/flak.
+  - CMD is now ["/usr/bin/flak"].
+
+  The important corrected part is:
+
+  COPY FLAK/build /ED2/FLAK/build
+  COPY FLAK/src   /ED2/FLAK/src
+
+  WORKDIR /ED2/FLAK/build
+  RUN ./install.sh -k ${ED2_KIND} -g -p docker.gnu
+  RUN if [ -e ed_*-opt ]; then mv ed_*-opt flak; else mv ed_*-dbg flak; fi
+
+  I also verified:
+
+  - docker build --check -f Dockerfile.gnu . passes.
+  - docker build --check -f Dockerfile.intel . passes.
+
+──────────────────────────────────────────────────────────────────────────────
+
+
+› Dockerfile.flak.gnu Dockerfile.flak.intel would be better, and binaryname
+  sould be ed2-fla, rather than fla
+
+
+• I’ll split the FLAK Docker setup into dedicated files and put the original
+  Dockerfile.gnu / Dockerfile.intel back to ED2-only behavior. I’ll also
+  rename the FLAK executable inside the image to ed2-fla.
+
+• Explored
+  └ Read Dockerfile.intel, Dockerfile.gnu
+
+• Ran git show HEAD:Dockerfile.gnu | sed -n '1,120p'
+  └ # ----------------------------------------------------------------------
+    # Build ED2 model
+    … +50 lines (ctrl + t to view transcript)
+
+    CMD ["/usr/bin/ed2"]
+
+• Ran git show HEAD:Dockerfile.intel | sed -n '1,120p'
+  └ # ----------------------------------------------------------------------
+    # Build ED2 model
+    … +42 lines (ctrl + t to view transcript)
+
+    CMD ["/usr/bin/ed2"]
+
+• Explored
+  └ List Dockerfile*
+
+──────────────────────────────────────────────────────────────────────────────
+
+• I’m creating the two dedicated FLAK Dockerfiles now, with /usr/bin/ed2-fla
+  as the installed binary and default command. I’m also restoring the original
+  ED2 Dockerfiles so the normal ED image path stays unchanged.
+
+• Edited 4 files (+119 -19)
+  └ Dockerfile.flak.gnu (+51 -0)
+     1 +# --------------------------------------------------------------------
+        --
+     2 +# Build FLAK model
+     3 +# --------------------------------------------------------------------
+        --
+     4 +FROM ubuntu:22.04 AS build
+     5 +
+     6 +# Some variables that can be used to set control the docker build
+     7 +ARG ED2_KIND=E
+     8 +
+     9 +# environment variables controlling the build
+    10 +ENV FC_TYPE=GNU \
+    11 +    ED2_KIND=${ED2_KIND} \
+    12 +    TZ=America/Chicago \
+    13 +    DEBIAN_FRONTEND=noninteractive
+    14 +
+    15 +# install dependencies
+    16 +RUN apt-get update \
+    17 +    && apt-get install -y --no-install-recommends \
+    18 +       build-essential \
+    19 +       gfortran \
+    20 +       libhdf5-openmpi-dev \
+    21 +       libblas-dev \
+    22 +       liblapack-dev \
+    23 +    && rm -rf /var/lib/apt/lists/*
+    24 +
+    25 +# copy the source only, this prevents a full rebuild in case of change
+        s to Dockerfile or non source files
+    26 +COPY FLAK/build /ED2/FLAK/build
+    27 +COPY FLAK/src   /ED2/FLAK/src
+    28 +
+    29 +WORKDIR /ED2/FLAK/build
+    30 +RUN ./install.sh -k ${ED2_KIND} -g -p docker.gnu
+    31 +RUN if [ -e ed_*-opt ]; then mv ed_*-opt ed2-fla; else mv ed_*-dbg ed2
+        -fla; fi
+    32 +
+    33 +######################################################################
+        ##
+    34 +
+    35 +# --------------------------------------------------------------------
+        --
+    36 +# Minimal image with just FLAK model
+    37 +# --------------------------------------------------------------------
+        --
+    38 +FROM ubuntu:22.04
+    39 +
+    40 +RUN apt-get update \
+    41 +    && apt-get install -y --no-install-recommends \
+    42 +       libhdf5-openmpi-103 \
+    43 +       libblas-dev \
+    44 +       liblapack-dev \
+    45 +       libgomp1 \
+    46 +    && rm -rf /var/lib/apt/lists/*
+    47 +
+    48 +WORKDIR /data
+    49 +COPY --from=build /ED2/FLAK/build/ed2-fla /usr/bin
+    50 +
+    51 +CMD ["/usr/bin/ed2-fla"]
+
+  └ Dockerfile.flak.intel (+44 -0)
+     1 +# --------------------------------------------------------------------
+        --
+     2 +# Build FLAK model
+     3 +# --------------------------------------------------------------------
+        --
+     4 +ARG INTEL_IMAGE_PLATFORM=linux/amd64
+     5 +FROM --platform=${INTEL_IMAGE_PLATFORM} intel/oneapi-hpckit:2023.1.0-d
+        evel-ubuntu22.04 AS build
+     6 +
+     7 +# Some variables that can be used to set control the docker build
+     8 +ARG ED2_KIND=E
+     9 +
+    10 +# environment variables controlling the build
+    11 +ENV ED2_KIND=${ED2_KIND}
+    12 +
+    13 +# compile HDF5 with intel
+    14 +RUN wget -q https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.10/h
+        df5-1.10.9/src/CMake-hdf5-1.10.9.tar.gz && \
+    15 +    tar xf CMake-hdf5-1.10.9.tar.gz && \
+    16 +    cd CMake-hdf5-1.10.9 && \
+    17 +    sed -e  's/^#*\(.*BUILD_FORTRAN:BOOL=ON.*\)/\1/' \
+    18 +        -e  's/^#*\(.*BUILD_FORTRAN:BOOL=OFF.*\)/#\1/' \
+    19 +        -e  's/^#*\(.*intel.cmake.*\)/\1/' \
+    20 +        -i HDF5options.cmake && \
+    21 +    ctest -S HDF5config.cmake,BUILD_GENERATOR=Unix,INSTALLDIR=/opt/hdf
+        5 -C Release -V -O hdf5.log && \
+    22 +    ./HDF5-1.10.9-Linux.sh --skip-license --exclude-subdir --prefix=/o
+        pt && \
+    23 +    cd && \
+    24 +    rm -rf CMake-hdf5-1.10.9.tar.gz CMake-hdf5-1.10.9
+    25 +
+    26 +# copy the source only, this prevents a full rebuild in case of change
+        s to Dockerfile or non source files
+    27 +COPY FLAK/build /ED2/FLAK/build
+    28 +COPY FLAK/src   /ED2/FLAK/src
+    29 +
+    30 +WORKDIR /ED2/FLAK/build
+    31 +RUN ./install.sh -k ${ED2_KIND} -g -p docker.intel
+    32 +RUN if [ -e ed_*-opt ]; then mv ed_*-opt ed2-fla; else mv ed_*-dbg ed2
+        -fla; fi
+    33 +
+    34 +######################################################################
+        ##
+    35 +
+    36 +# --------------------------------------------------------------------
+        --
+    37 +# Minimal image with just FLAK model
+    38 +# --------------------------------------------------------------------
+        --
+    39 +FROM --platform=${INTEL_IMAGE_PLATFORM} ubuntu:22.04
+    40 +
+    41 +WORKDIR /data
+    42 +COPY --from=build /ED2/FLAK/build/ed2-fla /usr/bin
+    43 +
+    44 +CMD ["/usr/bin/ed2-fla"]
+
+  └ Dockerfile.gnu (+11 -8)
+     1  # --------------------------------------------------------------------
+        --
+     2 -# Build FLAK model
+     2 +# Build ED2 model
+     3  # --------------------------------------------------------------------
+        --
+       ⋮
+    25  # copy the source only, this prevents a full rebuild in case of change
+        s to Dockerfile or non source files
+    26 -COPY FLAK/build /ED2/FLAK/build
+    27 -COPY FLAK/src   /ED2/FLAK/src
+    26 +COPY BRAMS    /ED2/BRAMS
+    27 +COPY ED       /ED2/ED
+    28 +COPY EDR      /ED2/EDR
+    29 +COPY RAPP     /ED2/RAPP
+    30 +COPY Ramspost /ED2/Ramspost
+    31
+    29 -WORKDIR /ED2/FLAK/build
+    32 +WORKDIR /ED2/ED/build
+    33  RUN ./install.sh -k ${ED2_KIND} -g -p docker.gnu
+    31 -RUN if [ -e ed_*-opt ]; then mv ed_*-opt flak; else mv ed_*-dbg flak;
+        fi
+    34 +RUN if [ -e ed_*-opt ]; then mv ed_*-opt ed2; else mv ed_*-dbg ed2; fi
+    35
+       ⋮
+    38  # --------------------------------------------------------------------
+        --
+    36 -# Minimal image with just FLAK model
+    39 +# Minimal image with just ED2 model
+    40  # --------------------------------------------------------------------
+        --
+       ⋮
+    51  WORKDIR /data
+    49 -COPY --from=build /ED2/FLAK/build/flak /usr/bin
+    52 +COPY --from=build /ED2/ED/build/ed2 /usr/bin
+    53
+    51 -CMD ["/usr/bin/flak"]
+    54 +CMD ["/usr/bin/ed2"]
+
+  └ Dockerfile.intel (+13 -11)
+     1  # --------------------------------------------------------------------
+        --
+     2 -# Build FLAK model
+     2 +# Build ED2 model
+     3  # --------------------------------------------------------------------
+        --
+     4 -ARG INTEL_IMAGE_PLATFORM=linux/amd64
+     5 -FROM --platform=${INTEL_IMAGE_PLATFORM} intel/oneapi-hpckit:2023.1.0-d
+        evel-ubuntu22.04 AS build
+     4 +FROM intel/oneapi-hpckit:2023.1.0-devel-ubuntu22.04 AS build
+     5
+       ⋮
+    25  # copy the source only, this prevents a full rebuild in case of change
+        s to Dockerfile or non source files
+    27 -COPY FLAK/build /ED2/FLAK/build
+    28 -COPY FLAK/src   /ED2/FLAK/src
+    26 +COPY BRAMS    /ED2/BRAMS
+    27 +COPY ED       /ED2/ED
+    28 +COPY EDR      /ED2/EDR
+    29 +COPY RAPP     /ED2/RAPP
+    30 +COPY Ramspost /ED2/Ramspost
+    31
+    30 -WORKDIR /ED2/FLAK/build
+    32 +WORKDIR /ED2/ED/build
+    33  RUN ./install.sh -k ${ED2_KIND} -g -p docker.intel
+    32 -RUN if [ -e ed_*-opt ]; then mv ed_*-opt flak; else mv ed_*-dbg flak;
+        fi
+    34 +RUN if [ -e ed_*-opt ]; then mv ed_*-opt ed2; else mv ed_*-dbg ed2; fi
+    35
+       ⋮
+    38  # --------------------------------------------------------------------
+        --
+    37 -# Minimal image with just FLAK model
+    39 +# Minimal image with just ED2 model
+    40  # --------------------------------------------------------------------
+        --
+    39 -FROM --platform=${INTEL_IMAGE_PLATFORM} ubuntu:22.04
+    41 +FROM ubuntu:22.04
+    42
+    43  WORKDIR /data
+    42 -COPY --from=build /ED2/FLAK/build/flak /usr/bin
+    44 +COPY --from=build /ED2/ED/build/ed2 /usr/bin
+    45
+    44 -CMD ["/usr/bin/flak"]
+    46 +CMD ["/usr/bin/ed2"]
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The dedicated FLAK Dockerfiles are added and the default ED2 Dockerfiles are
+  back to their original role. I’m checking the diffs and running Docker’s
+  non-building validation on the new FLAK files.
+
+• Ran git diff -- Dockerfile.gnu Dockerfile.intel Dockerfile.flak.gnu
+  │ Dockerfile.flak.intel | sed -n '1,260p'
+  └ (no output)
+
+• Explored
+  └ Search flak|ed2-fla|/usr/bin in Dockerfile.flak.gnu
+
+• Ran docker build --check -f Dockerfile.flak.gnu .
+  └ #0 building with "desktop-linux" instance using docker driver
+
+    … +10 lines (ctrl + t to view transcript)
+    #3 DONE 0.0s
+    Check complete, no warnings found.
+
+• Ran docker build --check -f Dockerfile.flak.intel .
+  └ #0 building with "desktop-linux" instance using docker driver
+
+    … +15 lines (ctrl + t to view transcript)
+    #4 DONE 0.0s
+    Check complete, no warnings found.
+
+• Explored
+  └ Read Dockerfile.flak.gnu
+
+• Ran git diff -- Dockerfile.gnu Dockerfile.intel
+  └ (no output)
+
+• Ran git status --short -- Dockerfile.gnu Dockerfile.intel
+  │ Dockerfile.flak.gnu Dockerfile.flak.intel
+  └ ?? Dockerfile.flak.gnu
+    ?? Dockerfile.flak.intel
+
+• Explored
+  └ Read Dockerfile.flak.intel
+
+──────────────────────────────────────────────────────────────────────────────
+
+• Done.
+
+  I added dedicated FLAK Dockerfiles:
+
+  - Dockerfile.flak.gnu
+  - Dockerfile.flak.intel
+
+  Both now build only FLAK/build + FLAK/src, rename the compiled executable to
+  ed2-fla, copy it to /usr/bin/ed2-fla, and use:
+
+  CMD ["/usr/bin/ed2-fla"]
+
+  I also restored the original Dockerfile.gnu and Dockerfile.intel to ED2-only
+  behavior.
+
+  Verification passed:
+
+  - docker build --check -f Dockerfile.flak.gnu .
+  - docker build --check -f Dockerfile.flak.intel .
+
+─ Worked for 1m 18s ──────────────────────────────────────────────────────────
+
+
+› I am going to work in HPC using git. I guess, separating input and output
+  files and folders from FLAK folder would be beneficial? or git only within
+  FLAK and pull out input and outputs to outside of FLAK?
+
+
+• Yes. For HPC work, separate code/config from large input/output data.
+
+  Best setup:
+
+  ED2/                     # Git repo root
+    FLAK/
+      src/                 # tracked
+      build/               # tracked scripts/makefiles only
+      Template/            # tracked
+      run/
+        ED2IN-FLAK         # tracked template/config
+        ED2IN-FLAK.smoke   # tracked template/config
+        README.md          # tracked, documents data locations
+
+  /project/data/FLAK/      # not git
+    met/
+    veg_oge/
+    ed_inputs/
+
+  /scratch/$USER/FLAK/     # not git
+    runs/run_001/
+    outputs/
+
+  I would not make Git “only within FLAK” unless you intend FLAK to become a
+  fully independent repository. Since Dockerfiles, .gitignore, and root-level
+  context matter, one Git repo at the ED2 root is cleaner.
+
+  What I would track:
+
+  - FLAK/src
+  - FLAK/build
+  - FLAK/Template
+  - small run namelists like ED2IN-FLAK
+  - scripts to stage/run jobs on HPC
+  - README or manifest listing required input datasets
+
+  What I would not track:
+
+  - FLAK/run/outputs/**
+  - large .h5 meteorology files
+  - generated history/analysis files
+  - scratch build artifacts
+
+  For inputs, either:
+
+  - keep them outside Git in /project, /work, or shared HPC storage, and point
+    namelists there; or
+
+  - use symlinks from FLAK/run/met -> /project/data/FLAK/met if ED2 expects
+    relative paths.
+
+  For reproducibility, track a small manifest instead of the data:
+
+  data_manifest.txt
+  met/BORSOU_MET_2011JAN.h5  sha256:...
+  veg_oge/OGE2_60N000E.h5    sha256:...
+
+  Git LFS is only worth it if the HPC system supports it well and the input
+  data are stable. For ED/FLAK outputs, I would avoid Git LFS too. Outputs
+  belong in scratch/project storage, not version control.
+
+
+› what is this for? /scratch/$USER/FLAK/     # not git
+      runs/run_001/
+      outputs/
+
+
+• That is the HPC runtime workspace, separate from Git.
+
+  The idea is:
+
+  /scratch/$USER/FLAK/
+    runs/run_001/
+    outputs/
+
+  is where each actual model run happens and writes files. It is not version
+  controlled because ED2/FLAK outputs can be huge and frequently regenerated.
+
+  Typical roles:
+
+  ED2/FLAK/                  # Git repo: source code, build files, templates
+  /project/data/FLAK/        # shared read-only or stable input data
+  /scratch/$USER/FLAK/       # temporary fast disk for active simulations
+
+  For example, for one job you might stage:
+
+  /scratch/$USER/FLAK/runs/run_001/
+    ED2IN
+    met -> /project/data/FLAK/met
+    veg_oge -> /project/data/FLAK/veg_oge
+    ed_inputs -> /project/data/FLAK/ed_inputs
+    outputs/
+
+  Then run:
+
+  cd /scratch/$USER/FLAK/runs/run_001
+  /path/to/ed2-fla -f ED2IN
+
+  Why use /scratch:
+
+  - faster filesystem for heavy I/O
+  - avoids filling the Git repo
+  - avoids writing large outputs into shared source directories
+  - lets each run have its own isolated folder
+
+  If your HPC does not use /scratch, replace it with whatever they provide,
+  e.g. $TMPDIR, /work/$USER, /cluster/scratch/$USER, or a project work
+  directory.
+
+
+› rearrange FLAK directory to projects/data/fla and create scratch too, and
+  move ED2IN-FLAK and ED2IN-FLAK.smoke in ED/run
+
+
+• I’ll restructure the repo so FLAK stays code/build only, move stable FLA
+  inputs under a data folder, move generated outputs under a scratch folder,
+  and place the two FLAK namelists in ED/run as requested.
+
+• Explored
+  └ List FLAK
+    List run
+
+• Ran git status --short -- FLAK ED/run projects scratch .gitignore
+  └  M .gitignore
+    AM FLAK/run/ED2IN-FLAK
+    … +4038 lines (ctrl + t to view transcript)
+    ?? FLAK/build/
+    ?? FLAK/src/
+
+• Explored
+  └ Search NL%(FFILOUT|SFILOUT|FILIN|VEG|MET|SOI|SFILE|IFILE|FPREFIX|IEDCNFGF|
+           IEDINIT|IMET|ISMODEL)|met/|veg_oge|ed_inputs|outputs in ED2IN-FLAK
+    List run
+
+⚠ Heads up, you have less than 25% of your 5h limit left. Run /status for a
+  breakdown.
+
+──────────────────────────────────────────────────────────────────────────────
+
+• I found the FLAK run folder is currently carrying three different things:
+  namelists, stable inputs (met, veg_oge, ed_inputs), and generated outputs.
+  I’m going to separate those into ED/run, projects/data/fla, and scratch/fla/
+  outputs respectively, then adjust the namelist paths so running from ED/run
+  still resolves the data/output locations.
+
+• Updated Plan
+  └ □ Move FLAK namelists, inputs, and outputs to separated locations
+    □ Update FLAK namelist paths for new locations
+    □ Ignore data/output payloads and add directory notes
+    □ Verify tree/status and path references
+
+──────────────────────────────────────────────────────────────────────────────
+
+• I’m creating the target data and scratch directories first, then I’ll use
+  Git-aware moves for the files that are already staged in this working tree.
+
+• Ran mkdir -p projects/data/fla scratch/fla
+  └ (no output)
+
+──────────────────────────────────────────────────────────────────────────────
+
+• I’m moving the two FLAK namelists into ED/run now, as requested.
+
+• Running git mv FLAK/run/ED2IN-FLAK ED/run/ED2IN-FLAK
+
+✔ You approved codex to always run commands that start with git mv FLAK/run/
+  ED2IN-FLAK ED/run/ED2IN-FLAK
+
+• Ran git mv FLAK/run/ED2IN-FLAK ED/run/ED2IN-FLAK
+  └ (no output)
+
+✔ You approved codex to always run commands that start with git mv FLAK/run/
+  ED2IN-FLAK.smoke ED/run/ED2IN-FLAK.smoke
+
+• Ran git mv FLAK/run/ED2IN-FLAK.smoke ED/run/ED2IN-FLAK.smoke
+  └ (no output)
+
+──────────────────────────────────────────────────────────────────────────────
+
+• Next I’m moving stable FLA input directories into projects/data/fla and
+  generated output directories into scratch/fla/outputs.
+
+• Running git mv FLAK/run/met projects/data/fla/met
+
+• Running git mv FLAK/run/ed_inputs projects/data/fla/ed_inputs
+
+• Running git mv FLAK/run/outputs scratch/fla/outputs
+
+✔ You approved codex to always run commands that start with git mv FLAK/run/
+  met projects/data/fla/met
+
+• Ran git mv FLAK/run/met projects/data/fla/met
+  └ (no output)
+
+✔ You approved codex to always run commands that start with git mv FLAK/run/
+  veg_oge projects/data/fla/veg_oge
+
+• Ran git mv FLAK/run/veg_oge projects/data/fla/veg_oge
+  └ (no output)
+
+✔ You approved codex to always run commands that start with git mv FLAK/run/
+  outputs scratch/fla/outputs
+
+• Ran git mv FLAK/run/outputs scratch/fla/outputs
+  └ (no output)
+
+✔ You approved codex to always run commands that start with git mv FLAK/run/
+  ed_inputs projects/data/fla/ed_inputs
+
+• Ran git mv FLAK/run/ed_inputs projects/data/fla/ed_inputs
+  └ (no output)
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The physical move is done. Since this is for Git-based HPC work, I’m going
+  to unstage the large input/output payloads and keep only lightweight notes
+  plus the namelists tracked.
+
+──────────────────────────────────────────────────────────────────────────────
+
+• I’m adding ignore rules for the moved data and scratch outputs before
+  unstaging them, so they stay present on disk but do not become part of the
+  Git payload.
+
+• Edited .gitignore (+8 -0)
+    201  !FLAK/build/make/include.mk.travisci
+    202 +
+    203 +# FLA project data and scratch outputs are kept outside the Git paylo
+         ad.
+    204 +FLAK/run/
+    205 +projects/data/fla/ed_inputs/**
+    206 +projects/data/fla/met/**
+    207 +projects/data/fla/veg_oge/**
+    208 +scratch/fla/outputs/**
+    209 +scratch/fla/runs/**
+
+──────────────────────────────────────────────────────────────────────────────
+
+• Now I’m removing the large input/output payloads from the Git index only;
+  the files stay in projects/data/fla and scratch/fla/outputs on disk.
+
+✔ You approved codex to always run commands that start with git rm --cached -r
+  projects/data/fla/ed_inputs projects/data/fla/met projects...
+
+• Ran git rm --cached -r projects/data/fla/ed_inputs projects/data/fla/met
+  │ projects/data/fla/veg_oge scratch/fla/outputs
+  └ error: the following files have staged content different from both the
+    file and the HEAD:
+    … +2 lines (ctrl + t to view transcript)
+        scratch/fla/outputs/FLAK_linux/history.xml
+    (use -f to force removal)
+
+──────────────────────────────────────────────────────────────────────────────
+
+• A few moved history XML files had staged edits from the earlier rename, so
+  Git wants a force flag for index-only removal. I’m applying that to untrack
+  the output/data payloads while leaving files untouched.
+
+✔ You approved codex to always run commands that start with git rm --cached
+  -rf projects/data/fla/ed_inputs projects/data/fla/met project...
+
+• Ran git rm --cached -rf projects/data/fla/ed_inputs projects/data/fla/met
+  │ projects/data/fla/veg_oge scratch/fla/outputs
+  └ rm 'projects/data/fla/ed_inputs/chd/temp.chd.avg.dat'
+    rm 'projects/data/fla/ed_inputs/dgd/temp.dgd.avg.dat'
+    … +4032 lines (ctrl + t to view transcript)
+    rm 'scratch/fla/outputs/FLAK_linux/history.xml'
+    rm 'scratch/fla/outputs/FLAK_linux/history_restore_time.txt'
+
+──────────────────────────────────────────────────────────────────────────────
+
+• With data/output untracked, I’m updating both namelists in ED/run to point
+  to the new input and scratch locations from that run directory.
+
+• Edited 2 files (+10 -10)
+  └ ED/run/ED2IN-FLAK (+5 -5)
+    311
+    312 -   NL%FFILOUT = 'outputs/FLAK/analysis'
+    313 -   NL%SFILOUT = 'outputs/FLAK/history'
+    312 +   NL%FFILOUT = '../../scratch/fla/outputs/FLAK/analysis'
+    313 +   NL%SFILOUT = '../../scratch/fla/outputs/FLAK/history'
+    314
+        ⋮
+    602     !-----------------------------------------------------------------
+         ----------------------!
+    603 -   NL%VEG_DATABASE      = 'veg_oge/OGE2_'
+    603 +   NL%VEG_DATABASE      = '../../projects/data/fla/veg_oge/OGE2_'
+    604     NL%SOIL_DATABASE     = ''
+        ⋮
+    607     NL%PLANTATION_FILE   = ''
+    608 -   NL%THSUMS_DATABASE   = 'ed_inputs/'
+    609 -   NL%ED_MET_DRIVER_DB  = 'met/ED_MET_DRIVER_HEADER'
+    608 +   NL%THSUMS_DATABASE   = '../../projects/data/fla/ed_inputs/'
+    609 +   NL%ED_MET_DRIVER_DB  = '../../projects/data/fla/met/ED_MET_DRIVER_
+         HEADER'
+    610     NL%OBSTIME_DB        = ''
+
+  └ ED/run/ED2IN-FLAK.smoke (+5 -5)
+    311
+    312 -   NL%FFILOUT = 'outputs/FLAK-smoke/analysis'
+    313 -   NL%SFILOUT = 'outputs/FLAK-smoke/history'
+    312 +   NL%FFILOUT = '../../scratch/fla/outputs/FLAK-smoke/analysis'
+    313 +   NL%SFILOUT = '../../scratch/fla/outputs/FLAK-smoke/history'
+    314
+        ⋮
+    602     !-----------------------------------------------------------------
+         ----------------------!
+    603 -   NL%VEG_DATABASE      = 'veg_oge/OGE2_'
+    603 +   NL%VEG_DATABASE      = '../../projects/data/fla/veg_oge/OGE2_'
+    604     NL%SOIL_DATABASE     = ''
+        ⋮
+    607     NL%PLANTATION_FILE   = ''
+    608 -   NL%THSUMS_DATABASE   = 'ed_inputs/'
+    609 -   NL%ED_MET_DRIVER_DB  = 'met/ED_MET_DRIVER_HEADER'
+    608 +   NL%THSUMS_DATABASE   = '../../projects/data/fla/ed_inputs/'
+    609 +   NL%ED_MET_DRIVER_DB  = '../../projects/data/fla/met/ED_MET_DRIVER_
+         HEADER'
+    610     NL%OBSTIME_DB        = ''
+
+──────────────────────────────────────────────────────────────────────────────
+
+• I’ll add small README files so the empty/ignored data and scratch locations
+  are visible in Git and explain what belongs there on HPC.
+
+• Updated Plan
+  └ ✔ Move FLAK namelists, inputs, and outputs to separated locations
+    ✔ Update FLAK namelist paths for new locations
+    □ Ignore data/output payloads and add directory notes
+    □ Verify tree/status and path references
+
+──────────────────────────────────────────────────────────────────────────────
+
+• I’m creating the scratch runs directory and adding tracked notes for the
+  data and scratch folders.
+
+• Ran mkdir -p scratch/fla/runs
+  └ (no output)
+
+• Edited 2 files (+31 -0)
+  └ projects/data/fla/README.md (+16 -0)
+     1 +# FLA Input Data
+     2 +
+     3 +This directory is for FLA/FLAK input data that should not be committed
+         to Git.
+     4 +
+     5 +Expected local layout:
+     6 +
+     7 +```text
+     8 +projects/data/fla/
+     9 +  ed_inputs/
+    10 +  met/
+    11 +  veg_oge/
+    12 +```
+    13 +
+    14 +The FLAK namelists in `ED/run` point here using paths relative to `ED/
+        run`.
+    15 +On HPC, populate this directory from project storage or replace it wit
+        h symlinks
+    16 +to the shared data location.
+
+  └ scratch/fla/README.md (+15 -0)
+     1 +# FLA Scratch
+     2 +
+     3 +This directory is for FLA/FLAK runtime work and generated outputs. It
+        should not
+     4 +be committed to Git.
+     5 +
+     6 +Expected local layout:
+     7 +
+     8 +```text
+     9 +scratch/fla/
+    10 +  runs/
+    11 +  outputs/
+    12 +```
+    13 +
+    14 +The FLAK namelists in `ED/run` write analysis and history files under
+    15 +`scratch/fla/outputs`.
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The notes and ignore rules are in place. I’m checking whether the moved
+  inputs are still present on disk, whether Git now ignores them, and whether
+  the namelist paths resolve from ED/run.
+
+• Ran git status --short -- FLAK/run ED/run/ED2IN-FLAK ED/run/ED2IN-FLAK.smoke
+  │ projects/data/fla scratch/fla .gitignore | sed -n '1,200p'
+  └  M .gitignore
+    AM ED/run/ED2IN-FLAK
+    AM ED/run/ED2IN-FLAK.smoke
+    ?? projects/data/fla/
+    ?? scratch/fla/
+
+• Ran git status --ignored --short -- projects/data/fla scratch/fla | sed -n
+  │ '1,120p'
+  └ ?? projects/data/fla/
+    ?? scratch/fla/
+    … +2 lines (ctrl + t to view transcript)
+    !! projects/data/fla/veg_oge/
+    !! scratch/fla/outputs/
+
+• Explored
+  └ Search NL%(FFILOUT|SFILOUT|VEG_DATABASE|THSUMS_DATABASE|ED_MET_DRIVER_DB)
+  in
+           ED2IN-FLAK
+    List fla
+    List FLAK
+    List fla
+
+──────────────────────────────────────────────────────────────────────────────
+
+• FLAK/run is empty now, so I’m removing that empty directory to keep FLAK as
+  code/build/template only.
+
+• Ran rmdir FLAK/run
+  └ (no output)
+
+──────────────────────────────────────────────────────────────────────────────
+
+• I’m checking the met driver header because moving it can expose embedded
+  paths; if it only uses filenames/prefixes, the namelist path update is
+  enough.
+
+• Explored
+  └ Read ED_MET_DRIVER_HEADER
+    List FLAK
+
+• Ran git status --short -- FLAK ED/run/ED2IN-FLAK ED/run/ED2IN-FLAK.smoke
+  │ projects/data/fla scratch/fla .gitignore | sed -n '1,160p'
+  └  M .gitignore
+    AM ED/run/ED2IN-FLAK
+    … +2 lines (ctrl + t to view transcript)
+    ?? projects/data/fla/
+    ?? scratch/fla/
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The met header still had the old relative prefix met/BORSOU_MET_, which
+  would be wrong when running from ED/run. I’m updating that header and
+  adjusting ignore rules so small control/header files can be versioned while
+  large HDF and output files stay ignored.
+
+• Edited 2 files (+11 -1)
+  └ .gitignore (+10 -0)
+    207  projects/data/fla/veg_oge/**
+    208 +!projects/data/fla/ed_inputs/
+    209 +!projects/data/fla/ed_inputs/chd/
+    210 +!projects/data/fla/ed_inputs/chd/temp.chd.avg.dat
+    211 +!projects/data/fla/ed_inputs/dgd/
+    212 +!projects/data/fla/ed_inputs/dgd/temp.dgd.avg.dat
+    213 +!projects/data/fla/ed_inputs/fraction.plantation
+    214 +!projects/data/fla/met/
+    215 +!projects/data/fla/met/ED_MET_DRIVER_HEADER
+    216 +!projects/data/fla/veg_oge/
+    217 +!projects/data/fla/veg_oge/OGE2_HEADER
+    218  scratch/fla/outputs/**
+
+  └ projects/data/fla/met/ED_MET_DRIVER_HEADER (+1 -1)
+    2  1
+    3 -met/BORSOU_MET_
+    3 +../../projects/data/fla/met/BORSOU_MET_
+    4  1 1 1.0 1.0 19.42 64.09
+
+──────────────────────────────────────────────────────────────────────────────
+
+• I’m doing the final verification now: status shape, ignored payloads, path
+  references, and a quick existence check for the files the namelists depend
+  on.
+
+• Ran test -f ED/run/ED2IN-FLAK; echo ED2IN:$?; test -f ED/run/
+  │ ED2IN-FLAK.smoke; echo smoke:$?; test -f projects/data/fla/met/
+  │ ED_MET_DRIVER_HEADER; echo met_header:$?; test -f projects/data/fla/met/
+  │ … +4 lines
+  └ ED2IN:0
+    smoke:0
+    … +4 lines (ctrl + t to view transcript)
+    outputs:0
+    runs:0
+
+• Explored
+  └ Search NL%(FFILOUT|SFILOUT|VEG_DATABASE|THSUMS_DATABASE|ED_MET_DRIVER_DB)|
+           BORSOU_MET_ in ED2IN-FLAK
+
+• Ran git status --short -- ED/run/ED2IN-FLAK ED/run/ED2IN-FLAK.smoke
+  │ projects/data/fla scratch/fla FLAK/run .gitignore | sed -n '1,220p'
+  └  M .gitignore
+    AM ED/run/ED2IN-FLAK
+    AM ED/run/ED2IN-FLAK.smoke
+    ?? projects/data/fla/
+    ?? scratch/fla/
+
+• Ran git status --ignored --short -- projects/data/fla scratch/fla | sed -n
+  │ '1,180p'
+  └ ?? projects/data/fla/
+    ?? scratch/fla/
+    … +60 lines (ctrl + t to view transcript)
+    !! projects/data/fla/veg_oge/OGE2_60N000E.h5
+    !! scratch/fla/outputs/
+
+• Explored
+  └ List FLAK
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The large .h5 files and output tree are ignored now, while small config/
+  header files remain visible for Git. I’m listing the untracked trackable
+  files so there are no surprises.
+
+• Ran git status --short --untracked-files=all -- projects/data/fla scratch/
+  │ fla | sed -n '1,120p'
+  └ ?? projects/data/fla/README.md
+    ?? projects/data/fla/ed_inputs/chd/temp.chd.avg.dat
+    … +3 lines (ctrl + t to view transcript)
+    ?? projects/data/fla/veg_oge/OGE2_HEADER
+    ?? scratch/fla/README.md
+
+• Ran git diff -- .gitignore ED/run/ED2IN-FLAK ED/run/ED2IN-FLAK.smoke
+  │ projects/data/fla/met/ED_MET_DRIVER_HEADER projects/data/fla/README.md
+  │ scratch/fla/README.md | sed -n '1,260p'
+  └ diff --git a/.gitignore b/.gitignore
+    index 5ca2eb6a..ef5811b3 100644
+    … +162 lines (ctrl + t to view transcript)
+        NL%SOILSTATE_DB      = ''
+        NL%SOILDEPTH_DB      = ''
+
+• Explored
+  └ Search FLAK/run|outputs/FLAK|met/ED_MET_DRIVER_HEADER|veg_oge/OGE2_|
+  ed_inputs/
+           in ED2IN-FLAK
+
+──────────────────────────────────────────────────────────────────────────────
+
+• One verification command referenced the new FLAK Dockerfiles and reported
+  they are missing. I’m checking that now; if they were left untracked and
+  disappeared during the reshuffle, I’ll restore them because they were part
+  of the earlier Docker change.
+
+• Ran git status --short -- Dockerfile.flak.gnu Dockerfile.flak.intel
+  │ Dockerfile.gnu Dockerfile.intel
+  └ (no output)
+
+• Explored
+  └ List Dockerfile*
+    Search Dockerfile.flak.* in .
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The FLAK Dockerfiles are not on disk now, so I’m recreating them with the
+  same FLAK-only setup and ed2-fla binary name.
+
+• Edited 2 files (+95 -0)
+  └ Dockerfile.flak.gnu (+51 -0)
+     1 +# --------------------------------------------------------------------
+        --
+     2 +# Build FLAK model
+     3 +# --------------------------------------------------------------------
+        --
+     4 +FROM ubuntu:22.04 AS build
+     5 +
+     6 +# Some variables that can be used to set control the docker build
+     7 +ARG ED2_KIND=E
+     8 +
+     9 +# environment variables controlling the build
+    10 +ENV FC_TYPE=GNU \
+    11 +    ED2_KIND=${ED2_KIND} \
+    12 +    TZ=America/Chicago \
+    13 +    DEBIAN_FRONTEND=noninteractive
+    14 +
+    15 +# install dependencies
+    16 +RUN apt-get update \
+    17 +    && apt-get install -y --no-install-recommends \
+    18 +       build-essential \
+    19 +       gfortran \
+    20 +       libhdf5-openmpi-dev \
+    21 +       libblas-dev \
+    22 +       liblapack-dev \
+    23 +    && rm -rf /var/lib/apt/lists/*
+    24 +
+    25 +# copy the source only, this prevents a full rebuild in case of change
+        s to Dockerfile or non source files
+    26 +COPY FLAK/build /ED2/FLAK/build
+    27 +COPY FLAK/src   /ED2/FLAK/src
+    28 +
+    29 +WORKDIR /ED2/FLAK/build
+    30 +RUN ./install.sh -k ${ED2_KIND} -g -p docker.gnu
+    31 +RUN if [ -e ed_*-opt ]; then mv ed_*-opt ed2-fla; else mv ed_*-dbg ed2
+        -fla; fi
+    32 +
+    33 +######################################################################
+        ##
+    34 +
+    35 +# --------------------------------------------------------------------
+        --
+    36 +# Minimal image with just FLAK model
+    37 +# --------------------------------------------------------------------
+        --
+    38 +FROM ubuntu:22.04
+    39 +
+    40 +RUN apt-get update \
+    41 +    && apt-get install -y --no-install-recommends \
+    42 +       libhdf5-openmpi-103 \
+    43 +       libblas-dev \
+    44 +       liblapack-dev \
+    45 +       libgomp1 \
+    46 +    && rm -rf /var/lib/apt/lists/*
+    47 +
+    48 +WORKDIR /data
+    49 +COPY --from=build /ED2/FLAK/build/ed2-fla /usr/bin
+    50 +
+    51 +CMD ["/usr/bin/ed2-fla"]
+
+  └ Dockerfile.flak.intel (+44 -0)
+     1 +# --------------------------------------------------------------------
+        --
+     2 +# Build FLAK model
+     3 +# --------------------------------------------------------------------
+        --
+     4 +ARG INTEL_IMAGE_PLATFORM=linux/amd64
+     5 +FROM --platform=${INTEL_IMAGE_PLATFORM} intel/oneapi-hpckit:2023.1.0-d
+        evel-ubuntu22.04 AS build
+     6 +
+     7 +# Some variables that can be used to set control the docker build
+     8 +ARG ED2_KIND=E
+     9 +
+    10 +# environment variables controlling the build
+    11 +ENV ED2_KIND=${ED2_KIND}
+    12 +
+    13 +# compile HDF5 with intel
+    14 +RUN wget -q https://support.hdfgroup.org/ftp/HDF5/releases/hdf5-1.10/h
+        df5-1.10.9/src/CMake-hdf5-1.10.9.tar.gz && \
+    15 +    tar xf CMake-hdf5-1.10.9.tar.gz && \
+    16 +    cd CMake-hdf5-1.10.9 && \
+    17 +    sed -e  's/^#*\(.*BUILD_FORTRAN:BOOL=ON.*\)/\1/' \
+    18 +        -e  's/^#*\(.*BUILD_FORTRAN:BOOL=OFF.*\)/#\1/' \
+    19 +        -e  's/^#*\(.*intel.cmake.*\)/\1/' \
+    20 +        -i HDF5options.cmake && \
+    21 +    ctest -S HDF5config.cmake,BUILD_GENERATOR=Unix,INSTALLDIR=/opt/hdf
+        5 -C Release -V -O hdf5.log && \
+    22 +    ./HDF5-1.10.9-Linux.sh --skip-license --exclude-subdir --prefix=/o
+        pt && \
+    23 +    cd && \
+    24 +    rm -rf CMake-hdf5-1.10.9.tar.gz CMake-hdf5-1.10.9
+    25 +
+    26 +# copy the source only, this prevents a full rebuild in case of change
+        s to Dockerfile or non source files
+    27 +COPY FLAK/build /ED2/FLAK/build
+    28 +COPY FLAK/src   /ED2/FLAK/src
+    29 +
+    30 +WORKDIR /ED2/FLAK/build
+    31 +RUN ./install.sh -k ${ED2_KIND} -g -p docker.intel
+    32 +RUN if [ -e ed_*-opt ]; then mv ed_*-opt ed2-fla; else mv ed_*-dbg ed2
+        -fla; fi
+    33 +
+    34 +######################################################################
+        ##
+    35 +
+    36 +# --------------------------------------------------------------------
+        --
+    37 +# Minimal image with just FLAK model
+    38 +# --------------------------------------------------------------------
+        --
+    39 +FROM --platform=${INTEL_IMAGE_PLATFORM} ubuntu:22.04
+    40 +
+    41 +WORKDIR /data
+    42 +COPY --from=build /ED2/FLAK/build/ed2-fla /usr/bin
+    43 +
+    44 +CMD ["/usr/bin/ed2-fla"]
+
+──────────────────────────────────────────────────────────────────────────────
+
+• I’m rerunning Docker’s non-building checks on the restored FLAK Dockerfiles,
+  then I’ll finish with the final status summary.
+
+• Ran git status --short --untracked-files=all -- .gitignore
+  │ Dockerfile.flak.gnu Dockerfile.flak.intel ED/run/ED2IN-FLAK ED/run/
+  │ ED2IN-FLAK.smoke projects/data/fla scratch/fla FLAK/run | sed -n
+  │ … +1 lines
+  └  M .gitignore
+    AM ED/run/ED2IN-FLAK
+    … +8 lines (ctrl + t to view transcript)
+    ?? projects/data/fla/veg_oge/OGE2_HEADER
+    ?? scratch/fla/README.md
+
+• Ran docker build --check -f Dockerfile.flak.gnu .
+  └ #0 building with "desktop-linux" instance using docker driver
+
+    … +9 lines (ctrl + t to view transcript)
+    #3 DONE 0.0s
+    Check complete, no warnings found.
+
+• Ran docker build --check -f Dockerfile.flak.intel .
+  └ #0 building with "desktop-linux" instance using docker driver
+
+    … +21 lines (ctrl + t to view transcript)
+    #6 DONE 0.0s
+    Check complete, no warnings found.
+
+• Updated Plan
+  └ ✔ Move FLAK namelists, inputs, and outputs to separated locations
+    ✔ Update FLAK namelist paths for new locations
+    ✔ Ignore data/output payloads and add directory notes
+    □ Verify tree/status and path references
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The moved namelists are currently staged as added but modified in the
+  worktree, so I’m staging only the related final files to keep the index
+  consistent for your next commit.
+
+✔ You approved codex to always run commands that start with git add .gitignore
+  ED/run/ED2IN-FLAK ED/run/ED2IN-FLAK.smoke Dockerfile.flak....
+
+• Ran git add .gitignore ED/run/ED2IN-FLAK ED/run/ED2IN-FLAK.smoke
+  │ Dockerfile.flak.gnu Dockerfile.flak.intel projects/data/fla/README.md
+  │ projects/data/fla/ed_inputs/chd/temp.chd.avg.dat projects/data/fla/
+  │ … +3 lines
+  └ (no output)
+
+──────────────────────────────────────────────────────────────────────────────
+
+• I’m doing one last status and ignored-files check after staging the related
+  layout files.
+
+• Ran git diff --cached --name-status -- .gitignore Dockerfile.flak.gnu
+  │ Dockerfile.flak.intel ED/run/ED2IN-FLAK ED/run/ED2IN-FLAK.smoke
+  │ projects/data/fla scratch/fla FLAK/run | sed -n '1,220p'
+  └ M    .gitignore
+    A    Dockerfile.flak.gnu
+    … +8 lines (ctrl + t to view transcript)
+    A    projects/data/fla/veg_oge/OGE2_HEADER
+    A    scratch/fla/README.md
+
+• Ran git status --short --untracked-files=all -- .gitignore
+  │ Dockerfile.flak.gnu Dockerfile.flak.intel ED/run/ED2IN-FLAK ED/run/
+  │ ED2IN-FLAK.smoke projects/data/fla scratch/fla FLAK/run | sed -n
+  │ … +1 lines
+  └ M  .gitignore
+    A  Dockerfile.flak.gnu
+    … +8 lines (ctrl + t to view transcript)
+    A  projects/data/fla/veg_oge/OGE2_HEADER
+    A  scratch/fla/README.md
+
+• Ran git status --ignored --short -- projects/data/fla scratch/fla | sed -n
+  │ '1,180p'
+  └ A  projects/data/fla/README.md
+    A  projects/data/fla/ed_inputs/chd/temp.chd.avg.dat
+    … +65 lines (ctrl + t to view transcript)
+    !! projects/data/fla/veg_oge/OGE2_60N000E.h5
+    !! scratch/fla/outputs/
+
+• Explored
+  └ Search NL%(FFILOUT|SFILOUT|VEG_DATABASE|THSUMS_DATABASE|ED_MET_DRIVER_DB)|
+           BORSOU_MET_ in ED2IN-FLAK
+
+──────────────────────────────────────────────────────────────────────────────
+
+• The final check looks clean for this rearrangement: tracked/staged files are
+  only namelists, Dockerfiles, ignore rules, small FLA config headers, and
+  README notes; large met/OGE/output payloads are ignored.
+
+• Updated Plan
+  └ ✔ Move FLAK namelists, inputs, and outputs to separated locations
+    ✔ Update FLAK namelist paths for new locations
+    ✔ Ignore data/output payloads and add directory notes
+    ✔ Verify tree/status and path references
+
+──────────────────────────────────────────────────────────────────────────────
+
+• Rearranged FLAK for HPC/Git use.
+
+  Current layout:
+
+  FLAK/                         # code/build/template only
+  ED/run/ED2IN-FLAK             # tracked namelist
+  ED/run/ED2IN-FLAK.smoke       # tracked namelist
+  projects/data/fla/            # input data area
+  scratch/fla/                  # runtime/output area
+
+  Key changes:
+
+  - Moved ED2IN-FLAK and ED2IN-FLAK.smoke into ED/run.
+  - Moved inputs to projects/data/fla/:
+      - ed_inputs/
+      - met/
+      - veg_oge/
+
+  - Moved outputs to scratch/fla/outputs/.
+  - Removed empty FLAK/run.
+  - Updated namelist paths to use ../../projects/data/fla/... and ../../
+    scratch/fla/outputs/... from ED/run.
+
+  - Updated projects/data/fla/met/ED_MET_DRIVER_HEADER so the met prefix
+    points to the new location.
+
+  - Updated .gitignore so large .h5 data and outputs are ignored, while small
+    headers/config files stay trackable.
+
+  - Added README notes under projects/data/fla/ and scratch/fla/.
+
+  Verification:
+
+  - FLAK Dockerfile checks still pass:
+      - docker build --check -f Dockerfile.flak.gnu .
+      - docker build --check -f Dockerfile.flak.intel .
+
+  - Large met HDF files, OGE HDF file, and outputs are ignored by Git.
+  - Small config/header files are staged/tracked for reproducibility.
+
+─ Worked for 5m 37s ──────────────────────────────────────────────────────────
+
+
+› debug, hyli0001:ED2$docker run -ti --rm --ulimit stack=-1 --volume "$PWD/
+  Fla":/data -w /data/run edmodel/ed2:gnu ed2 -f ED/run/ED2IN-FLAK.smoke
+  +---------------- MPI parallel info: --------------------+
+  +  - Machnum  =      0
+  +  - Machsize =      1
+  +---------------- OMP parallel info: --------------------+
+  +  - thread  use:      14
+  +  - threads max:      14
+  +  - cpu     use:      14
+  +  - cpus    max:      14
+  +  Note: Max vals are for node, not sockets.
+  +--------------------------------------------------------+
+   + Read namelist information.
+  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+  ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+  --------------------------------------------------------------
+                       !!! FATAL ERROR !!!
+  --------------------------------------------------------------
+      ---> File:        ed_load_namelist.f90
+      ---> Subroutine:  read_nl
+      ---> Reason:      The namelist file ED/run/ED2IN-FLAK.smoke is missing.
+  --------------------------------------------------------------
+   ED execution halts (see previous error message)...
+  --------------------------------------------------------------
+  STOP fatal_error
+
+
+■ Your workspace is out of credits. Add credits to continue.
+
+
+› /model gpt-5.4
+
+
+■ Your workspace is out of credits. Add credits to continue.
+Token usage: total=434 501 input=389 158 (+ 8 694 272 cached) output=45 343 (reasoning 21 358)
+To continue this session, run codex resume 019e9bf2-c7ce-7053-9163-9b6fb7c4310f
+hyli0001:ED2$ssh hlim@100.118.223.9                             
+hlim@100.118.223.9's password: 
+Welcome to Ubuntu 24.04.4 LTS (GNU/Linux 6.8.0-124-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+
+Expanded Security Maintenance for Applications is not enabled.
+
+4 updates can be applied immediately.
+To see these additional updates run: apt list --upgradable
+
+29 additional security updates can be applied with ESM Apps.
+Learn more about enabling ESM Apps service at https://ubuntu.com/esm
+
+Last login: Fri Jun  5 23:42:32 2026 from 100.119.157.32
+hlim:~$ ls
+Desktop    Downloads  R            proposals.xlsx  wrd
+Documents  ED_model   Screenshots  snap
+hlim:~$ cd ED_model/
+hlim:~/ED_model$ ls
+ED2  additional_files  ed2-legacy  modulefiles  oge
+hlim:~/ED_model$ cd ED2
+hlim:~/ED_model/ED2$ ls
+BRAMS               Dockerfile.gnu    EDTS     RAPP         count_lines.sh
+CODE_OF_CONDUCT.md  Dockerfile.intel  Fla      README.md    diff_version.sh
+CONTRIBUTING.md     ED                LICENSE  Ramspost
+Doc                 EDR               R-utils  SECURITY.md
+hlim:~/ED_model/ED2$ cd Fla
+hlim:~/ED_model/ED2/Fla$ ls
+run
+hlim:~/ED_model/ED2/Fla$ cd run
+hlim:~/ED_model/ED2/Fla/run$ ls
+ED2IN-Fla  ED2IN-Fla.smoke  Fla  ed_inputs  met  outputs  veg_oge
+hlim:~/ED_model/ED2/Fla/run$ cd ..
+hlim:~/ED_model/ED2/Fla$ docker run -ti --rm --ulimit stack=-1 --volume "$PWD/Fla":/data -w /data/run edmodel/ed2:gnu ed2 -f ED2IN-Fla.smoke
++---------------- MPI parallel info: --------------------+
++  - Machnum  =      0
++  - Machsize =      1
++---------------- OMP parallel info: --------------------+
++  - thread  use:      16
++  - threads max:      16
++  - cpu     use:      16
++  - cpus    max:      16
++  Note: Max vals are for node, not sockets.
++--------------------------------------------------------+
+ + Read namelist information.
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+ 
+--------------------------------------------------------------
+                     !!! FATAL ERROR !!!                      
+--------------------------------------------------------------
+    ---> File:        ed_load_namelist.f90
+    ---> Subroutine:  read_nl
+    ---> Reason:      The namelist file ED2IN-Fla.smoke is missing.
+--------------------------------------------------------------
+ ED execution halts (see previous error message)...
+--------------------------------------------------------------
+STOP fatal_error
+hlim:~/ED_model/ED2/Fla$ cd ..
+hlim:~/ED_model/ED2$ docker run -ti --rm --ulimit stack=-1 --volume "$PWD/Fla":/data -w /data/run edmodel/ed2:gnu ed2 -f ED2IN-Fla.smoke
++---------------- MPI parallel info: --------------------+
++  - Machnum  =      0
++  - Machsize =      1
++---------------- OMP parallel info: --------------------+
++  - thread  use:      16
++  - threads max:      16
++  - cpu     use:      16
++  - cpus    max:      16
++  Note: Max vals are for node, not sockets.
++--------------------------------------------------------+
+ + Read namelist information.
+ + Copy most namelist variables.
+ + Check whether to restore the run.
+ + Copy initialisation-dependent variables.
++------------------------------------------------------------+
+|           Ecosystem Demography Model, version 2.2           
++------------------------------------------------------------+
+|  Input namelist filename is ED2IN-Fla.smoke
+|
+|  Single process execution on INITIAL run.
++------------------------------------------------------------+
+ Welcome to ed_load_work_from_history!
+  => Generating the land/sea mask.
+ + Work allocation, node     1;
+ + Polygon array allocation, node     1;
+ + Memory successfully allocated on node     1;
+ [+] Init_random_seed...
+ [+] Load_Ed_Ecosystem_Params...
+----------------------------------------
+  Treefall disturbance parameters:
+  - LAMBDA_REF  =  0.00000E+00
+  - LAMBDA_EFF  =  0.00000E+00
+  - TIME2CANOPY =  3.40282E+38
+----------------------------------------
+ [+] Checking for XML config...
+ [+] Init_derived_params_after_xml...
+ [+] Write parameters to xml...
+ Wrote Config Record:outputs/Fla-smoke/history.xml
+ [+] Set_Polygon_Coordinates...
+ [+] Alloc_Soilgrid...
+ [+] Sfcdata_ED...
+ [+] Load_Ecosystem_State...
+ + Doing sequential initialization over nodes.
+ + Initializing phenology. Node: 001
+ - Reading thermal sums.
+ + Initializing anthropogenic disturbance forcing. Node: 001
+ 
+   -------------------------------------------------------
+ Soil information:
+ 
+ Polygon name               : history
+ Longitude                  :      19.420
+ Latitude                   :      64.090
+ Prescribed sand and clay   :           T
+ # of sites                 :           1
+ 
+ Site :           1
+   - Type :           6
+   - Clay fraction            =  3.45000E-01
+   - Sand fraction            =  5.62000E-01
+   - Silt fraction            =  9.30000E-02
+   - SOC content              =  2.66000E-02
+   - Soil pH                  =  4.70000E+00
+   - Cation exchange capacity =  1.24000E-01
+   - Dry bulk density         =  1.19200E+03
+   - Heat capacity            =  1.30959E+06
+   - Saturated hydr. conduct. =  5.44316E-06
+   - SLBS                     =  8.34790E+00
+   - SLNM                     =  1.19791E-01
+   - SLTT                     =  1.00000E+00
+ + Matric potential [m]: 
+   - Dry air soil             = -3.16112E+02
+   - Wilting point            = -1.52957E+02
+   - Fire point               = -1.42760E+02
+   - Leaf-shedding point      = -1.22366E+02
+   - Field capacity           = -4.18014E+00
+   - Bubbling point           = -1.16062E-01
+   - Saturation               = -1.16062E-01
+   - Porosity                 = -1.16062E-01
+ + Volumetric soil moisture [m3/m3]: 
+   - Residual                 =  1.59901E-01
+   - Dry air soil             =  1.59901E-01
+   - Wilting point            =  1.74429E-01
+   - Fire point               =  1.75877E-01
+   - Leaf-shedding point      =  1.79155E-01
+   - Field capacity           =  2.68471E-01
+   - Bubbling point           =  4.12431E-01
+   - Saturation               =  4.12431E-01
+   - Porosity                 =  4.12431E-01
+   -------------------------------------------------------
+ 
+ [+] Init_Met_Drivers...
+ [+] Read_Met_Drivers_Init...
+------------------------------
+ - METCYC1 =         2011
+ - METCYCF =         2015
+ - NYEARS  =            1
+------------------------------
+        IYEAR     YEAR_USE
+            1         2011
+------------------------------
+ 
+ [+] Update_met_drivers...
+ [+] Ed_Init_Atm...
+Total count in node        1 for grid        1 : POLYGONS=        1 SITES=        1 PATCHES=        1 COHORTS=        1
+Grid:      1 Poly:      1 Lon:   19.4200 Lat:    64.0900 Nplants:    0.1000 Avg. LAI:    0.00 Avg. AGB:    0.00 NPatches:      1 NCohorts:      1
+ [+] initHydrology...
+initHydrology | mynum=         1 ngrids=         1 mpolys=         1 msites=         1
+Allocated | mynum=         1 ngrids=         1 mpolys=         1 msites=         1
+Updated | mynum=         1 ngrids=         1 mpolys=         1 msites=         1
+Deallocated | mynum=         1 ngrids=         1 mpolys=         1 msites=         1
+ [+] Filltab_Alltypes...
+ [+] Find frqsum...
+
+ === Finish initialization; CPU(sec)=0.34; Wall(sec)=0.17; Time integration starts (ed_model) ===
+
+ === Time integration starts (model) ===
+ - Simulating:   01/01/2011 00:00:00 UTC
+ - Simulating:   01/02/2011 00:00:00 UTC
+ - Simulating:   01/03/2011 00:00:00 UTC
+ - Simulating:   01/04/2011 00:00:00 UTC
+ - Simulating:   01/05/2011 00:00:00 UTC
+ - Simulating:   01/06/2011 00:00:00 UTC
+ - Simulating:   01/07/2011 00:00:00 UTC
+ - Simulating:   01/08/2011 00:00:00 UTC
+ - Simulating:   01/09/2011 00:00:00 UTC
+ - Simulating:   01/10/2011 00:00:00 UTC
+ - Simulating:   01/11/2011 00:00:00 UTC
+ - Simulating:   01/12/2011 00:00:00 UTC
+ - Simulating:   01/13/2011 00:00:00 UTC
+ - Simulating:   01/14/2011 00:00:00 UTC
+ - Simulating:   01/15/2011 00:00:00 UTC
+ - Simulating:   01/16/2011 00:00:00 UTC
+ - Simulating:   01/17/2011 00:00:00 UTC
+ - Simulating:   01/18/2011 00:00:00 UTC
+ - Simulating:   01/19/2011 00:00:00 UTC
+ - Simulating:   01/20/2011 00:00:00 UTC
+ - Simulating:   01/21/2011 00:00:00 UTC
+ - Simulating:   01/22/2011 00:00:00 UTC
+ - Simulating:   01/23/2011 00:00:00 UTC
+ - Simulating:   01/24/2011 00:00:00 UTC
+ - Simulating:   01/25/2011 00:00:00 UTC
+ - Simulating:   01/26/2011 00:00:00 UTC
+ - Simulating:   01/27/2011 00:00:00 UTC
+ - Simulating:   01/28/2011 00:00:00 UTC
+ - Simulating:   01/29/2011 00:00:00 UTC
+ - Simulating:   01/30/2011 00:00:00 UTC
+ - Simulating:   01/31/2011 00:00:00 UTC
+ === Time integration ends; Total elapsed time=        1.4  ===
+ ------ ED-2.2 execution ends ------
+Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
+hlim:~/ED_model/ED2$ ls
+BRAMS               Dockerfile.gnu    EDTS     RAPP         count_lines.sh
+CODE_OF_CONDUCT.md  Dockerfile.intel  Fla      README.md    diff_version.sh
+CONTRIBUTING.md     ED                LICENSE  Ramspost     projects
+Doc                 EDR               R-utils  SECURITY.md  scratch
+hlim:~/ED_model/ED2$ cd projects/
+hlim:~/ED_model/ED2/projects$ ls
+data
+hlim:~/ED_model/ED2/projects$ cd data
+hlim:~/ED_model/ED2/projects/data$ ls
+fla
+hlim:~/ED_model/ED2/projects/data$ cd fla
+hlim:~/ED_model/ED2/projects/data/fla$ ls
+README.md  ed_inputs  met  veg_oge
+hlim:~/ED_model/ED2/projects/data/fla$ codex
+╭─────────────────────────────────────────────────╮
+│ ✨ Update available! 0.135.0 -> 0.137.0         │
+│ Run npm install -g @openai/codex to update.     │
+│                                                 │
+│ See full release notes:                         │
+│ https://github.com/openai/codex/releases/latest │
+╰─────────────────────────────────────────────────╯
+
+⚠ Codex's Linux sandbox uses bubblewrap and needs access to create user
+  namespaces.
+
+╭─────────────────────────────────────────────╮
+│ >_ OpenAI Codex (v0.135.0)                  │
+│                                             │
+│ model:     gpt-5.5   /model to change       │
+│ directory: ~/ED_model/ED2/projects/data/fla │
+╰─────────────────────────────────────────────╯
+
+  Tip: New Use /fast to enable our fastest inference with increased plan
+  usage.
+
+ 
+› Summarize recent commits
+ 
+  gpt-5.5 default · ~/ED_model/ED2/projects/data/fla
+
+

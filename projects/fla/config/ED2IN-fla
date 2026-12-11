@@ -8,7 +8,7 @@
 $ED_NL
 
    !----- Simulation title (64 characters). -----------------------------------------------!
-   NL%EXPNME = 'FLAK site simulation'
+   NL%EXPNME = 'FLAK svb met site simulation'
    !---------------------------------------------------------------------------------------!
 
 
@@ -32,7 +32,7 @@ $ED_NL
    !---------------------------------------------------------------------------------------!
    NL%IMONTHA  = 01
    NL%IDATEA   = 01
-   NL%IYEARA   = 2011
+   NL%IYEARA   = 1991
    NL%ITIMEA   = 0000
    !---------------------------------------------------------------------------------------!
 
@@ -43,7 +43,7 @@ $ED_NL
    !---------------------------------------------------------------------------------------!
    NL%IMONTHZ  = 01    ! Month
    NL%IDATEZ   = 01    ! Day
-   NL%IYEARZ   = 2016  ! Year
+   NL%IYEARZ   = 2021  ! Year
    NL%ITIMEZ   = 0000  ! UTC
    !---------------------------------------------------------------------------------------!
 
@@ -81,8 +81,8 @@ $ED_NL
    !                0.  Longitude/latitude grid                                            !
    !                1.  Polar-stereographic                                                !
    !---------------------------------------------------------------------------------------!
-   NL%N_ED_REGION   =  1
-   NL%GRID_TYPE     =  0
+   NL%N_ED_REGION   =  0
+   NL%GRID_TYPE     =  1
 
       !------------------------------------------------------------------------------------!
       !     The following variables are used only when GRID_TYPE is set to 0.  You must    !
@@ -162,9 +162,9 @@ $ED_NL
    ! POI_RES -- grid resolution of each POI (degrees).  This is used only to define the    !
    !            soil types                                                                 !
    !---------------------------------------------------------------------------------------!
-    NL%N_POI    =    0
+    NL%N_POI    =    1
     NL%POI_LAT  =  64.09
-    NL%POI_LON  =  19.42
+    NL%POI_LON  =  19.70
     NL%POI_RES  = 1.00   
    !---------------------------------------------------------------------------------------!
 
@@ -309,8 +309,8 @@ $ED_NL
    ! SFILOUT -- Path and prefix for history files.                                         !
    !---------------------------------------------------------------------------------------!
 
-   NL%FFILOUT = '../outputs/regional/analysis'
-   NL%SFILOUT = '../outputs/regional/history'
+   NL%FFILOUT = '../outputs/svb-1991-2020/analysis'
+   NL%SFILOUT = '../outputs/svb-1991-2020/history'
 
    !---------------------------------------------------------------------------------------!
 
@@ -606,7 +606,7 @@ $ED_NL
    NL%LU_DATABASE	    = ''
    NL%PLANTATION_FILE   = ''
    NL%THSUMS_DATABASE   = '../data/inputs/'
-   NL%ED_MET_DRIVER_DB  = '../data/met/ED_MET_DRIVER_HEADER'
+   NL%ED_MET_DRIVER_DB  = '../data/met/svb/ED_MET_DRIVER_HEADER'
    NL%OBSTIME_DB        = ''
    NL%SOILSTATE_DB      = ''
    NL%SOILDEPTH_DB      = ''
@@ -1497,8 +1497,8 @@ $ED_NL
    !---------------------------------------------------------------------------------------!
    NL%IMETTYPE    = 1
    NL%ISHUFFLE    = 0
-   NL%METCYC1     = 2011
-   NL%METCYCF     = 2015
+   NL%METCYC1     = 1991
+   NL%METCYCF     = 2020
    NL%IMETRAD     = 0
    NL%INITIAL_CO2 = 380
    !---------------------------------------------------------------------------------------!
