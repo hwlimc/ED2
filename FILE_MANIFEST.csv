@@ -37,3 +37,7 @@ projects/fla/data/observation_templates/data_dictionary.csv,csv,all observation 
 projects/fla/scripts/validate_observation_mode.py,python_script,mode-aware observation validation,partial,manual,T09
 docs/catchment/Spinup_Strategy.md,markdown,vegetation and soil spin-up strategy,partial,manual,T14
 docs/catchment/Hydrological_Routing_Assessment.md,markdown,source-backed routing limitation assessment,partial,manual,T17
+ED/src/utils/budget_utils.f90,fortran_source,optional multisite step budget trace,completed,manual,T20
+projects/fla/scripts/run_catchment_budget.sh,shell_script,run separate 1991 diagnostic,completed,manual,T20
+projects/fla/scripts/summarize_budget_trace.py,python_script,verify and integrate step budget trace,completed,manual,T20
+docs/catchment/1991_detailed_budget.csv,csv,signed annual carbon and water budget terms,completed,summarize_budget_trace.py,T20

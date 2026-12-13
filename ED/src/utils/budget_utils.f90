@@ -523,7 +523,7 @@ module budget_utils
                             ,ecurr_loss2runoff,co2curr_denseffect,ecurr_denseffect         &
                             ,wcurr_denseffect,ecurr_prsseffect,site_area,cbudget_nep       &
                             ,old_can_prss,old_can_enthalpy,old_can_temp,old_can_shv        &
-                            ,old_can_co2,old_can_rhos,old_can_dmol)
+                            ,old_can_co2,old_can_rhos,old_can_dmol,isi,nsites)
       use ed_state_vars, only : sitetype           & ! structure
                               , patchtype          ! ! structure
       use ed_max_dims  , only : str_len            ! ! intent(in)
@@ -557,6 +557,7 @@ module budget_utils
       real                  , intent(inout) :: wcurr_loss2runoff
       real                  , intent(inout) :: wcurr_denseffect
       integer               , intent(in)    :: lsl
+      integer               , intent(in)    :: isi, nsites
       integer               , intent(in)    :: ipa
       real                  , intent(in)    :: site_area
       real                  , intent(inout) :: cbudget_nep
@@ -648,6 +649,7 @@ module budget_utils
       real                                  :: h2o_factor
       real                                  :: patch_lai
       real                                  :: patch_wai
+      integer                               :: trace_unit
       integer                               :: jpa
       integer                               :: ico
       integer                               :: ksn
@@ -668,6 +670,7 @@ module budget_utils
       character(len=48)     , parameter     :: bbfmt='(3(i14,1x),45(es14.7,1x))'
       !----- Locally saved variables. -----------------------------------------------------!
       logical               , save          :: first_time = .true.
+      logical               , save          :: first_trace = .true.
       !------------------------------------------------------------------------------------!
 
 
@@ -675,7 +678,7 @@ module budget_utils
       !------------------------------------------------------------------------------------!
       !      If this is the first time, we initialise all files with their headers.        !
       !------------------------------------------------------------------------------------!
-      if (first_time) then
+      if (first_time .and. (.not. print_budget .or. nsites == 1)) then
          do jpa = 1, csite%npatches
             write(budget_fout,fmt='(2a,i4.4,a)') trim(budget_pref),'patch_',jpa,'.txt'
             inquire(file=trim(budget_fout),exist=isthere)
@@ -897,6 +900,32 @@ module budget_utils
                          - wcurr_loss2drainage - wcurr_loss2runoff                         &
                          + wcurr_denseffect    + wcurr_wcapeffect                          &
                          + wcurr_zcaneffect    + wcurr_pheneffect )
+
+      ! Multi-site budget output records each step before adjustment terms are reset.
+      ! Detailed output is limited to a single polygon by opspec_misc.
+      if (print_budget .and. nsites > 1) then
+         !$omp critical (ed_budget_trace)
+         budget_fout = trim(budget_pref)//'sites.txt'
+         if (first_trace) then
+            open(newunit=trace_unit,file=trim(budget_fout),status='replace',action='write')
+            write(trace_unit,'(a)') 'year month day time site patch dt_seconds ' // &
+               'carbon_delta carbon_seed carbon_atm_loss carbon_yield_loss ' // &
+               'carbon_density carbon_depth carbon_residual ' // &
+               'water_delta water_precip water_atm_loss water_drainage water_runoff ' // &
+               'water_density water_capacity water_depth water_phenology water_residual'
+            first_trace = .false.
+         else
+            open(newunit=trace_unit,file=trim(budget_fout),status='old',action='write',position='append')
+         end if
+         write(trace_unit,'(3(i0,1x),es16.9,1x,2(i0,1x),18(es16.9,1x))') &
+              current_time%year,current_time%month,current_time%date,current_time%time,isi,ipa,dtlsm, &
+              cbudget_deltastorage,ccurr_seedrain,ccurr_loss2atm,ccurr_loss2yield, &
+              ccurr_denseffect,ccurr_zcaneffect,ccurr_residual, &
+              wbudget_deltastorage,wcurr_precipgain,wcurr_loss2atm,wcurr_loss2drainage,wcurr_loss2runoff, &
+              wcurr_denseffect,wcurr_wcapeffect,wcurr_zcaneffect,wcurr_pheneffect,wcurr_residual
+         close(trace_unit)
+         !$omp end critical (ed_budget_trace)
+      end if
       !------------------------------------------------------------------------------------!
 
 
@@ -1271,7 +1300,7 @@ module budget_utils
          !---------------------------------------------------------------------------------!
          !    Check whether to print a detailed report on all the budget terms.            !
          !---------------------------------------------------------------------------------!
-         if (print_budget) then 
+         if (print_budget .and. nsites == 1) then
             co2_factor =      1. / dtlsm
             crb_factor =      1. / dtlsm
             ent_factor =      1. / dtlsm

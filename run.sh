@@ -36,6 +36,7 @@ case "$command_name" in
     python3 projects/fla/scripts/catchment_audit.py
     if [[ -s scratch/fla/outputs/catchment-100ha-1991/analysis-Q-1991-12-00-000000-g01.h5 ]]; then
       python3 projects/fla/scripts/analyze_catchment_year.py
+      python3 projects/fla/scripts/check_annual_stocks.py
       Rscript projects/fla/scripts/plot_catchment_year.R .
     fi
     ;;

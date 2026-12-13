@@ -11,6 +11,7 @@ import h5py
 ROOT = Path(__file__).resolve().parents[3]
 OUTPUT = ROOT / "scratch/fla/outputs/catchment-100ha-1991"
 REPORT = ROOT / "docs/catchment"
+ED2_YEAR_DAYS = 365.2425  # ED/src/memory/consts_coms.F90
 CARBON = ("GPP", "NPP", "PLRESP", "RH", "NEP")
 WATER = ("PCPG", "VAPOR_AC", "RUNOFF", "DRAINAGE")
 
@@ -43,8 +44,8 @@ def main():
             for name in CARBON:
                 # The installed source defines these polygon means in kgC m-2 yr-1.
                 value = get(handle, f"MMEAN_{name}_PY")
-                row[f"{name.lower()}_kgC_m2_month"] = value * days / 365
-                annual[name] += value * days / 365
+                row[f"{name.lower()}_kgC_m2_month"] = value * days / ED2_YEAR_DAYS
+                annual[name] += value * days / ED2_YEAR_DAYS
             for name in WATER:
                 # The installed source defines these polygon means in kg m-2 s-1.
                 value = get(handle, f"MMEAN_{name}_PY")
@@ -83,7 +84,7 @@ def main():
         f"Run: `{OUTPUT.relative_to(ROOT)}`; 12 monthly files and 365 daily files.",
         f"Cohorts: {initial_cohorts} on 1991-01-01; {final_cohorts} on 1991-12-31. Sites and patches remain four in monthly files. The daily cohort CSV shows that the increase is in PFT 8 while PFT 6 and 9 cohort counts stay at 6 and 9 respectively. This should be traced to ED2 recruitment and cohort splitting before a longer no-fusion run.", "",
         "## Polygon carbon fluxes", "",
-        "Monthly GPP, NPP, plant respiration, heterotrophic respiration and NEP are annualized rates in kg C m-2 yr-1 in the installed source (`ED/src/memory/ed_state_vars.F90`, polygon fast and monthly means). Each monthly mean was multiplied by month days / 365.", "",
+        "Monthly GPP, NPP, plant respiration, heterotrophic respiration and NEP are annualized rates in kg C m-2 yr-1 in the installed source (`ED/src/memory/ed_state_vars.F90`, polygon fast and monthly means). Each monthly mean was multiplied by month days / 365.2425, the ED2 year length.", "",
         *[f"- {name}: {annual[name]:.6f} kg C m-2 over 1991" for name in CARBON],
         f"- Largest monthly arithmetic residual for NEP = GPP − plant respiration − heterotrophic respiration: {max_carbon_identity_error:.3g} kg C m-2 month-1.",
         "", "This checks one reported flux identity; it is not a full ecosystem carbon stock closure. Fire, disturbance, dissolved carbon, changes in storage, and restart state compatibility remain unassessed.",

@@ -1,0 +1,26 @@
+quantity,term,unit,weighted_total
+carbon,seed,kg C/m2,0.0007156623144632266
+carbon,atm_loss,kg C/m2,-0.1807300445782372
+carbon,yield_loss,kg C/m2,-0.0
+carbon,density,kg C/m2,-0.0002013802358144247
+carbon,depth,kg C/m2,4.5864228585551095e-05
+carbon,net_flux,kg C/m2,-0.18016989827100283
+carbon,step_storage_change,kg C/m2,-0.18017163262687935
+carbon,step_residual,kg C/m2,-1.7342711484066296e-06
+carbon,restart_storage_change,kg C/m2,-0.18017163262643052
+carbon,restart_minus_net_flux,kg C/m2,-1.7343554276905149e-06
+carbon,restart_minus_step_storage,kg C/m2,4.4883541328033516e-13
+water,precip,mm,665.8958790583506
+water,atm_loss,mm,-245.97519069669954
+water,drainage,mm,1.5803832396054474
+water,runoff,mm,-175.96225373413836
+water,density,mm,0.009606065662569005
+water,capacity,mm,-0.24166342882164843
+water,depth,mm,0.0007520030468469504
+water,phenology,mm,0.11402256820716865
+water,net_flux,mm,245.4215350752131
+water,step_storage_change,mm,245.7964477804257
+water,step_residual,mm,0.374913315394824
+water,restart_storage_change,mm,245.79644778151305
+water,restart_minus_net_flux,mm,0.3749127062999662
+water,restart_minus_step_storage,mm,1.0873577593883965e-09

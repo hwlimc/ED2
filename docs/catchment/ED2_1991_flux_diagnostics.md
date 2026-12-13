@@ -5,13 +5,13 @@ Cohorts: 24 on 1991-01-01; 73 on 1991-12-31. Sites and patches remain four in mo
 
 ## Polygon carbon fluxes
 
-Monthly GPP, NPP, plant respiration, heterotrophic respiration and NEP are annualized rates in kg C m-2 yr-1 in the installed source (`ED/src/memory/ed_state_vars.F90`, polygon fast and monthly means). Each monthly mean was multiplied by month days / 365.
+Monthly GPP, NPP, plant respiration, heterotrophic respiration and NEP are annualized rates in kg C m-2 yr-1 in the installed source (`ED/src/memory/ed_state_vars.F90`, polygon fast and monthly means). Each monthly mean was multiplied by month days / 365.2425, the ED2 year length.
 
-- GPP: 0.540776 kg C m-2 over 1991
-- NPP: 0.323371 kg C m-2 over 1991
-- PLRESP: 0.217405 kg C m-2 over 1991
-- RH: 0.504370 kg C m-2 over 1991
-- NEP: -0.180999 kg C m-2 over 1991
+- GPP: 0.540417 kg C m-2 over 1991
+- NPP: 0.323156 kg C m-2 over 1991
+- PLRESP: 0.217261 kg C m-2 over 1991
+- RH: 0.504035 kg C m-2 over 1991
+- NEP: -0.180879 kg C m-2 over 1991
 - Largest monthly arithmetic residual for NEP = GPP − plant respiration − heterotrophic respiration: 3.04e-08 kg C m-2 month-1.
 
 This checks one reported flux identity; it is not a full ecosystem carbon stock closure. Fire, disturbance, dissolved carbon, changes in storage, and restart state compatibility remain unassessed.

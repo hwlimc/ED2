@@ -365,7 +365,7 @@ module rk4_driver
                                      ,ecurr_prsseffect,cpoly%area(isi)                     &
                                      ,cgrid%cbudget_nep(ipy),old_can_prss                  &
                                      ,old_can_enthalpy,old_can_temp,old_can_shv            &
-                                     ,old_can_co2,old_can_rhos,old_can_dmol)
+                                     ,old_can_co2,old_can_rhos,old_can_dmol,isi,cpoly%nsites)
                   !------------------------------------------------------------------------!
 
                end do taskloop

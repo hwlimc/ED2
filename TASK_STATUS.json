@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-13T09:19:02.197252+00:00",
+  "updated_utc": "2026-12-13T13:57:58.169620+00:00",
   "project_status": "IN_PROGRESS",
   "source_specification": "docs/ED2_work_inquries.txt",
   "tasks": [
@@ -350,13 +350,21 @@
         "projects/fla/config/ED2IN-fla-catchment-100ha-1991",
         "scratch/fla/outputs/catchment-100ha-1991",
         "docs/catchment/annual_1991.log",
-        "docs/catchment/ED2_1991_flux_diagnostics.md"
+        "docs/catchment/ED2_1991_flux_diagnostics.md",
+        "projects/fla/scripts/run_catchment_budget.sh",
+        "projects/fla/scripts/summarize_budget_trace.py",
+        "docs/catchment/1991_detailed_budget.csv"
       ],
       "commands_executed": [
         "ED2_THREADS=2 timeout 120s projects/fla/scripts/run_ed2.sh ED2IN-fla-catchment-100ha-pilot",
         "ED2_THREADS=2 timeout 120s projects/fla/scripts/run_ed2.sh ED2IN-fla-catchment-100ha-nofusion",
         "ED2_THREADS=2 timeout 600s projects/fla/scripts/run_ed2.sh ED2IN-fla-catchment-100ha-1991",
-        "python3 projects/fla/scripts/analyze_catchment_year.py"
+        "python3 projects/fla/scripts/analyze_catchment_year.py",
+        "./run.sh analyse",
+        "./install.sh -k E -g -p gnu (scratch build with serial HDF5)",
+        "projects/fla/scripts/run_catchment_budget.sh scratch/fla/build/budget-trace/ED/build/ed_2.2-opt catchment-100ha-budget-replay",
+        "python3 projects/fla/scripts/summarize_budget_trace.py",
+        "cmp annual and replay step traces"
       ],
       "tests_performed": [
         "Two one-day Apptainer ED2 pilots completed",
@@ -364,13 +372,27 @@
         "Full-year ED2 run completed with 394 HDF5 files",
         "12 monthly and 365 daily files analyzed",
         "Monthly NEP arithmetic residual at most 3.04e-08 kg C m-2",
-        "Calculated annual area-weighted restart-stock differences and resolved-flux residuals."
+        "Calculated annual area-weighted restart-stock differences and resolved-flux residuals.",
+        "Compared 1991 restart stocks with atmospheric carbon exchange and reconstructed external seed input, and verified the source year conversion.",
+        "Pilot verified 18432 records and the expected January seed input",
+        "Annual run verified 210240 records, full calendar coverage, and stock telescoping",
+        "Replay completed and trace matched byte for byte"
       ],
       "errors": [
         "First sandboxed Apptainer attempt denied user namespace; approved escalated rerun succeeded"
       ],
-      "remaining_work": "Full stock-based carbon/water closure and calibration experiments remain",
-      "next_action": "Trace cohort proliferation and assess model stocks"
+      "remaining_work": "Diagnose the 0.375 mm annual water residual and continue the independent calibration and restart experiments.",
+      "next_action": "Investigate site 1 water residual before enlarging the simulation.",
+      "files_modified": [
+        "projects/fla/scripts/analyze_catchment_year.py",
+        "projects/fla/scripts/check_annual_stocks.py",
+        "docs/catchment/1991_stock_flux_check.csv",
+        "ED/src/utils/budget_utils.f90",
+        "ED/src/dynamics/rk4_driver.F90",
+        "ED/src/dynamics/euler_driver.f90",
+        "ED/src/dynamics/heun_driver.f90",
+        "ED/src/dynamics/hybrid_driver.f90"
+      ]
     },
     {
       "id": "T21",
