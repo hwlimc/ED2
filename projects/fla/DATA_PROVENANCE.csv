@@ -1,4 +1,0 @@
-dataset_id,file_path,data_type,source,source_url,retrieval_date,version,license,spatial_coverage,temporal_coverage,units,processing_method,limitations
-fla_met,scratch/fla/met,existing_meteorology,local_existing_files,,,unverified,unverified,"one met cell at 64.09 N 19.70 E",1991-2020,ED2_driver_units,existing ED2 HDF5 monthly files,source and original processing require verification
-regional_init,projects/fla/data/synthetic/initial_conditions_1991,synthetic,local demonstration,,,current,project-local,16 polygon grid,1991,see input dictionary,build_regional_4x4_example.py,not observed catchment forest
-regional_output,scratch/fla/outputs/initial-conditions-region-4x4,model_output,existing ED2 run,,,current,project-local,16 polygons,1991-1995,ED2 output units,ED2 simulation,not real-catchment validation

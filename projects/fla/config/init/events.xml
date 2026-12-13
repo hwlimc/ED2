@@ -1,0 +1,767 @@
+<eventlist>
+<!-- Fertilizer targets named plots. Irrigation is commented out. Dates are provisional. Irrigation is kg water/m2 and nutrients are kg element/m2. -->
+  <!-- 1987-06-01 -->
+  <event><year>1987</year><doy>152</doy>
+    <!-- <irrigate>100</irrigate> -->
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 1987-06-15: <event><year>1987</year><doy>166</doy><irrigate>100</irrigate></event> -->
+  <!-- 1987-06-29: <event><year>1987</year><doy>180</doy><irrigate>100</irrigate></event> -->
+  <!-- 1987-07-13: <event><year>1987</year><doy>194</doy><irrigate>100</irrigate></event> -->
+  <!-- 1987-07-27: <event><year>1987</year><doy>208</doy><irrigate>100</irrigate></event> -->
+  <!-- 1987-08-10: <event><year>1987</year><doy>222</doy><irrigate>100</irrigate></event> -->
+  <!-- 1987-08-24: <event><year>1987</year><doy>236</doy><irrigate>100</irrigate></event> -->
+  <!-- 1987-09-07: <event><year>1987</year><doy>250</doy><irrigate>100</irrigate></event> -->
+  <!-- 1987-09-21: <event><year>1987</year><doy>264</doy><irrigate>100</irrigate></event> -->
+  <!-- 1988-04-01: <event><year>1988</year><doy>92</doy><irrigate>100</irrigate></event> -->
+  <!-- 1988-04-15: <event><year>1988</year><doy>106</doy><irrigate>100</irrigate></event> -->
+  <!-- 1988-04-29: <event><year>1988</year><doy>120</doy><irrigate>100</irrigate></event> -->
+  <!-- 1988-05-13: <event><year>1988</year><doy>134</doy><irrigate>100</irrigate></event> -->
+  <!-- 1988-05-27: <event><year>1988</year><doy>148</doy><irrigate>100</irrigate></event> -->
+  <!-- 1988-06-01 -->
+  <event><year>1988</year><doy>153</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 1988-06-10: <event><year>1988</year><doy>162</doy><irrigate>100</irrigate></event> -->
+  <!-- 1988-06-24: <event><year>1988</year><doy>176</doy><irrigate>100</irrigate></event> -->
+  <!-- 1988-07-08: <event><year>1988</year><doy>190</doy><irrigate>100</irrigate></event> -->
+  <!-- 1988-07-22: <event><year>1988</year><doy>204</doy><irrigate>100</irrigate></event> -->
+  <!-- 1988-08-05: <event><year>1988</year><doy>218</doy><irrigate>100</irrigate></event> -->
+  <!-- 1988-08-19: <event><year>1988</year><doy>232</doy><irrigate>100</irrigate></event> -->
+  <!-- 1988-09-02: <event><year>1988</year><doy>246</doy><irrigate>100</irrigate></event> -->
+  <!-- 1988-09-16: <event><year>1988</year><doy>260</doy><irrigate>100</irrigate></event> -->
+  <!-- 1988-09-30: <event><year>1988</year><doy>274</doy><irrigate>100</irrigate></event> -->
+  <!-- 1989-04-01: <event><year>1989</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 1989-04-15: <event><year>1989</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 1989-04-29: <event><year>1989</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 1989-05-13: <event><year>1989</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 1989-05-27: <event><year>1989</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 1989-06-01 -->
+  <event><year>1989</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 1989-06-10: <event><year>1989</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 1989-06-24: <event><year>1989</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 1989-07-08: <event><year>1989</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 1989-07-22: <event><year>1989</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 1989-08-05: <event><year>1989</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 1989-08-19: <event><year>1989</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 1989-09-02: <event><year>1989</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 1989-09-16: <event><year>1989</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 1989-09-30: <event><year>1989</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 1990-04-01: <event><year>1990</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 1990-04-15: <event><year>1990</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 1990-04-29: <event><year>1990</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 1990-05-13: <event><year>1990</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 1990-05-27: <event><year>1990</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 1990-06-01 -->
+  <event><year>1990</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 1990-06-10: <event><year>1990</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 1990-06-24: <event><year>1990</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 1990-07-08: <event><year>1990</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 1990-07-22: <event><year>1990</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 1990-08-05: <event><year>1990</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 1990-08-19: <event><year>1990</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 1990-09-02: <event><year>1990</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 1990-09-16: <event><year>1990</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 1990-09-30: <event><year>1990</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 1991-04-01: <event><year>1991</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 1991-04-15: <event><year>1991</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 1991-04-29: <event><year>1991</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 1991-05-13: <event><year>1991</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 1991-05-27: <event><year>1991</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 1991-06-01 -->
+  <event><year>1991</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 1991-06-10: <event><year>1991</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 1991-06-24: <event><year>1991</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 1991-07-08: <event><year>1991</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 1991-07-22: <event><year>1991</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 1991-08-05: <event><year>1991</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 1991-08-19: <event><year>1991</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 1991-09-02: <event><year>1991</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 1991-09-16: <event><year>1991</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 1991-09-30: <event><year>1991</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 1992-04-01: <event><year>1992</year><doy>92</doy><irrigate>100</irrigate></event> -->
+  <!-- 1992-04-15: <event><year>1992</year><doy>106</doy><irrigate>100</irrigate></event> -->
+  <!-- 1992-04-29: <event><year>1992</year><doy>120</doy><irrigate>100</irrigate></event> -->
+  <!-- 1992-05-13: <event><year>1992</year><doy>134</doy><irrigate>100</irrigate></event> -->
+  <!-- 1992-05-27: <event><year>1992</year><doy>148</doy><irrigate>100</irrigate></event> -->
+  <!-- 1992-06-01 -->
+  <event><year>1992</year><doy>153</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 1992-06-10: <event><year>1992</year><doy>162</doy><irrigate>100</irrigate></event> -->
+  <!-- 1992-06-24: <event><year>1992</year><doy>176</doy><irrigate>100</irrigate></event> -->
+  <!-- 1992-07-08: <event><year>1992</year><doy>190</doy><irrigate>100</irrigate></event> -->
+  <!-- 1992-07-22: <event><year>1992</year><doy>204</doy><irrigate>100</irrigate></event> -->
+  <!-- 1992-08-05: <event><year>1992</year><doy>218</doy><irrigate>100</irrigate></event> -->
+  <!-- 1992-08-19: <event><year>1992</year><doy>232</doy><irrigate>100</irrigate></event> -->
+  <!-- 1992-09-02: <event><year>1992</year><doy>246</doy><irrigate>100</irrigate></event> -->
+  <!-- 1992-09-16: <event><year>1992</year><doy>260</doy><irrigate>100</irrigate></event> -->
+  <!-- 1992-09-30: <event><year>1992</year><doy>274</doy><irrigate>100</irrigate></event> -->
+  <!-- 1993-04-01: <event><year>1993</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 1993-04-15: <event><year>1993</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 1993-04-29: <event><year>1993</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 1993-05-13: <event><year>1993</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 1993-05-27: <event><year>1993</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 1993-06-01 -->
+  <event><year>1993</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 1993-06-10: <event><year>1993</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 1993-06-24: <event><year>1993</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 1993-07-08: <event><year>1993</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 1993-07-22: <event><year>1993</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 1993-08-05: <event><year>1993</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 1993-08-19: <event><year>1993</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 1993-09-02: <event><year>1993</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 1993-09-16: <event><year>1993</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 1993-09-30: <event><year>1993</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 1994-04-01: <event><year>1994</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 1994-04-15: <event><year>1994</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 1994-04-29: <event><year>1994</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 1994-05-13: <event><year>1994</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 1994-05-27: <event><year>1994</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 1994-06-01 -->
+  <event><year>1994</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 1994-06-10: <event><year>1994</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 1994-06-24: <event><year>1994</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 1994-07-08: <event><year>1994</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 1994-07-22: <event><year>1994</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 1994-08-05: <event><year>1994</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 1994-08-19: <event><year>1994</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 1994-09-02: <event><year>1994</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 1994-09-16: <event><year>1994</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 1994-09-30: <event><year>1994</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 1995-04-01: <event><year>1995</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 1995-04-15: <event><year>1995</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 1995-04-29: <event><year>1995</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 1995-05-13: <event><year>1995</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 1995-05-27: <event><year>1995</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 1995-06-01 -->
+  <event><year>1995</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 1995-06-10: <event><year>1995</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 1995-06-24: <event><year>1995</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 1995-07-08: <event><year>1995</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 1995-07-22: <event><year>1995</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 1995-08-05: <event><year>1995</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 1995-08-19: <event><year>1995</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 1995-09-02: <event><year>1995</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 1995-09-16: <event><year>1995</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 1995-09-30: <event><year>1995</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 1996-04-01: <event><year>1996</year><doy>92</doy><irrigate>100</irrigate></event> -->
+  <!-- 1996-04-15: <event><year>1996</year><doy>106</doy><irrigate>100</irrigate></event> -->
+  <!-- 1996-04-29: <event><year>1996</year><doy>120</doy><irrigate>100</irrigate></event> -->
+  <!-- 1996-05-13: <event><year>1996</year><doy>134</doy><irrigate>100</irrigate></event> -->
+  <!-- 1996-05-27: <event><year>1996</year><doy>148</doy><irrigate>100</irrigate></event> -->
+  <!-- 1996-06-01 -->
+  <event><year>1996</year><doy>153</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 1996-06-10: <event><year>1996</year><doy>162</doy><irrigate>100</irrigate></event> -->
+  <!-- 1996-06-24: <event><year>1996</year><doy>176</doy><irrigate>100</irrigate></event> -->
+  <!-- 1996-07-08: <event><year>1996</year><doy>190</doy><irrigate>100</irrigate></event> -->
+  <!-- 1996-07-22: <event><year>1996</year><doy>204</doy><irrigate>100</irrigate></event> -->
+  <!-- 1996-08-05: <event><year>1996</year><doy>218</doy><irrigate>100</irrigate></event> -->
+  <!-- 1996-08-19: <event><year>1996</year><doy>232</doy><irrigate>100</irrigate></event> -->
+  <!-- 1996-09-02: <event><year>1996</year><doy>246</doy><irrigate>100</irrigate></event> -->
+  <!-- 1996-09-16: <event><year>1996</year><doy>260</doy><irrigate>100</irrigate></event> -->
+  <!-- 1996-09-30: <event><year>1996</year><doy>274</doy><irrigate>100</irrigate></event> -->
+  <!-- 1997-04-01: <event><year>1997</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 1997-04-15: <event><year>1997</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 1997-04-29: <event><year>1997</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 1997-05-13: <event><year>1997</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 1997-05-27: <event><year>1997</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 1997-06-01 -->
+  <event><year>1997</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 1997-06-10: <event><year>1997</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 1997-06-24: <event><year>1997</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 1997-07-08: <event><year>1997</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 1997-07-22: <event><year>1997</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 1997-08-05: <event><year>1997</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 1997-08-19: <event><year>1997</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 1997-09-02: <event><year>1997</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 1997-09-16: <event><year>1997</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 1997-09-30: <event><year>1997</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 1998-04-01: <event><year>1998</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 1998-04-15: <event><year>1998</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 1998-04-29: <event><year>1998</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 1998-05-13: <event><year>1998</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 1998-05-27: <event><year>1998</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 1998-06-01 -->
+  <event><year>1998</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 1998-06-10: <event><year>1998</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 1998-06-24: <event><year>1998</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 1998-07-08: <event><year>1998</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 1998-07-22: <event><year>1998</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 1998-08-05: <event><year>1998</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 1998-08-19: <event><year>1998</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 1998-09-02: <event><year>1998</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 1998-09-16: <event><year>1998</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 1998-09-30: <event><year>1998</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 1999-04-01: <event><year>1999</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 1999-04-15: <event><year>1999</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 1999-04-29: <event><year>1999</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 1999-05-13: <event><year>1999</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 1999-05-27: <event><year>1999</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 1999-06-01 -->
+  <event><year>1999</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 1999-06-10: <event><year>1999</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 1999-06-24: <event><year>1999</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 1999-07-08: <event><year>1999</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 1999-07-22: <event><year>1999</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 1999-08-05: <event><year>1999</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 1999-08-19: <event><year>1999</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 1999-09-02: <event><year>1999</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 1999-09-16: <event><year>1999</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 1999-09-30: <event><year>1999</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 2000-04-01: <event><year>2000</year><doy>92</doy><irrigate>100</irrigate></event> -->
+  <!-- 2000-04-15: <event><year>2000</year><doy>106</doy><irrigate>100</irrigate></event> -->
+  <!-- 2000-04-29: <event><year>2000</year><doy>120</doy><irrigate>100</irrigate></event> -->
+  <!-- 2000-05-13: <event><year>2000</year><doy>134</doy><irrigate>100</irrigate></event> -->
+  <!-- 2000-05-27: <event><year>2000</year><doy>148</doy><irrigate>100</irrigate></event> -->
+  <!-- 2000-06-01 -->
+  <event><year>2000</year><doy>153</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2000-06-10: <event><year>2000</year><doy>162</doy><irrigate>100</irrigate></event> -->
+  <!-- 2000-06-24: <event><year>2000</year><doy>176</doy><irrigate>100</irrigate></event> -->
+  <!-- 2000-07-08: <event><year>2000</year><doy>190</doy><irrigate>100</irrigate></event> -->
+  <!-- 2000-07-22: <event><year>2000</year><doy>204</doy><irrigate>100</irrigate></event> -->
+  <!-- 2000-08-05: <event><year>2000</year><doy>218</doy><irrigate>100</irrigate></event> -->
+  <!-- 2000-08-19: <event><year>2000</year><doy>232</doy><irrigate>100</irrigate></event> -->
+  <!-- 2000-09-02: <event><year>2000</year><doy>246</doy><irrigate>100</irrigate></event> -->
+  <!-- 2000-09-16: <event><year>2000</year><doy>260</doy><irrigate>100</irrigate></event> -->
+  <!-- 2000-09-30: <event><year>2000</year><doy>274</doy><irrigate>100</irrigate></event> -->
+  <!-- 2001-04-01: <event><year>2001</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 2001-04-15: <event><year>2001</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 2001-04-29: <event><year>2001</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 2001-05-13: <event><year>2001</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 2001-05-27: <event><year>2001</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 2001-06-01 -->
+  <event><year>2001</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2001-06-10: <event><year>2001</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 2001-06-24: <event><year>2001</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 2001-07-08: <event><year>2001</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 2001-07-22: <event><year>2001</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 2001-08-05: <event><year>2001</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 2001-08-19: <event><year>2001</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 2001-09-02: <event><year>2001</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 2001-09-16: <event><year>2001</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 2001-09-30: <event><year>2001</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 2002-04-01: <event><year>2002</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 2002-04-15: <event><year>2002</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 2002-04-29: <event><year>2002</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 2002-05-13: <event><year>2002</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 2002-05-27: <event><year>2002</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 2002-06-01 -->
+  <event><year>2002</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2002-06-10: <event><year>2002</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 2002-06-24: <event><year>2002</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 2002-07-08: <event><year>2002</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 2002-07-22: <event><year>2002</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 2002-08-05: <event><year>2002</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 2002-08-19: <event><year>2002</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 2002-09-02: <event><year>2002</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 2002-09-16: <event><year>2002</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 2002-09-30: <event><year>2002</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 2003-04-01: <event><year>2003</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 2003-04-15: <event><year>2003</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 2003-04-29: <event><year>2003</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 2003-05-13: <event><year>2003</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 2003-05-27: <event><year>2003</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 2003-06-01 -->
+  <event><year>2003</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2003-06-10: <event><year>2003</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 2003-06-24: <event><year>2003</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 2003-07-08: <event><year>2003</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 2003-07-22: <event><year>2003</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 2003-08-05: <event><year>2003</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 2003-08-19: <event><year>2003</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 2003-09-02: <event><year>2003</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 2003-09-16: <event><year>2003</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 2003-09-30: <event><year>2003</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 2004-04-01: <event><year>2004</year><doy>92</doy><irrigate>100</irrigate></event> -->
+  <!-- 2004-04-15: <event><year>2004</year><doy>106</doy><irrigate>100</irrigate></event> -->
+  <!-- 2004-04-29: <event><year>2004</year><doy>120</doy><irrigate>100</irrigate></event> -->
+  <!-- 2004-05-13: <event><year>2004</year><doy>134</doy><irrigate>100</irrigate></event> -->
+  <!-- 2004-05-27: <event><year>2004</year><doy>148</doy><irrigate>100</irrigate></event> -->
+  <!-- 2004-06-01 -->
+  <event><year>2004</year><doy>153</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2004-06-10: <event><year>2004</year><doy>162</doy><irrigate>100</irrigate></event> -->
+  <!-- 2004-06-24: <event><year>2004</year><doy>176</doy><irrigate>100</irrigate></event> -->
+  <!-- 2004-07-08: <event><year>2004</year><doy>190</doy><irrigate>100</irrigate></event> -->
+  <!-- 2004-07-22: <event><year>2004</year><doy>204</doy><irrigate>100</irrigate></event> -->
+  <!-- 2004-08-05: <event><year>2004</year><doy>218</doy><irrigate>100</irrigate></event> -->
+  <!-- 2004-08-19: <event><year>2004</year><doy>232</doy><irrigate>100</irrigate></event> -->
+  <!-- 2004-09-02: <event><year>2004</year><doy>246</doy><irrigate>100</irrigate></event> -->
+  <!-- 2004-09-16: <event><year>2004</year><doy>260</doy><irrigate>100</irrigate></event> -->
+  <!-- 2004-09-30: <event><year>2004</year><doy>274</doy><irrigate>100</irrigate></event> -->
+  <!-- 2005-04-01: <event><year>2005</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 2005-04-15: <event><year>2005</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 2005-04-29: <event><year>2005</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 2005-05-13: <event><year>2005</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 2005-05-27: <event><year>2005</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 2005-06-01 -->
+  <event><year>2005</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2005-06-10: <event><year>2005</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 2005-06-24: <event><year>2005</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 2005-07-08: <event><year>2005</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 2005-07-22: <event><year>2005</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 2005-08-05: <event><year>2005</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 2005-08-19: <event><year>2005</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 2005-09-02: <event><year>2005</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 2005-09-16: <event><year>2005</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 2005-09-30: <event><year>2005</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 2006-04-01: <event><year>2006</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 2006-04-15: <event><year>2006</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 2006-04-29: <event><year>2006</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 2006-05-13: <event><year>2006</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 2006-05-27: <event><year>2006</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 2006-06-01 -->
+  <event><year>2006</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2006-06-10: <event><year>2006</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 2006-06-24: <event><year>2006</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 2006-07-08: <event><year>2006</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 2006-07-22: <event><year>2006</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 2006-08-05: <event><year>2006</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 2006-08-19: <event><year>2006</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 2006-09-02: <event><year>2006</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 2006-09-16: <event><year>2006</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 2006-09-30: <event><year>2006</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 2007-04-01: <event><year>2007</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 2007-04-15: <event><year>2007</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 2007-04-29: <event><year>2007</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 2007-05-13: <event><year>2007</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 2007-05-27: <event><year>2007</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 2007-06-01 -->
+  <event><year>2007</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2007-06-10: <event><year>2007</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 2007-06-24: <event><year>2007</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 2007-07-08: <event><year>2007</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 2007-07-22: <event><year>2007</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 2007-08-05: <event><year>2007</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 2007-08-19: <event><year>2007</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 2007-09-02: <event><year>2007</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 2007-09-16: <event><year>2007</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 2007-09-30: <event><year>2007</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 2008-04-01: <event><year>2008</year><doy>92</doy><irrigate>100</irrigate></event> -->
+  <!-- 2008-04-15: <event><year>2008</year><doy>106</doy><irrigate>100</irrigate></event> -->
+  <!-- 2008-04-29: <event><year>2008</year><doy>120</doy><irrigate>100</irrigate></event> -->
+  <!-- 2008-05-13: <event><year>2008</year><doy>134</doy><irrigate>100</irrigate></event> -->
+  <!-- 2008-05-27: <event><year>2008</year><doy>148</doy><irrigate>100</irrigate></event> -->
+  <!-- 2008-06-01 -->
+  <event><year>2008</year><doy>153</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2008-06-10: <event><year>2008</year><doy>162</doy><irrigate>100</irrigate></event> -->
+  <!-- 2008-06-24: <event><year>2008</year><doy>176</doy><irrigate>100</irrigate></event> -->
+  <!-- 2008-07-08: <event><year>2008</year><doy>190</doy><irrigate>100</irrigate></event> -->
+  <!-- 2008-07-22: <event><year>2008</year><doy>204</doy><irrigate>100</irrigate></event> -->
+  <!-- 2008-08-05: <event><year>2008</year><doy>218</doy><irrigate>100</irrigate></event> -->
+  <!-- 2008-08-19: <event><year>2008</year><doy>232</doy><irrigate>100</irrigate></event> -->
+  <!-- 2008-09-02: <event><year>2008</year><doy>246</doy><irrigate>100</irrigate></event> -->
+  <!-- 2008-09-16: <event><year>2008</year><doy>260</doy><irrigate>100</irrigate></event> -->
+  <!-- 2008-09-30: <event><year>2008</year><doy>274</doy><irrigate>100</irrigate></event> -->
+  <event><year>2008</year><doy>275</doy>
+    <thin><patch>b1_c</patch><method>below</method><fraction>0.30</fraction></thin>
+    <thin><patch>b1_f</patch><method>below</method><fraction>0.30</fraction></thin>
+    <thin><patch>b1_i</patch><method>below</method><fraction>0.30</fraction></thin>
+    <thin><patch>b1_fi</patch><method>below</method><fraction>0.30</fraction></thin>
+    <thin><patch>b2_c</patch><method>below</method><fraction>0.30</fraction></thin>
+    <thin><patch>b2_f</patch><method>below</method><fraction>0.30</fraction></thin>
+    <thin><patch>b2_i</patch><method>below</method><fraction>0.30</fraction></thin>
+    <thin><patch>b2_fi</patch><method>below</method><fraction>0.30</fraction></thin>
+    <thin><patch>b3_c</patch><method>above</method><fraction>0.30</fraction></thin>
+    <thin><patch>b3_f</patch><method>above</method><fraction>0.30</fraction></thin>
+    <thin><patch>b3_i</patch><method>above</method><fraction>0.30</fraction></thin>
+    <thin><patch>b3_fi</patch><method>above</method><fraction>0.30</fraction></thin>
+    <thin><patch>b4_c</patch><method>above</method><fraction>0.30</fraction></thin>
+    <thin><patch>b4_f</patch><method>above</method><fraction>0.30</fraction></thin>
+    <thin><patch>b4_i</patch><method>above</method><fraction>0.30</fraction></thin>
+    <thin><patch>b4_fi</patch><method>above</method><fraction>0.30</fraction></thin>
+  </event>
+  <!-- 2009-04-01: <event><year>2009</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 2009-04-15: <event><year>2009</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 2009-04-29: <event><year>2009</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 2009-05-13: <event><year>2009</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 2009-05-27: <event><year>2009</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 2009-06-01 -->
+  <event><year>2009</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2009-06-10: <event><year>2009</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 2009-06-24: <event><year>2009</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 2009-07-08: <event><year>2009</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 2009-07-22: <event><year>2009</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 2009-08-05: <event><year>2009</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 2009-08-19: <event><year>2009</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 2009-09-02: <event><year>2009</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 2009-09-16: <event><year>2009</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 2009-09-30: <event><year>2009</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 2010-04-01: <event><year>2010</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 2010-04-15: <event><year>2010</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 2010-04-29: <event><year>2010</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 2010-05-13: <event><year>2010</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 2010-05-27: <event><year>2010</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 2010-06-01 -->
+  <event><year>2010</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2010-06-10: <event><year>2010</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 2010-06-24: <event><year>2010</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 2010-07-08: <event><year>2010</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 2010-07-22: <event><year>2010</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 2010-08-05: <event><year>2010</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 2010-08-19: <event><year>2010</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 2010-09-02: <event><year>2010</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 2010-09-16: <event><year>2010</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 2010-09-30: <event><year>2010</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 2011-04-01: <event><year>2011</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 2011-04-15: <event><year>2011</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 2011-04-29: <event><year>2011</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 2011-05-13: <event><year>2011</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 2011-05-27: <event><year>2011</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 2011-06-01 -->
+  <event><year>2011</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2011-06-10: <event><year>2011</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 2011-06-24: <event><year>2011</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 2011-07-08: <event><year>2011</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 2011-07-22: <event><year>2011</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 2011-08-05: <event><year>2011</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 2011-08-19: <event><year>2011</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 2011-09-02: <event><year>2011</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 2011-09-16: <event><year>2011</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 2011-09-30: <event><year>2011</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 2012-04-01: <event><year>2012</year><doy>92</doy><irrigate>100</irrigate></event> -->
+  <!-- 2012-04-15: <event><year>2012</year><doy>106</doy><irrigate>100</irrigate></event> -->
+  <!-- 2012-04-29: <event><year>2012</year><doy>120</doy><irrigate>100</irrigate></event> -->
+  <!-- 2012-05-13: <event><year>2012</year><doy>134</doy><irrigate>100</irrigate></event> -->
+  <!-- 2012-05-27: <event><year>2012</year><doy>148</doy><irrigate>100</irrigate></event> -->
+  <!-- 2012-06-01 -->
+  <event><year>2012</year><doy>153</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2012-06-10: <event><year>2012</year><doy>162</doy><irrigate>100</irrigate></event> -->
+  <!-- 2012-06-24: <event><year>2012</year><doy>176</doy><irrigate>100</irrigate></event> -->
+  <!-- 2012-07-08: <event><year>2012</year><doy>190</doy><irrigate>100</irrigate></event> -->
+  <!-- 2012-07-22: <event><year>2012</year><doy>204</doy><irrigate>100</irrigate></event> -->
+  <!-- 2012-08-05: <event><year>2012</year><doy>218</doy><irrigate>100</irrigate></event> -->
+  <!-- 2012-08-19: <event><year>2012</year><doy>232</doy><irrigate>100</irrigate></event> -->
+  <!-- 2012-09-02: <event><year>2012</year><doy>246</doy><irrigate>100</irrigate></event> -->
+  <!-- 2012-09-16: <event><year>2012</year><doy>260</doy><irrigate>100</irrigate></event> -->
+  <!-- 2012-09-30: <event><year>2012</year><doy>274</doy><irrigate>100</irrigate></event> -->
+  <!-- 2013-04-01: <event><year>2013</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 2013-04-15: <event><year>2013</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 2013-04-29: <event><year>2013</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 2013-05-13: <event><year>2013</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 2013-05-27: <event><year>2013</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 2013-06-01 -->
+  <event><year>2013</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2013-06-10: <event><year>2013</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 2013-06-24: <event><year>2013</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 2013-07-08: <event><year>2013</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 2013-07-22: <event><year>2013</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 2013-08-05: <event><year>2013</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 2013-08-19: <event><year>2013</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 2013-09-02: <event><year>2013</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 2013-09-16: <event><year>2013</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 2013-09-30: <event><year>2013</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 2014-04-01: <event><year>2014</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 2014-04-15: <event><year>2014</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 2014-04-29: <event><year>2014</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 2014-05-13: <event><year>2014</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 2014-05-27: <event><year>2014</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 2014-06-01 -->
+  <event><year>2014</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2014-06-10: <event><year>2014</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 2014-06-24: <event><year>2014</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 2014-07-08: <event><year>2014</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 2014-07-22: <event><year>2014</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 2014-08-05: <event><year>2014</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 2014-08-19: <event><year>2014</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 2014-09-02: <event><year>2014</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 2014-09-16: <event><year>2014</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 2014-09-30: <event><year>2014</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 2015-04-01: <event><year>2015</year><doy>91</doy><irrigate>100</irrigate></event> -->
+  <!-- 2015-04-15: <event><year>2015</year><doy>105</doy><irrigate>100</irrigate></event> -->
+  <!-- 2015-04-29: <event><year>2015</year><doy>119</doy><irrigate>100</irrigate></event> -->
+  <!-- 2015-05-13: <event><year>2015</year><doy>133</doy><irrigate>100</irrigate></event> -->
+  <!-- 2015-05-27: <event><year>2015</year><doy>147</doy><irrigate>100</irrigate></event> -->
+  <!-- 2015-06-01 -->
+  <event><year>2015</year><doy>152</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2015-06-10: <event><year>2015</year><doy>161</doy><irrigate>100</irrigate></event> -->
+  <!-- 2015-06-24: <event><year>2015</year><doy>175</doy><irrigate>100</irrigate></event> -->
+  <!-- 2015-07-08: <event><year>2015</year><doy>189</doy><irrigate>100</irrigate></event> -->
+  <!-- 2015-07-22: <event><year>2015</year><doy>203</doy><irrigate>100</irrigate></event> -->
+  <!-- 2015-08-05: <event><year>2015</year><doy>217</doy><irrigate>100</irrigate></event> -->
+  <!-- 2015-08-19: <event><year>2015</year><doy>231</doy><irrigate>100</irrigate></event> -->
+  <!-- 2015-09-02: <event><year>2015</year><doy>245</doy><irrigate>100</irrigate></event> -->
+  <!-- 2015-09-16: <event><year>2015</year><doy>259</doy><irrigate>100</irrigate></event> -->
+  <!-- 2015-09-30: <event><year>2015</year><doy>273</doy><irrigate>100</irrigate></event> -->
+  <!-- 2016-04-01: <event><year>2016</year><doy>92</doy><irrigate>100</irrigate></event> -->
+  <!-- 2016-04-15: <event><year>2016</year><doy>106</doy><irrigate>100</irrigate></event> -->
+  <!-- 2016-04-29: <event><year>2016</year><doy>120</doy><irrigate>100</irrigate></event> -->
+  <!-- 2016-05-13: <event><year>2016</year><doy>134</doy><irrigate>100</irrigate></event> -->
+  <!-- 2016-05-27: <event><year>2016</year><doy>148</doy><irrigate>100</irrigate></event> -->
+  <!-- 2016-06-01 -->
+  <event><year>2016</year><doy>153</doy>
+    <fertilize_patch><patch>b1_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b1_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b2_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b3_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_f</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+    <fertilize_patch><patch>b4_fi</patch><NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P></fertilize_patch>
+  </event>
+  <!-- 2016-06-10: <event><year>2016</year><doy>162</doy><irrigate>100</irrigate></event> -->
+  <!-- 2016-06-24: <event><year>2016</year><doy>176</doy><irrigate>100</irrigate></event> -->
+  <!-- 2016-07-08: <event><year>2016</year><doy>190</doy><irrigate>100</irrigate></event> -->
+  <!-- 2016-07-22: <event><year>2016</year><doy>204</doy><irrigate>100</irrigate></event> -->
+  <!-- 2016-08-05: <event><year>2016</year><doy>218</doy><irrigate>100</irrigate></event> -->
+  <!-- 2016-08-19: <event><year>2016</year><doy>232</doy><irrigate>100</irrigate></event> -->
+  <!-- 2016-09-02: <event><year>2016</year><doy>246</doy><irrigate>100</irrigate></event> -->
+  <!-- 2016-09-16: <event><year>2016</year><doy>260</doy><irrigate>100</irrigate></event> -->
+  <!-- 2016-09-30: <event><year>2016</year><doy>274</doy><irrigate>100</irrigate></event> -->
+  <!-- Thinning design: remove 30 percent of basal area from below in two replicates and from above in two replicates per arm. -->
+</eventlist>

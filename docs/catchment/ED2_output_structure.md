@@ -1,6 +1,6 @@
 # Existing HDF5 output structure
 
-Source directory: `scratch/fla/outputs/spinup-svb-1991-2020/init`
+Source directory: `projects/fla/scratch/outputs/spinup-svb-1991-2020/init`
 
 | Type | Files | First | Last |
 |---|---:|---|---|

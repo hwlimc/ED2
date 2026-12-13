@@ -1,7 +1,9 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-12-13T13:57:58.169620+00:00",
+  "updated_utc": "2026-12-13T15:52:28.115688+00:00",
   "project_status": "IN_PROGRESS",
+  "fla_fertilization": "June 1 schedule active in 1987–2016. Tested one application in a short pilot with eight named F/FI recipients at 65 kg N/ha each.",
+  "fla_thinning": "Named-patch handler built locally. January pilot retained 70% of tree basal area in all 16 patches and completed. October 2008 assignment provisional.",
   "source_specification": "docs/ED2_work_inquries.txt",
   "tasks": [
     {
@@ -376,7 +378,9 @@
         "Compared 1991 restart stocks with atmospheric carbon exchange and reconstructed external seed input, and verified the source year conversion.",
         "Pilot verified 18432 records and the expected January seed input",
         "Annual run verified 210240 records, full calendar coverage, and stock telescoping",
-        "Replay completed and trace matched byte for byte"
+        "Replay completed and trace matched byte for byte",
+        "Ros Apptainer pilot completed. Verified both endpoint histories after switching from daily grass to the legacy grass scheme.",
+        "ED2IN-fla 16-patch factorial Apptainer smoke run completed. Validated both HDF5 endpoint histories for 1 polygon, 2 sites, 16 patches, 80 cohorts and the expected 5 PFT IDs in each patch."
       ],
       "errors": [
         "First sandboxed Apptainer attempt denied user namespace; approved escalated rerun succeeded"
@@ -391,7 +395,8 @@
         "ED/src/dynamics/rk4_driver.F90",
         "ED/src/dynamics/euler_driver.f90",
         "ED/src/dynamics/heun_driver.f90",
-        "ED/src/dynamics/hybrid_driver.f90"
+        "ED/src/dynamics/hybrid_driver.f90",
+        "projects/fla/config/ED2IN-fla"
       ]
     },
     {
@@ -404,7 +409,26 @@
       "started_at": "2026-12-13",
       "completed_at": null,
       "remaining_work": "Observation, initialisation, simulation, analysis structure",
-      "next_action": "Build schema pipeline"
+      "next_action": "Build schema pipeline",
+      "files_created": [
+        "docs/MAC_LINUX_HPC.md",
+        "scripts/running/stage_fla_hpc.py",
+        "scripts/running/hpc/run-case.sh",
+        "scripts/running/hpc/submit.sbatch"
+      ],
+      "commands_executed": [
+        "python3 scripts/running/stage_fla_hpc.py scratch/fla/transfer/fla-smoke",
+        "sha256sum --quiet -c SHA256SUMS (relocated bundle)",
+        "run-case.sh relocation-test (local GNU ED2)"
+      ],
+      "tests_performed": [
+        "Relocated bundle checksum and native smoke run passed",
+        "Final restart verified for four sites four patches and 24 cohorts",
+        "Missing model completion marker returns a failure"
+      ],
+      "errors": [
+        "First relocation exposed required chd and dgd files, included in corrected bundle"
+      ]
     },
     {
       "id": "T22",

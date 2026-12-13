@@ -186,7 +186,6 @@ ED/build/make/include.mk.*
 *.sif
 
 # Data
-projects/*/data/met/
 /ecmwf_tools/**/downloads/
 /ecmwf_tools/**/cache/
 __pycache__/
@@ -198,7 +197,8 @@ projects/fla/runs/spinup/
 
 # Logs
 *.log
-projects/*/logs/
+!projects/*/logs/*.log
+!projects/*/logs/**/*.log
 
 # Outputs
 /EDTS/test-outputs/

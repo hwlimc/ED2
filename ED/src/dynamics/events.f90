@@ -28,7 +28,7 @@ subroutine read_events_xml(filename,success)
 end subroutine read_events_xml
 
 
-subroutine prescribed_event(year,doy)
+subroutine prescribed_event(year,doy,thin_event)
   use ed_misc_coms, only: event_file
   implicit none
 
@@ -37,6 +37,10 @@ subroutine prescribed_event(year,doy)
   logical,save :: first = .true.
   integer,save :: next_year = 100000
   integer,save :: next_doy = 367
+  integer, intent(out) :: thin_event
+  integer :: kind
+  character(len=len('fertilize_patch')) :: fertilizer_tag
+  character(256) :: fertilizer_patch
   integer :: curr_year, curr_doy
   integer(kind=4) :: i,j,nevent,nrep
   integer(kind=4),dimension(20) ::pft
@@ -45,6 +49,7 @@ subroutine prescribed_event(year,doy)
 
 
 
+  thin_event = 0
   if (event_file /= '') then
 
      if(first) then  !! is first pass, init vars
@@ -127,33 +132,42 @@ subroutine prescribed_event(year,doy)
                  end do
               end if
 
-              call libxml2f90__ll_exist('DOWN','fertilize',nrep)
-              if(nrep .gt. 0) then
-                 print*,"I say HABER, you say PROCESS"
-                 do j = 1,nrep
+              do kind=1,2
+                 fertilizer_tag='fertilize'
+                 if (kind==2) fertilizer_tag='fertilize_patch'
+                 call libxml2f90__ll_exist('DOWN',trim(fertilizer_tag),nrep)
+                 if(nrep .gt. 0) then
+                    do j = 1,nrep
 
-                    call libxml2f90__ll_selecttag('DOWN','fertilize',j)
-                    rval = 0.0d+0
-                    ! nitrogen
-                    call getConfigREAL  ('NH4','fertilize',j,rval(1),texist)
-                    if(.not.texist) rval(1) = 0.0d+0
-                    call getConfigREAL  ('N03','fertilize',j,rval(2),texist)
-                    if(.not.texist) rval(2) = 0.0d+0
-                    ! Phosphorus
-                    call getConfigREAL  ('P','fertilize',j,rval(3),texist)
-                    if(.not.texist) rval(3) = 0.0d+0
-                    ! Potassium
-                    call getConfigREAL  ('K','fertilize',j,rval(4),texist)
-                    if(.not.texist) rval(4) = 0.0d+0
-                    ! Calcium
-                    call getConfigREAL  ('Ca','fertilize',j,rval(5),texist)
-                    if(.not.texist) rval(5) = 0.0d+0
+                       call libxml2f90__ll_selecttag('DOWN',trim(fertilizer_tag),j)
+                       fertilizer_patch=''
+                       if (kind==2) then
+                          call getConfigSTRING('patch',trim(fertilizer_tag),j,fertilizer_patch,texist)
+                          if (.not.texist .or. fertilizer_patch=='') &
+                             call fatal_error('Missing fertilizer patch','prescribed_event','events.f90')
+                       end if
+                       rval = 0.0d+0
+                       ! nitrogen
+                       call getConfigREAL  ('NH4',trim(fertilizer_tag),j,rval(1),texist)
+                       if(.not.texist) rval(1) = 0.0d+0
+                       call getConfigREAL  ('N03',trim(fertilizer_tag),j,rval(2),texist)
+                       if(.not.texist) rval(2) = 0.0d+0
+                       ! Phosphorus
+                       call getConfigREAL  ('P',trim(fertilizer_tag),j,rval(3),texist)
+                       if(.not.texist) rval(3) = 0.0d+0
+                       ! Potassium
+                       call getConfigREAL  ('K',trim(fertilizer_tag),j,rval(4),texist)
+                       if(.not.texist) rval(4) = 0.0d+0
+                       ! Calcium
+                       call getConfigREAL  ('Ca',trim(fertilizer_tag),j,rval(5),texist)
+                       if(.not.texist) rval(5) = 0.0d+0
 
-                    call event_fertilize(rval(1:5))
+                       call event_fertilize(rval(1:5),fertilizer_patch)
 
-                    call libxml2f90__ll_selecttag('UP','event',i)
-                 end do
-              endif
+                       call libxml2f90__ll_selecttag('UP','event',i)
+                    end do
+                 endif
+              end do
 
               call libxml2f90__ll_exist('DOWN','till',nrep)
               if(nrep .gt. 0) then
@@ -201,8 +215,7 @@ subroutine prescribed_event(year,doy)
 
               !!! PROCESS FORESTRY MANAGEMENT
               call libxml2f90__ll_exist('DOWN','thin',nrep)
-              if(nrep .gt. 0) print*,"There's too many trees around here"
-              !pft, default = all
+              if (nrep > 0) thin_event=i
 
               !!! PROCESS NATURAL DISTURBANCES
               call libxml2f90__ll_exist('DOWN','wind',nrep)
@@ -281,6 +294,137 @@ subroutine prescribed_event(year,doy)
 
 end subroutine prescribed_event
 
+
+! Remove whole trees by reducing stems per ground area. Biomass of removed
+! plants is exported. Surviving individuals retain their size and biomass.
+subroutine event_thin(name,method,fraction,fate)
+  use grid_coms, only: ngrids
+  use ed_misc_coms, only: frqsumi
+  use ed_state_vars, only: edgrid_g, polygontype, sitetype, patchtype, allocate_patchtype, &
+                           deallocate_patchtype,copy_patchtype_mask,copy_patchtype
+  use pft_coms, only: is_grass
+  use update_derived_utils, only: update_cohort_extensive_props, update_patch_derived_props, update_site_derived_props
+  implicit none
+  character(*), intent(in) :: name
+  character(*), intent(in) :: method,fate
+  real(8), intent(in) :: fraction
+  integer :: g,p,s,a,c,n
+  type(polygontype), pointer :: poly
+  type(sitetype), pointer :: site
+  type(patchtype), pointer :: patch
+  type(patchtype) :: survivors
+  logical, allocatable :: eligible(:),keep(:)
+  real(8) :: initial_ba,remaining,ba
+  real :: retained,draw
+  do g=1,ngrids
+     do p=1,edgrid_g(g)%npolygons
+        poly=>edgrid_g(g)%polygon(p)
+        do s=1,poly%nsites
+           site=>poly%site(s)
+           do a=1,site%npatches
+              if (site%pname(a)/=name) cycle
+              patch=>site%patch(a)
+              n=patch%ncohorts
+              if (n==0) cycle
+              eligible=.not.is_grass(patch%pft) .and. patch%nplant>0. .and. patch%dbh>0.
+              allocate(keep(n))
+              keep=.true.
+              initial_ba=sum(dble(patch%basarea)*patch%nplant,mask=eligible)
+              remaining=initial_ba*fraction
+              do while (remaining>0.d0 .and. any(eligible))
+                 if (method=='below') then
+                    c=minloc(patch%dbh,dim=1,mask=eligible)
+                 elseif (method=='above') then
+                    c=maxloc(patch%dbh,dim=1,mask=eligible)
+                 else
+                    call random_number(draw)
+                    c=minloc(patch%dbh,dim=1,mask=eligible)
+                    if(draw>0.5) c=maxloc(patch%dbh,dim=1,mask=eligible)
+                 end if
+                 eligible(c)=.false.
+                 ba=dble(patch%basarea(c))*patch%nplant(c)
+                 if (ba<=0.d0) cycle
+                 retained=real(max(0.d0,1.d0-remaining/ba))
+                 if (fate=='whole_tree' .or. fate=='stem_only') then
+                    site%cbudget_loss2yield(a)=site%cbudget_loss2yield(a)+frqsumi*(1.-retained)*patch%nplant(c) &
+                       *(patch%balive(c)+patch%bdeada(c)+patch%bdeadb(c)+patch%bstorage(c))
+                 endif
+                 if (fate/='whole_tree' .and. fate/='whole_tree_no_stump' .and. fate/='stem_only') &
+                    call fatal_error('Unknown thinning fate','event_thin','events.f90')
+                 if (patch%leaf_resolvable(c)) then
+                    site%ebudget_hcapeffect(a)=site%ebudget_hcapeffect(a)-(1.-retained)*frqsumi*patch%leaf_energy(c)
+                    site%wbudget_wcapeffect(a)=site%wbudget_wcapeffect(a)-(1.-retained)*frqsumi* &
+                       (patch%leaf_water(c)+patch%leaf_water_im2(c))
+                 end if
+                 if (patch%wood_resolvable(c)) then
+                    site%ebudget_hcapeffect(a)=site%ebudget_hcapeffect(a)-(1.-retained)*frqsumi*patch%wood_energy(c)
+                    site%wbudget_wcapeffect(a)=site%wbudget_wcapeffect(a)-(1.-retained)*frqsumi* &
+                       (patch%wood_water(c)+patch%wood_water_im2(c))
+                 end if
+                 keep(c)=retained>0.
+                 if (keep(c)) call update_cohort_extensive_props(patch,c,c,retained)
+                 remaining=max(0.d0,remaining-ba)
+              end do
+              if (.not.all(keep)) then
+                 call allocate_patchtype(survivors,count(keep))
+                 if (any(keep)) call copy_patchtype_mask(patch,survivors,keep,n,count(keep))
+                 call deallocate_patchtype(patch)
+                 call allocate_patchtype(patch,count(keep))
+                 if (any(keep)) call copy_patchtype(survivors,patch,1,count(keep),1,count(keep))
+                 call deallocate_patchtype(survivors)
+              end if
+              deallocate(eligible,keep)
+              call update_patch_derived_props(site,a,.true.)
+              call update_site_derived_props(poly,0,s)
+              ba=0.d0
+              if (patch%ncohorts>0) ba=sum(dble(patch%basarea)*patch%nplant,mask=.not.is_grass(patch%pft))
+              write(*,*) 'THIN ',trim(name),' initial and retained tree BA (m2/ha): ',initial_ba,ba
+           end do
+        end do
+     end do
+  end do
+end subroutine event_thin
+
+subroutine apply_thinning_event(i)
+  use ed_state_vars, only: filltab_alltypes, edgrid_g
+  use grid_coms, only: ngrids
+  use update_derived_utils, only: update_polygon_derived_props
+  use rk4_integ_utils, only: initialize_rk4patches
+  implicit none
+  integer, intent(in) :: i
+  integer :: j,nrep,g
+  character(256) :: patch_name,method,fate
+  logical :: texist
+  real(8) :: fraction
+  call libxml2f90__ll_selectlist('EVENTS')
+  call libxml2f90__ll_selecttag('ACT','eventlist',1)
+  call libxml2f90__ll_selecttag('DOWN','event',i)
+  call libxml2f90__ll_exist('DOWN','thin',nrep)
+  do j=1,nrep
+     call libxml2f90__ll_selecttag('DOWN','thin',j)
+     call getConfigSTRING('patch','thin',j,patch_name,texist)
+     if (.not.texist) call fatal_error('Missing patch','prescribed_event','events.f90')
+     call getConfigSTRING('method','thin',j,method,texist)
+     if (.not.texist) call fatal_error('Missing method','prescribed_event','events.f90')
+     call getConfigSTRING('fate','thin',j,fate,texist)
+     if (.not.texist) fate='whole_tree'
+     if (method /= 'below' .and. method /= 'above' .and. method /= 'random') &
+        call fatal_error('Unknown thin method','prescribed_event','events.f90')
+     call getConfigREAL('intensity','thin',j,fraction,texist)
+     if (.not.texist) call getConfigREAL('fraction','thin',j,fraction,texist)
+     if (.not.texist) call fatal_error('Missing fraction','prescribed_event','events.f90')
+     if (.not.(fraction>=0.d0 .and. fraction<=1.d0)) &
+        call fatal_error('Invalid thinning fraction','prescribed_event','events.f90')
+     call event_thin(trim(patch_name),method,fraction,fate)
+     call libxml2f90__ll_selecttag('UP','event',i)
+  end do
+  call libxml2f90__ll_selecttag('UP','eventlist',1)
+  do g=1,ngrids
+     call update_polygon_derived_props(edgrid_g(g))
+  end do
+  call initialize_rk4patches(.false.)
+  call filltab_alltypes
+end subroutine apply_thinning_event
 
 subroutine event_harvest(agb_frac8,bgb_frac8,fol_frac8,stor_frac8)
   use stable_cohorts, only : is_resolvable
@@ -583,12 +727,14 @@ subroutine event_planting(pft,density8)
 
 end subroutine event_planting
 
-subroutine event_fertilize(rval8)
+subroutine event_fertilize(rval8,name)
   use update_derived_utils, only : update_patch_derived_props, update_site_derived_props
   use grid_coms, only : ngrids
   use ed_state_vars,only: edgrid_g, &
        edtype,polygontype,sitetype, &
        patchtype,allocate_patchtype,copy_patchtype,deallocate_patchtype
+  implicit none
+  character(*), intent(in) :: name
   real(kind=8),intent(in),dimension(5) :: rval8
 
   real :: nh4,no3,p,k,ca
@@ -604,18 +750,6 @@ subroutine event_fertilize(rval8)
   k   = real(rval8(4))
   ca  = real(rval8(5))
 
-  print*,"----------------------------"
-  print*,"----------------------------"
-  print*,"----------------------------"
-  print*,"----------------------------"
-  print*,"         FERTILIZE          "
-  print*,"----------------------------"
-  print*,"----------------------------"
-  print*,"----------------------------"
-  print*,"----------------------------"
-  print*,""
-  print*,rval8
-
   do ifm = 1,ngrids
      cgrid => edgrid_g(ifm)
      do ipy = 1,cgrid%npolygons
@@ -628,9 +762,13 @@ subroutine event_fertilize(rval8)
 
            do ipa=1,csite%npatches
 
-              cpatch => csite%patch(ipa)
+              if (name /= '') then
+                 if (csite%pname(ipa) /= name) cycle
+              end if
 
               csite%mineralized_soil_N(ipa) = max(0.0,csite%mineralized_soil_N(ipa) + nh4 + no3)
+
+              if (name /= '') write(*,*) 'FERTILIZE ',trim(name),' kg N/m2 added: ',nh4+no3
 
               !! update patch properties
               call update_patch_derived_props(csite,ipa,.true.)

@@ -9,7 +9,7 @@ from pathlib import Path
 import h5py
 
 ROOT = Path(__file__).resolve().parents[3]
-OUTPUT = ROOT / "scratch/fla/outputs/catchment-100ha-1991"
+OUTPUT = ROOT / "projects/fla/scratch/outputs/catchment-100ha-1991"
 REPORT = ROOT / "docs/catchment"
 ED2_YEAR_DAYS = 365.2425  # ED/src/memory/consts_coms.F90
 CARBON = ("GPP", "NPP", "PLRESP", "RH", "NEP")

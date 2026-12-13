@@ -10,7 +10,7 @@ import h5py
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
-OUTPUT = ROOT / "scratch/fla/outputs/spinup-svb-1991-2020/init"
+OUTPUT = ROOT / "projects/fla/scratch/outputs/spinup-svb-1991-2020/init"
 REPORT = ROOT / "docs/catchment"
 
 # Definitions checked against the installed ED2 source. Monthly and daily means

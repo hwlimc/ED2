@@ -1,0 +1,240 @@
+ED2 root:       /home/hlim/ED2
+Run directory:  /home/hlim/ED2/projects/fla/config
+Image:          /home/hlim/ED2/containers/ed2-intel.sif
+Container:      apptainer
+OMP threads:    2
+Namelists to run (1):
+  - ED2IN-fla-catchment-100ha-nofusion
+Namelist:       ED2IN-fla-catchment-100ha-nofusion
++---------------- MPI parallel info: --------------------+
++  - Machnum  =      0
++  - Machsize =      1
++---------------- OMP parallel info: --------------------+
++  - thread  use:       2
++  - threads max:       2
++  - cpu     use:       2
++  - cpus    max:      16
++  Note: Max vals are for node, not sockets.
++--------------------------------------------------------+
+ + Read namelist information.
+ + Copy most namelist variables.
+ + Check whether to restore the run.
+ + Copy initialisation-dependent variables.
++------------------------------------------------------------+
+|           Ecosystem Demography Model, version 2.2           
++------------------------------------------------------------+
+|  Input namelist filename is ED2IN-fla-catchment-100ha-nofusion
+|
+|  Single process execution on INITIAL run.
++------------------------------------------------------------+
+ Welcome to ed_load_work_from_history!
+  => Generating the land/sea mask.
+ + Work allocation, node     1;
+ + Polygon array allocation, node     1;
+ + Memory successfully allocated on node     1;
+ [+] Init_random_seed...
+ [+] Load_Ed_Ecosystem_Params...
+----------------------------------------
+  Treefall disturbance parameters:
+  - LAMBDA_REF  =  0.00000E+00
+  - LAMBDA_EFF  =  0.00000E+00
+  - TIME2CANOPY =  3.40282E+38
+----------------------------------------
+ [+] Checking for XML config...
+ [+] Init_derived_params_after_xml...
+ [+] Write parameters to xml...
+ Wrote Config Record:../outputs/catchment-100ha-nofusion/history.xml
+ [+] Set_Polygon_Coordinates...
+ [+] Alloc_Soilgrid...
+ [+] Sfcdata_ED...
+ [+] Load_Ecosystem_State...
+ + Doing sequential initialization over nodes.
+ + Initialise from ED2 initial conditions file. Node: 001
+ [-] filelist_f: Checking prefix:  /home/hlim/ED2/scratch/fla/inputs/catchment_100ha/inits/demo100.
+                 Prefix length:       64
+ +  Showing all     3 files:
+   [-] File #:      1 /home/hlim/ED2/scratch/fla/inputs/catchment_100ha/inits/demo100.lat64.1667lon19.75.css
+   [-] File #:      2 /home/hlim/ED2/scratch/fla/inputs/catchment_100ha/inits/demo100.lat64.1667lon19.75.pss
+   [-] File #:      3 /home/hlim/ED2/scratch/fla/inputs/catchment_100ha/inits/demo100.lat64.1667lon19.75.sss
++ Using site file: /home/hlim/ED2/scratch/fla/inputs/catchment_100ha/inits/demo100.lat64.1667lon19.75.sss
+Using patch file: /home/hlim/ED2/scratch/fla/inputs/catchment_100ha/inits/demo100.lat64.1667lon19.75.pss
+Using cohort file: /home/hlim/ED2/scratch/fla/inputs/catchment_100ha/inits/demo100.lat64.1667lon19.75.css
+ + Initializing phenology. Node: 001
+ - Reading thermal sums.
+ + Initializing anthropogenic disturbance forcing. Node: 001
+ 
+   -------------------------------------------------------
+ Soil information:
+ 
+ Polygon name               : history
+ Longitude                  :      19.750
+ Latitude                   :      64.167
+ Prescribed sand and clay   :           T
+ # of sites                 :           4
+ 
+ Site :           1
+   - Type :           1
+   - Clay fraction            =  2.70000E-01
+   - Sand fraction            =  3.60000E-01
+   - Silt fraction            =  3.70000E-01
+   - SOC content              =  2.20000E-02
+   - Soil pH                  =  4.50000E+00
+   - Cation exchange capacity =  1.20000E-01
+   - Dry bulk density         =  1.18000E+03
+   - Heat capacity            =  1.24850E+06
+   - Saturated hydr. conduct. =  3.38323E-06
+   - SLBS                     =  7.23100E+00
+   - SLNM                     =  1.38293E-01
+   - SLTT                     =  1.00000E+00
+ + Matric potential [m]: 
+   - Dry air soil             = -3.16112E+02
+   - Wilting point            = -1.52957E+02
+   - Fire point               = -1.42760E+02
+   - Leaf-shedding point      = -1.22366E+02
+   - Field capacity           = -7.35028E+00
+   - Bubbling point           = -2.69836E-01
+   - Saturation               = -2.69836E-01
+   - Porosity                 = -2.69836E-01
+ + Volumetric soil moisture [m3/m3]: 
+   - Residual                 =  1.67066E-01
+   - Dry air soil             =  1.67066E-01
+   - Wilting point            =  1.84709E-01
+   - Fire point               =  1.86480E-01
+   - Leaf-shedding point      =  1.90498E-01
+   - Field capacity           =  2.81058E-01
+   - Bubbling point           =  4.43890E-01
+   - Saturation               =  4.43890E-01
+   - Porosity                 =  4.43890E-01
+ 
+ Site :           2
+   - Type :           2
+   - Clay fraction            =  1.20000E-01
+   - Sand fraction            =  6.80000E-01
+   - Silt fraction            =  2.00000E-01
+   - SOC content              =  2.20000E-02
+   - Soil pH                  =  4.50000E+00
+   - Cation exchange capacity =  1.20000E-01
+   - Dry bulk density         =  1.18000E+03
+   - Heat capacity            =  1.30213E+06
+   - Saturated hydr. conduct. =  1.06790E-05
+   - SLBS                     =  4.78000E+00
+   - SLNM                     =  2.09205E-01
+   - SLTT                     =  1.00000E+00
+ + Matric potential [m]: 
+   - Dry air soil             = -3.16112E+02
+   - Wilting point            = -1.52957E+02
+   - Fire point               = -1.42760E+02
+   - Leaf-shedding point      = -1.22366E+02
+   - Field capacity           = -3.38057E+00
+   - Bubbling point           = -1.04713E-01
+   - Saturation               = -1.04713E-01
+   - Porosity                 = -1.04713E-01
+ + Volumetric soil moisture [m3/m3]: 
+   - Residual                 =  7.55755E-02
+   - Dry air soil             =  7.55755E-02
+   - Wilting point            =  8.79705E-02
+   - Fire point               =  8.92495E-02
+   - Leaf-shedding point      =  9.21746E-02
+   - Field capacity           =  1.95296E-01
+   - Bubbling point           =  4.04000E-01
+   - Saturation               =  4.04000E-01
+   - Porosity                 =  4.04000E-01
+ 
+ Site :           3
+   - Type :           3
+   - Clay fraction            =  2.10000E-01
+   - Sand fraction            =  4.90000E-01
+   - Silt fraction            =  3.00000E-01
+   - SOC content              =  2.20000E-02
+   - Soil pH                  =  4.50000E+00
+   - Cation exchange capacity =  1.20000E-01
+   - Dry bulk density         =  1.18000E+03
+   - Heat capacity            =  1.27101E+06
+   - Saturated hydr. conduct. =  5.38929E-06
+   - SLBS                     =  6.25000E+00
+   - SLNM                     =  1.60000E-01
+   - SLTT                     =  1.00000E+00
+ + Matric potential [m]: 
+   - Dry air soil             = -3.16112E+02
+   - Wilting point            = -1.52957E+02
+   - Fire point               = -1.42760E+02
+   - Leaf-shedding point      = -1.22366E+02
+   - Field capacity           = -5.52778E+00
+   - Bubbling point           = -1.83443E-01
+   - Saturation               = -1.83443E-01
+   - Porosity                 = -1.83443E-01
+ + Volumetric soil moisture [m3/m3]: 
+   - Residual                 =  1.29800E-01
+   - Dry air soil             =  1.29800E-01
+   - Wilting point            =  1.45786E-01
+   - Fire point               =  1.47405E-01
+   - Leaf-shedding point      =  1.51085E-01
+   - Field capacity           =  2.47994E-01
+   - Bubbling point           =  4.27650E-01
+   - Saturation               =  4.27650E-01
+   - Porosity                 =  4.27650E-01
+ 
+ Site :           4
+   - Type :           4
+   - Clay fraction            =  3.20000E-01
+   - Sand fraction            =  3.10000E-01
+   - Silt fraction            =  3.70000E-01
+   - SOC content              =  3.50000E-02
+   - Soil pH                  =  4.50000E+00
+   - Cation exchange capacity =  1.20000E-01
+   - Dry bulk density         =  9.50000E+02
+   - Heat capacity            =  1.24378E+06
+   - Saturated hydr. conduct. =  2.71851E-06
+   - SLBS                     =  8.03100E+00
+   - SLNM                     =  1.24518E-01
+   - SLTT                     =  1.00000E+00
+ + Matric potential [m]: 
+   - Dry air soil             = -3.16112E+02
+   - Wilting point            = -1.52957E+02
+   - Fire point               = -1.42760E+02
+   - Leaf-shedding point      = -1.22366E+02
+   - Field capacity           = -7.92080E+00
+   - Bubbling point           = -3.01023E-01
+   - Saturation               = -3.01023E-01
+   - Porosity                 = -3.01023E-01
+ + Volumetric soil moisture [m3/m3]: 
+   - Residual                 =  1.88879E-01
+   - Dry air soil             =  1.88879E-01
+   - Wilting point            =  2.06748E-01
+   - Fire point               =  2.08532E-01
+   - Leaf-shedding point      =  2.12573E-01
+   - Field capacity           =  2.98914E-01
+   - Bubbling point           =  4.49140E-01
+   - Saturation               =  4.49140E-01
+   - Porosity                 =  4.49140E-01
+   -------------------------------------------------------
+ 
+ [+] Init_Met_Drivers...
+ [+] Read_Met_Drivers_Init...
+------------------------------
+ - METCYC1 =         1991
+ - METCYCF =         2020
+ - NYEARS  =            1
+------------------------------
+        IYEAR     YEAR_USE
+            1         1991
+------------------------------
+ 
+ [+] Update_met_drivers...
+ [+] Ed_Init_Atm...
+Total count in node        1 for grid        1 : POLYGONS=        1 SITES=        4 PATCHES=        4 COHORTS=       24
+Grid:      1 Poly:      1 Lon:   19.7500 Lat:    64.1667 Nplants:    0.0767 Avg. LAI:    2.10 Avg. AGB:    3.46 NPatches:      4 NCohorts:     24
+ [+] initHydrology...
+initHydrology | mynum=         1 ngrids=         1 mpolys=         1 msites=         4
+Allocated | mynum=         1 ngrids=         1 mpolys=         1 msites=         4
+Updated | mynum=         1 ngrids=         1 mpolys=         1 msites=         4
+Deallocated | mynum=         1 ngrids=         1 mpolys=         1 msites=         4
+ [+] Filltab_Alltypes...
+ [+] Find frqsum...
+
+ === Finish initialization; CPU(sec)=0.15; Wall(sec)=0.36; Time integration starts (ed_model) ===
+
+ === Time integration starts (model) ===
+ - Simulating:   01/01/1991 00:00:00 UTC
+ === Time integration ends; Total elapsed time=        0.2  ===
+ ------ ED-2.2 execution ends ------

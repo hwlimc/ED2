@@ -1,6 +1,0 @@
-{
-  "mode": "synthetic",
-  "seed": 4107,
-  "forcing": "scratch/fla/met/ED_MET_1991*.h5",
-  "description": "Illustrative workflow test, not observations"
-}

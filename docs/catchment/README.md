@@ -1,10 +1,12 @@
 # Catchment research work
 
+> Historical record. The older 100 ha and regional demonstration inputs and namelists have been retired from the working FLA project. The current setup is the Flakaliden single-site factorial described in [`projects/fla/`](../../projects/fla/README.md); the commands below describe earlier work and are not the current launcher.
+
 Source request: `docs/ED2_work_inquries.txt`. Status and next steps are in `PROJECT_SUMMARY.md` and `NEXT_ACTION.md` at repository root.
 
 For the implemented synthetic pilot workflow, run `./run.sh demo`. It validates existing data and avoids rerunning an already completed pilot. `./run.sh --help` lists the supported commands. Real-data and calibration modes are not implemented yet.
 
-For the full 1991 demonstration, run `./run.sh simulate-year` followed by `./run.sh analyse`. This writes separate outputs under `scratch/fla/outputs/catchment-100ha-1991` and reports under `docs/catchment`. The source-backed 1991 flux summary and a diagnostic figure are `ED2_1991_flux_diagnostics.md` and `ED2_1991_diagnostics.png`.
+For the full 1991 demonstration, run `./run.sh simulate-year` followed by `./run.sh analyse`. This writes separate outputs under `projects/fla/scratch/outputs/catchment-100ha-1991` and reports under `docs/catchment`. The source-backed 1991 flux summary and a diagnostic figure are `ED2_1991_flux_diagnostics.md` and `ED2_1991_diagnostics.png`.
 
 The 72 unique observation columns have definitions, units, ranges and missing-value rules in `projects/fla/data/observation_templates/data_dictionary.csv`. The mode validator uses a `MODE.json` marker and checks CSV headers, source mode, area sums and core physical ranges. For a future real-data folder, `python3 projects/fla/scripts/validate_observation_mode.py init --mode real` creates blank files; `validate --mode real` checks populated data. It does not yet convert real observations into ED2 initial conditions.
 
@@ -20,7 +22,7 @@ Generate the synthetic 100 ha demonstration only in a clean destination; the gen
 python3 projects/fla/scripts/prepare_catchment_demo.py
 python3 projects/fla/scripts/generate_synthetic_timeseries.py
 python3 projects/fla/scripts/validate_catchment_data.py
-python3 scripts/inputs/build_ed2_inputs_from_staged.py build projects/fla/data/synthetic/catchment_100ha/staging scratch/fla/inputs/catchment_100ha --region-name demo100 --absolute-paths
+python3 scripts/inputs/build_ed2_inputs_from_staged.py build projects/fla/data/synthetic/catchment_100ha/staging projects/fla/scratch/inputs/catchment_100ha --region-name demo100 --absolute-paths
 python3 projects/fla/scripts/make_catchment_config.py
 ED2_THREADS=2 projects/fla/scripts/run_ed2.sh ED2IN-fla-catchment-100ha-pilot
 ED2_THREADS=2 projects/fla/scripts/run_ed2.sh ED2IN-fla-catchment-100ha-nofusion
@@ -33,7 +35,7 @@ All catchment records created by the generator carry `data_mode=synthetic`. Blan
 Run the following from the repository root. Supply a fresh destination for each native build.
 
 ```bash
-python3 projects/fla/scripts/inventory_to_native.py projects/fla/data/synthetic/catchment_100ha/observations projects/fla/data/synthetic/catchment_100ha/staging scratch/fla/inputs/inventory-review --mode synthetic --year 1991
+python3 projects/fla/scripts/inventory_to_native.py projects/fla/data/synthetic/catchment_100ha/observations projects/fla/data/synthetic/catchment_100ha/staging projects/fla/scratch/inputs/inventory-review --mode synthetic --year 1991
 python3 projects/fla/scripts/check_annual_stocks.py
 python3 projects/fla/scripts/check_forcing_cycle.py
 ```
@@ -52,7 +54,7 @@ The original annual output does not separate the contributions from canopy densi
 
 ## Four-site budget trace
 
-The scratch run at `scratch/fla/outputs/catchment-100ha-budget-1991` uses local ED2 source built with GNU Fortran 15.2 and serial HDF5. It uses the original annual synthetic namelist with `IDETAILED=1` and one OpenMP thread. In this mode ED2 writes a single table with site and patch identifiers and per-step carbon and water amounts. Single-site detailed output retains its existing format. See [the trace writer](../../ED/src/utils/budget_utils.f90#L903).
+The scratch run at `projects/fla/scratch/outputs/catchment-100ha-budget-1991` uses local ED2 source built with GNU Fortran 15.2 and serial HDF5. It uses the original annual synthetic namelist with `IDETAILED=1` and one OpenMP thread. In this mode ED2 writes a single table with site and patch identifiers and per-step carbon and water amounts. Single-site detailed output retains its existing format. See [the trace writer](../../ED/src/utils/budget_utils.f90#L903).
 
 The analysis verified 210,240 records at 600-second intervals across four sites. The area-weighted sum of storage changes agrees with the restart snapshots within 5 × 10⁻¹³ kg C/m² and 1.1 × 10⁻⁹ mm. The residual after accounting for the recorded flux and adjustment terms is **−1.73 × 10⁻⁶ kg C/m²** for carbon and **+0.375 mm** for water. The water residual equals about 0.056% of annual precipitation. The trace records approximately −0.242 mm from changes to plant water capacity and +0.114 mm from vegetation resolvability changes. Their inclusion leaves a measurable water residual whose cause is unresolved. Site 1 contributes +0.294 mm after area weighting, about 79% of the polygon residual. The largest absolute individual site-step residual is 0.000625 mm. These diagnostics identify the site to examine before changing integration precision or budget tolerances. See [the signed annual terms](1991_detailed_budget.csv).
 

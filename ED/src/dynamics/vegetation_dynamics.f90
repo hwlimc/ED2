@@ -60,7 +60,7 @@ module vegetation_dynamics
       type(polygontype), pointer      :: cpoly
       real                            :: dtlsm_o_day
       real                            :: year_o_day
-      integer                         :: doy
+      integer                         :: thin_event,doy
       integer                         :: ifm
       !----- External functions. ----------------------------------------------------------!
       integer          , external     :: julday
@@ -79,8 +79,9 @@ module vegetation_dynamics
 
 
       !----- Apply events. ----------------------------------------------------------------!
+      thin_event=0
       if (veget_dyn_on) then
-         call prescribed_event(current_time%year,doy)
+         call prescribed_event(current_time%year,doy,thin_event)
       end if
       !------------------------------------------------------------------------------------!
 
@@ -258,6 +259,8 @@ module vegetation_dynamics
 
       end do
 
+      ! Complete the preceding day's growth and carbon bookkeeping before removing stems.
+      if (thin_event>0) call apply_thinning_event(thin_event)
       return
    end subroutine veg_dynamics_driver
    !=======================================================================================!

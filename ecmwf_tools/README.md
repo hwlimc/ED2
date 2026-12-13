@@ -12,9 +12,9 @@ it calls these Python files automatically. `src` means source code.
 
 The relative links `downloads/` and `outputs/` store the raw weather cache
 and generated forcing under `scratch/shared/ecmwf/` in the repository.
-On a fresh checkout, pull the data with `scripts/sync-data.sh pull` from the
-repository root, or run `mkdir -p scratch/shared/ecmwf/{downloads,outputs}`
-in Bash to start with empty storage.
+From the repository root, pull the meteorology cache with
+`./sync-data.sh pull --scope shared/ecmwf user@linux-host:/path/to/ED2`,
+or create empty storage with `mkdir -p scratch/shared/ecmwf/{downloads,outputs}` in Bash.
 
 ## Setup
 
@@ -66,7 +66,7 @@ calculates humidity from the 2 m dew point and surface pressure.
   --start-month 2011-01 --end-month 2011-01 \
   --point 64.09 19.70 --reference-height 150 \
   --source standard --netcdf-dir ./svartberget/downloads/svb_met \
-  --output-dir ../projects/fla/data/met/svartberget-standard-2011-01
+  --output-dir ../projects/fla/scratch/met/svartberget-standard-2011-01
 ```
 
 This example selects a point inside the Svartberget download grid. The

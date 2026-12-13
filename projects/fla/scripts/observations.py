@@ -17,7 +17,7 @@ import h5py
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE = ROOT / "projects/fla/observations"
-MET = ROOT / "scratch/fla/met"
+MET = ROOT / "projects/fla/scratch/met"
 MODES = ("synthetic", "external_example", "real")
 SCHEMAS = {
     "catchment_metadata.csv": "catchment_id,catchment_name,latitude,longitude,area_ha,elevation_m,crs",
@@ -88,7 +88,7 @@ def prepare_demo():
     destination = BASE / "synthetic"
     destination.mkdir(parents=True, exist_ok=True)
     marker = destination / "MODE.json"
-    marker.write_text(json.dumps({"mode": "synthetic", "seed": 4107, "forcing": "scratch/fla/met/ED_MET_1991*.h5", "description": "Illustrative workflow test, not observations"}, indent=2) + "\n")
+    marker.write_text(json.dumps({"mode": "synthetic", "seed": 4107, "forcing": "projects/fla/scratch/met/ED_MET_1991*.h5", "description": "Illustrative workflow test, not observations"}, indent=2) + "\n")
     rng = random.Random(4107)
     write_rows(destination / "catchment_metadata.csv", [{"catchment_id": "demo100", "catchment_name": "Synthetic boreal catchment", "latitude": 64.09, "longitude": 19.70, "area_ha": 100, "elevation_m": 150, "crs": "EPSG:4326"}])
     species = ["Norway spruce", "Scots pine", "Silver birch", "Norway spruce"]

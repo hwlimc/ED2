@@ -1,5 +1,0 @@
-stand_id,catchment_id,area_ha,stand_age,establishment_year,dominant_species,soil_unit_id,management_type,observation_year,data_mode
-S01,DEMO100,30.0,85,1906,Picea abies,SOIL_S01,illustrative_none,1991,synthetic
-S02,DEMO100,25.0,60,1931,Pinus sylvestris,SOIL_S02,illustrative_none,1991,synthetic
-S03,DEMO100,25.0,25,1966,Picea abies,SOIL_S03,illustrative_none,1991,synthetic
-S04,DEMO100,20.0,45,1946,Betula spp.,SOIL_S04,illustrative_none,1991,synthetic

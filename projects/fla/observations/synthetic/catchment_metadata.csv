@@ -1,2 +1,0 @@
-catchment_id,catchment_name,latitude,longitude,area_ha,elevation_m,crs
-demo100,Synthetic boreal catchment,64.09,19.7,100,150,EPSG:4326

@@ -6,7 +6,7 @@ import h5py
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
-RUN = ROOT / "scratch/fla/outputs/catchment-100ha-budget-1991"
+RUN = ROOT / "projects/fla/scratch/outputs/catchment-100ha-budget-1991"
 REPORT = ROOT / "docs/catchment/1991_detailed_budget.csv"
 CARBON = ("seed", "atm_loss", "yield_loss", "density", "depth")
 WATER = ("precip", "atm_loss", "drainage", "runoff", "density", "capacity", "depth", "phenology")

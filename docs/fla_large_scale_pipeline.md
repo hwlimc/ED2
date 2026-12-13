@@ -1,5 +1,7 @@
 # ED2 FLA Large-Scale Input and Output Pipeline
 
+> Historical pipeline notes. Several older FLA namelists and input directories listed here have been retired. The current working project is documented in [`projects/fla/README.md`](../projects/fla/README.md); use its single active `ED2IN-fla` configuration.
+
 This note is specific to this checkout under `/home/hlim/ED2`. It records what is already here, what the older utilities are for, and a practical path for preparing ED2 inputs and extracting outputs for FLA or a larger regional run.
 
 ## Local Inventory
@@ -27,10 +29,10 @@ This note is specific to this checkout under `/home/hlim/ED2`. It records what i
 
 The local FLA output tree has 340,668 HDF5 files:
 
-- `scratch/fla/outputs/fla-smoke`: 1,964 files.
-- `scratch/fla/outputs/fla`: 1,963 files.
-- `scratch/fla/outputs/fla-regional`: 140,617 files.
-- `scratch/fla/spinup`: 196,124 files.
+- `projects/fla/scratch/outputs/fla-smoke`: 1,964 files.
+- `projects/fla/scratch/outputs/fla`: 1,963 files.
+- `projects/fla/scratch/outputs/fla-regional`: 140,617 files.
+- `projects/fla/scratch/spinup`: 196,124 files.
 
 This is too large for full expansion to CSV. Use variable-selective extraction.
 
@@ -170,10 +172,11 @@ For a realistic MPI run:
 1. Start with `ED2IN-fla.smoke` until it completes.
 2. Run `ED2IN-fla-spinup-init` to create a stable history file.
 3. Continue with a history run only after verifying that `SFILIN` matches an existing `history-S-YYYY-MM-DD-HHNNSS-g01.h5`.
-4. For MPI, use:
+4. To reproduce the historical baseline in MPI mode, recover its namelist into the config directory before launching it. The active `ED2IN-fla` is now the separate factorial demonstration.
 
 ```bash
-ED2_INPUT=ED2IN-fla ED2_MPI_RANKS=8 ./run_fla_mpi.sh
+git show f2ffd989721d7259ad443d9a3bdc56510f9de693:projects/fla/config/ED2IN-fla > projects/fla/config/ED2IN-fla-historical
+ED2_INPUT=ED2IN-fla-historical ED2_MPI_RANKS=8 ./run_fla_mpi.sh
 ```
 
 Before increasing region size, reduce output volume:
@@ -195,7 +198,7 @@ The ED2 wiki explicitly warns not to use state/history files for research analys
 Use the new selective extractor instead of exporting every value from every HDF5 file:
 
 ```bash
-scripts/extract_ed2_outputs.py scratch/fla/outputs/fla-smoke scratch/fla/outputs/fla-smoke_monthly_summary.csv \
+scripts/extract_ed2_outputs.py projects/fla/scratch/outputs/fla-smoke projects/fla/scratch/outputs/fla-smoke_monthly_summary.csv \
   --pattern 'analysis-E-*.h5' \
   --variables MMEAN_GPP_PY,MMEAN_NPP_PY,MMEAN_LAI_PY,AGB_PY \
   --mode summary
@@ -204,7 +207,7 @@ scripts/extract_ed2_outputs.py scratch/fla/outputs/fla-smoke scratch/fla/outputs
 For a direct time series of all values:
 
 ```bash
-scripts/extract_ed2_outputs.py scratch/fla/outputs/fla-smoke scratch/fla/outputs/fla-smoke_monthly_values.csv \
+scripts/extract_ed2_outputs.py projects/fla/scratch/outputs/fla-smoke projects/fla/scratch/outputs/fla-smoke_monthly_values.csv \
   --pattern 'analysis-E-*.h5' \
   --variables MMEAN_GPP_PY,MMEAN_LAI_PY \
   --mode values
@@ -213,13 +216,13 @@ scripts/extract_ed2_outputs.py scratch/fla/outputs/fla-smoke scratch/fla/outputs
 To see available datasets in representative files:
 
 ```bash
-scripts/extract_ed2_outputs.py scratch/fla/outputs/fla-smoke /tmp/unused.csv \
+scripts/extract_ed2_outputs.py projects/fla/scratch/outputs/fla-smoke /tmp/unused.csv \
   --pattern 'analysis-E-*.h5' \
   --max-files 1 \
   --list-datasets
 ```
 
-The older `scripts/export_h5_to_csv.py` still works for small directories, but it expands every dataset from every file. Do not run it on `scratch/fla/spinup` or `scratch/fla/outputs/fla-regional` unless you intentionally want a very large export.
+The older `scripts/export_h5_to_csv.py` still works for small directories, but it expands every dataset from every file. Do not run it on `projects/fla/scratch/spinup` or `projects/fla/scratch/outputs/fla-regional` unless you intentionally want a very large export.
 
 ## Checklist Before A Production Regional Run
 

@@ -1,6 +1,6 @@
 # 1991 synthetic catchment ED2 diagnostics
 
-Run: `scratch/fla/outputs/catchment-100ha-1991`; 12 monthly files and 365 daily files.
+Run: `projects/fla/scratch/outputs/catchment-100ha-1991`; 12 monthly files and 365 daily files.
 Cohorts: 24 on 1991-01-01; 73 on 1991-12-31. Sites and patches remain four in monthly files. The daily cohort CSV shows that the increase is in PFT 8 while PFT 6 and 9 cohort counts stay at 6 and 9 respectively. This should be traced to ED2 recruitment and cohort splitting before a longer no-fusion run.
 
 ## Polygon carbon fluxes

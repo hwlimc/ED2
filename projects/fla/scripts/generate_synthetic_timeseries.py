@@ -10,7 +10,7 @@ import h5py
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
-MET = ROOT / "scratch/fla/met"
+MET = ROOT / "projects/fla/scratch/met"
 OUT = ROOT / "projects/fla/data/synthetic/catchment_100ha/observations"
 SEED = 64101992
 AREA_M2 = 100 * 10000

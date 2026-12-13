@@ -1,3 +1,0 @@
-# Synthetic demonstration observations
-
-Generated deterministically from the local 1991 forcing by `scripts/observations.py`. These are **not measurements** and must not be used to claim catchment calibration or validation. Inventory PFT values remain `UNMAPPED` until species-to-PFT choices are verified against ED2 source and site observations. Positive NEE means CO2 release. Discharge uses a water-conserving conceptual snow/soil/baseflow store; it is not ED2 routing. Soil carbon stocks use concentration × bulk density × thickness × (1 − rock fraction). VPD is blank because specific humidity alone is insufficient without a checked conversion.

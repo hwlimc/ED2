@@ -398,7 +398,7 @@ NetCDF files, use this example and choose a new output directory:
   ./ed2_met_download.sh \
     --start-month 2011-01 --end-month 2011-01 --reference-height 150 \
     --point 64.09 19.70 --source standard --netcdf-dir ./svartberget/downloads/svb_met \
-    --output-dir ../projects/fla/data/met/svartberget-standard-2011-01
+    --output-dir ../projects/fla/scratch/met/svartberget-standard-2011-01
 
 See README.md for reference-height guidance and how to connect the generated
 HDF5 files to an ED2 namelist. Processing is month by month, and met_summary.png

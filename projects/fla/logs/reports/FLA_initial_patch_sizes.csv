@@ -1,0 +1,81 @@
+site,block,patch,treatment,cohort_in_patch,pft,label,dbh_cm,height_m,plants_per_ha
+upland,1,b1_c,C,1,6,Scots pine proxy,25,18.162,180
+upland,1,b1_c,C,2,9,Birch proxy,14,14.894,120
+upland,1,b1_c,C,3,8,Norway spruce proxy,20,14.722,220
+upland,1,b1_c,C,4,6,Scots pine proxy,11,10.736,140
+upland,1,b1_c,C,5,5,C3 grass proxy,0.50238,0.15,15000
+upland,1,b1_f,F,1,6,Scots pine proxy,25,18.162,180
+upland,1,b1_f,F,2,9,Birch proxy,14,14.894,120
+upland,1,b1_f,F,3,8,Norway spruce proxy,20,14.722,220
+upland,1,b1_f,F,4,6,Scots pine proxy,11,10.736,140
+upland,1,b1_f,F,5,5,C3 grass proxy,0.50238,0.15,15000
+upland,1,b1_i,I,1,6,Scots pine proxy,25,18.162,180
+upland,1,b1_i,I,2,9,Birch proxy,14,14.894,120
+upland,1,b1_i,I,3,8,Norway spruce proxy,20,14.722,220
+upland,1,b1_i,I,4,6,Scots pine proxy,11,10.736,140
+upland,1,b1_i,I,5,5,C3 grass proxy,0.50238,0.15,15000
+upland,1,b1_fi,FI,1,6,Scots pine proxy,25,18.162,180
+upland,1,b1_fi,FI,2,9,Birch proxy,14,14.894,120
+upland,1,b1_fi,FI,3,8,Norway spruce proxy,20,14.722,220
+upland,1,b1_fi,FI,4,6,Scots pine proxy,11,10.736,140
+upland,1,b1_fi,FI,5,5,C3 grass proxy,0.50238,0.15,15000
+upland,2,b2_c,C,1,6,Scots pine proxy,25,18.162,180
+upland,2,b2_c,C,2,9,Birch proxy,14,14.894,120
+upland,2,b2_c,C,3,8,Norway spruce proxy,20,14.722,220
+upland,2,b2_c,C,4,6,Scots pine proxy,11,10.736,140
+upland,2,b2_c,C,5,5,C3 grass proxy,0.50238,0.15,15000
+upland,2,b2_f,F,1,6,Scots pine proxy,25,18.162,180
+upland,2,b2_f,F,2,9,Birch proxy,14,14.894,120
+upland,2,b2_f,F,3,8,Norway spruce proxy,20,14.722,220
+upland,2,b2_f,F,4,6,Scots pine proxy,11,10.736,140
+upland,2,b2_f,F,5,5,C3 grass proxy,0.50238,0.15,15000
+upland,2,b2_i,I,1,6,Scots pine proxy,25,18.162,180
+upland,2,b2_i,I,2,9,Birch proxy,14,14.894,120
+upland,2,b2_i,I,3,8,Norway spruce proxy,20,14.722,220
+upland,2,b2_i,I,4,6,Scots pine proxy,11,10.736,140
+upland,2,b2_i,I,5,5,C3 grass proxy,0.50238,0.15,15000
+upland,2,b2_fi,FI,1,6,Scots pine proxy,25,18.162,180
+upland,2,b2_fi,FI,2,9,Birch proxy,14,14.894,120
+upland,2,b2_fi,FI,3,8,Norway spruce proxy,20,14.722,220
+upland,2,b2_fi,FI,4,6,Scots pine proxy,11,10.736,140
+upland,2,b2_fi,FI,5,5,C3 grass proxy,0.50238,0.15,15000
+mesic,3,b3_c,C,1,6,Scots pine proxy,25,18.162,180
+mesic,3,b3_c,C,2,9,Birch proxy,14,14.894,120
+mesic,3,b3_c,C,3,8,Norway spruce proxy,20,14.722,220
+mesic,3,b3_c,C,4,6,Scots pine proxy,11,10.736,140
+mesic,3,b3_c,C,5,5,C3 grass proxy,0.50238,0.15,15000
+mesic,3,b3_f,F,1,6,Scots pine proxy,25,18.162,180
+mesic,3,b3_f,F,2,9,Birch proxy,14,14.894,120
+mesic,3,b3_f,F,3,8,Norway spruce proxy,20,14.722,220
+mesic,3,b3_f,F,4,6,Scots pine proxy,11,10.736,140
+mesic,3,b3_f,F,5,5,C3 grass proxy,0.50238,0.15,15000
+mesic,3,b3_i,I,1,6,Scots pine proxy,25,18.162,180
+mesic,3,b3_i,I,2,9,Birch proxy,14,14.894,120
+mesic,3,b3_i,I,3,8,Norway spruce proxy,20,14.722,220
+mesic,3,b3_i,I,4,6,Scots pine proxy,11,10.736,140
+mesic,3,b3_i,I,5,5,C3 grass proxy,0.50238,0.15,15000
+mesic,3,b3_fi,FI,1,6,Scots pine proxy,25,18.162,180
+mesic,3,b3_fi,FI,2,9,Birch proxy,14,14.894,120
+mesic,3,b3_fi,FI,3,8,Norway spruce proxy,20,14.722,220
+mesic,3,b3_fi,FI,4,6,Scots pine proxy,11,10.736,140
+mesic,3,b3_fi,FI,5,5,C3 grass proxy,0.50238,0.15,15000
+mesic,4,b4_c,C,1,6,Scots pine proxy,25,18.162,180
+mesic,4,b4_c,C,2,9,Birch proxy,14,14.894,120
+mesic,4,b4_c,C,3,8,Norway spruce proxy,20,14.722,220
+mesic,4,b4_c,C,4,6,Scots pine proxy,11,10.736,140
+mesic,4,b4_c,C,5,5,C3 grass proxy,0.50238,0.15,15000
+mesic,4,b4_f,F,1,6,Scots pine proxy,25,18.162,180
+mesic,4,b4_f,F,2,9,Birch proxy,14,14.894,120
+mesic,4,b4_f,F,3,8,Norway spruce proxy,20,14.722,220
+mesic,4,b4_f,F,4,6,Scots pine proxy,11,10.736,140
+mesic,4,b4_f,F,5,5,C3 grass proxy,0.50238,0.15,15000
+mesic,4,b4_i,I,1,6,Scots pine proxy,25,18.162,180
+mesic,4,b4_i,I,2,9,Birch proxy,14,14.894,120
+mesic,4,b4_i,I,3,8,Norway spruce proxy,20,14.722,220
+mesic,4,b4_i,I,4,6,Scots pine proxy,11,10.736,140
+mesic,4,b4_i,I,5,5,C3 grass proxy,0.50238,0.15,15000
+mesic,4,b4_fi,FI,1,6,Scots pine proxy,25,18.162,180
+mesic,4,b4_fi,FI,2,9,Birch proxy,14,14.894,120
+mesic,4,b4_fi,FI,3,8,Norway spruce proxy,20,14.722,220
+mesic,4,b4_fi,FI,4,6,Scots pine proxy,11,10.736,140
+mesic,4,b4_fi,FI,5,5,C3 grass proxy,0.50238,0.15,15000

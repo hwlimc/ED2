@@ -6,7 +6,7 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 binary="$(realpath -e "${1:?Usage: run_catchment_budget.sh /path/to/ed2 [run-name]}")"
 name="${2:-catchment-100ha-budget-1991}"
 [[ "$name" =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ && -x "$binary" ]] || exit 2
-out="$root/scratch/fla/outputs/$name"
+out="$root/projects/fla/scratch/outputs/$name"
 mkdir "$out"
 python3 - "$root/projects/fla/config/ED2IN-fla-catchment-100ha-1991" "$out" <<'PY'
 import re

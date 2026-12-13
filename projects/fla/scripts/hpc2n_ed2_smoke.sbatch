@@ -13,7 +13,7 @@ set -euo pipefail
 # Submit from ED2/projects/fla/config with:
 #   sbatch -A YOUR_HPC2N_ACCOUNT ../scripts/hpc2n_ed2_smoke.sbatch
 config_dir="${SLURM_SUBMIT_DIR:-$PWD}"
-if [[ ! -f "${config_dir}/ED2IN-fla.smoke" ]]; then
+if [[ ! -f "${config_dir}/ED2IN-fla" ]]; then
    echo "Submit this job from ED2/projects/fla/config." >&2
    exit 2
 fi
@@ -38,4 +38,4 @@ export APPTAINER_CACHEDIR="${ED2_ROOT}/.apptainer-cache"
 mkdir -p "${APPTAINER_CACHEDIR}"
 
 cd "${config_dir}"
-exec "${ED2_ROOT}/projects/fla/scripts/run_ed2.sh" ED2IN-fla.smoke
+exec "${ED2_ROOT}/projects/fla/scripts/run_fla_ed2.sh" ED2IN-fla

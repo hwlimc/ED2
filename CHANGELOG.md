@@ -2,23 +2,7 @@
 
 ## 2026-12-13
 
-- Added `projects/fla/scripts/catchment_audit.py` to inventory existing HDF5 output and annual vegetation structure without modifying the baseline.
-- Generated `docs/catchment/ED2_variable_inventory.csv`, `ED2_cohort_diagnostics.csv`, and `ED2_output_structure.md` from existing files.
-- Added project plan, checkpoint, status, and scientific summary documents.
-- Added `projects/fla/scripts/prepare_catchment_demo.py` and `validate_catchment_data.py`. Generated labelled synthetic observations, 11 blank observation templates and staged ED2.2 site/patch/cohort CSV files.
-- Converted the staged CSV files to native ED2.2 initialization files in `scratch/fla/inputs/catchment_100ha`.
-- Added a separate one-day pilot namelist through `make_catchment_config.py`; ran ED2 successfully with the existing Apptainer image. Pilot produced 4 sites, 4 patches and 23 cohorts from 24 input cohorts.
-- Added audit, design, and reproduction notes in `docs/catchment`.
-- Traced initial cohort reduction to `old_fuse_cohorts`; added isolated `MAXCOHORT=0` pilot. The second one-day run retained all 24 cohorts.
-- Recorded public ED2, ICOS Svartberget, and Krycklan data candidates without downloading or treating them as catchment observations.
-- Added `run.sh` as an idempotent interface for the implemented synthetic pilot steps; `./run.sh demo` completed using the existing pilot outputs.
-- Added independent weather-driven synthetic hourly fluxes, daily discharge and soil monitoring, plus daily water balance ledger. Extended the validator to check NEE arithmetic and water balance residuals.
-- Ran a separate full-year 1991 ED2 no-fusion experiment. Added monthly polygon flux and daily cohort analysis plus a diagnostic figure.
-- Source-checked key carbon and water polygon flux units in local ED2 code and marked them in the HDF5 inventory. Added 72-column observation dictionary and mode-aware validator with source isolation.
-- Documented spin-up and hydrological routing constraints. Tested the synthetic validator, mode mismatch rejection and idempotent `./run.sh demo`.
-
-Archived five earlier regional planning records under projects/fla/reports/regional-checkpoint-2026-12-13 and linked their active paths to the root records. Diagnosed 48 PFT 8 plantation recruits plus one likely split. Compared restart stocks with annual fluxes. Verified all 360 monthly forcing files and 262992 hourly slots. Implemented dated inventory conversion with explicit stand assumptions and matched all 24 native cohort records.
-
-The 1991 budget calculation now uses ED2’s 365.2425-day year and compares the carbon stock with atmospheric exchange plus reconstructed external seed input. The outstanding differences are −0.000223 kg C/m² and +0.2584 mm water. The saved four-site files lack annual totals for the intermittent canopy and vegetation adjustments. See docs/catchment/1991_stock_flux_check.csv.
-
-The 1991 four-site budget run now captures canopy and vegetation adjustments on each integration step. All 210,240 records passed the coverage and accounting checks. The recorded terms leave −1.73 × 10⁻⁶ kg C/m² carbon and +0.375 mm water residuals. The 1992 restart holds one pending monthly seed adjustment beyond the traced interval. Results and reproduction commands are in docs/catchment/README.md and 1991_detailed_budget.csv.
+- Read and indexed `docs/ED2_work_inquries.txt`.
+- Added `scripts/audit_outputs.py` and generated measured HDF5 inventory and cohort diagnostics from existing 4×4 output.
+- Added project plan, summary, checkpoint, status, provenance and scientific-decision records.
+- Preserved existing configurations, outputs, meteorology and unrelated uncommitted changes.

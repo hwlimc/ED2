@@ -1,6 +1,0 @@
-file_path,file_type,purpose,status,generated_by,related_task
-projects/fla/scripts/audit_outputs.py,python,HDF5 metadata and cohort audit,verified,manual implementation,3;5
-projects/fla/reports/ED2_variable_inventory.csv,csv,HDF5 dataset metadata for first 4x4 day,generated,audit_outputs.py,3
-projects/fla/reports/ED2_cohort_diagnostics.csv,csv,selected annual 4x4 demographic counts,generated,audit_outputs.py,5
-projects/fla/config/ED2IN-fla-initial-conditions-example,ED2IN,existing synthetic 4x4 run,existing,prior work,13;20
-projects/fla/config/ED2IN-fla-spinup-history-2021-2521,ED2IN,existing spinup continuation,existing,prior work,14;20

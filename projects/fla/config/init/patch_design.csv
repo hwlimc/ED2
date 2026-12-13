@@ -1,0 +1,17 @@
+patch_input_row,site,block,patch,treatment,fertilization,irrigation,fraction_of_site,fraction_of_polygon
+1,flakaliden,1,b1_c,C,0,0,0.0625,0.0625
+2,flakaliden,1,b1_f,F,1,0,0.0625,0.0625
+3,flakaliden,1,b1_i,I,0,1,0.0625,0.0625
+4,flakaliden,1,b1_fi,FI,1,1,0.0625,0.0625
+5,flakaliden,2,b2_c,C,0,0,0.0625,0.0625
+6,flakaliden,2,b2_f,F,1,0,0.0625,0.0625
+7,flakaliden,2,b2_i,I,0,1,0.0625,0.0625
+8,flakaliden,2,b2_fi,FI,1,1,0.0625,0.0625
+9,flakaliden,3,b3_c,C,0,0,0.0625,0.0625
+10,flakaliden,3,b3_f,F,1,0,0.0625,0.0625
+11,flakaliden,3,b3_i,I,0,1,0.0625,0.0625
+12,flakaliden,3,b3_fi,FI,1,1,0.0625,0.0625
+13,flakaliden,4,b4_c,C,0,0,0.0625,0.0625
+14,flakaliden,4,b4_f,F,1,0,0.0625,0.0625
+15,flakaliden,4,b4_i,I,0,1,0.0625,0.0625
+16,flakaliden,4,b4_fi,FI,1,1,0.0625,0.0625

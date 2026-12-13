@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 BASE = ROOT / "projects/fla/data/synthetic/initial_conditions_1991"
 STAGING = BASE / "regional_4x4"
-OUTPUT = ROOT / "scratch/fla/inputs/initial_conditions_1991/regional_4x4/inits"
+OUTPUT = ROOT / "projects/fla/scratch/inputs/initial_conditions_1991/regional_4x4/inits"
 PREFIX = "fla_1991_region."
 
 # These centers correspond to the bounds and GRID_RES in ED2IN-fla-initial-conditions-example.

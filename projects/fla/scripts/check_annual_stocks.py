@@ -10,7 +10,7 @@ import numpy as np
 from analyze_catchment_year import ED2_YEAR_DAYS
 
 ROOT = Path(__file__).resolve().parents[3]
-OUTPUT = ROOT / 'scratch/fla/outputs/catchment-100ha-1991'
+OUTPUT = ROOT / 'projects/fla/scratch/outputs/catchment-100ha-1991'
 REPORT = ROOT / 'docs/catchment'
 KG_C_PER_UMOL = 1.20107e-8  # ED/src/memory/consts_coms.F90
 

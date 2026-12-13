@@ -8,7 +8,7 @@
 $ED_NL
 
    !----- Simulation title (64 characters). -----------------------------------------------!
-   NL%EXPNME = 'FLAK svb met site simulation'
+   NL%EXPNME = 'Flakaliden one-year fertilizer and irrigation run'
    !---------------------------------------------------------------------------------------!
 
 
@@ -43,7 +43,7 @@ $ED_NL
    !---------------------------------------------------------------------------------------!
    NL%IMONTHZ  = 01    ! Month
    NL%IDATEZ   = 01    ! Day
-   NL%IYEARZ   = 2021  ! Year
+   NL%IYEARZ   = 1992  ! Year
    NL%ITIMEZ   = 0000  ! UTC
    !---------------------------------------------------------------------------------------!
 
@@ -82,7 +82,7 @@ $ED_NL
    !                1.  Polar-stereographic                                                !
    !---------------------------------------------------------------------------------------!
    NL%N_ED_REGION   =  0
-   NL%GRID_TYPE     =  1
+   NL%GRID_TYPE     =  0
 
       !------------------------------------------------------------------------------------!
       !     The following variables are used only when GRID_TYPE is set to 0.  You must    !
@@ -95,11 +95,12 @@ $ED_NL
       ! ED_REG_LONMIN  -- Westernmost point of each region.                                !
       ! ED_REG_LONMAX  -- Easternmost point of each region.                                !
       !------------------------------------------------------------------------------------!
-      NL%GRID_RES       =    0.10
-      NL%ED_REG_LATMIN  =   63.94
-      NL%ED_REG_LATMAX  =   64.34
-      NL%ED_REG_LONMIN  =   19.37
-      NL%ED_REG_LONMAX  =   19.67
+      ! Synthetic 4x4 grid near the existing SVB forcing point; replace with catchment bounds.
+      NL%GRID_RES       =  0.028
+      NL%ED_REG_LATMIN  =  64.034
+      NL%ED_REG_LATMAX  =  64.1461
+      NL%ED_REG_LONMIN  =  19.644
+      NL%ED_REG_LONMAX  =  19.7561
       !------------------------------------------------------------------------------------!
 
 
@@ -144,8 +145,8 @@ $ED_NL
       !             be always the same as NSTRATX when GRID_TYPE = 0, and this is also     !
       !             strongly recommended for when GRID_TYPE = 1.                           !
       !------------------------------------------------------------------------------------!
-      NL%NSTRATX = 1
-      NL%NSTRATY = 1
+      NL%NSTRATX = 1,4
+      NL%NSTRATY = 1,4
       !------------------------------------------------------------------------------------!
    !---------------------------------------------------------------------------------------!
 
@@ -163,8 +164,8 @@ $ED_NL
    !            soil types                                                                 !
    !---------------------------------------------------------------------------------------!
     NL%N_POI    =    1
-    NL%POI_LAT  =  64.09
-    NL%POI_LON  =  19.70
+    NL%POI_LAT  =  64.1667
+    NL%POI_LON  =  19.75
     NL%POI_RES  = 1.00   
    !---------------------------------------------------------------------------------------!
 
@@ -309,8 +310,8 @@ $ED_NL
    ! SFILOUT -- Path and prefix for history files.                                         !
    !---------------------------------------------------------------------------------------!
 
-   NL%FFILOUT = '../outputs/svb-1991-2020/analysis'
-   NL%SFILOUT = '../outputs/svb-1991-2020/history'
+   NL%FFILOUT = '../scratch/outputs/fla-1991/analysis'
+   NL%SFILOUT = '../scratch/outputs/fla-1991/history'
 
    !---------------------------------------------------------------------------------------!
 
@@ -363,7 +364,7 @@ $ED_NL
    !
    !
    !---------------------------------------------------------------------------------------!
-   NL%IED_INIT_MODE   =0
+   NL%IED_INIT_MODE   =8
    !---------------------------------------------------------------------------------------!
 
 
@@ -391,7 +392,8 @@ $ED_NL
    !              from the same simulation.                                                !
    !---------------------------------------------------------------------------------------!
     
-   NL%SFILIN   = ''
+   ! Mode 8 selects the nearest .sss, .pss, and .css files for each regional polygon.
+   NL%SFILIN   = 'init/fla.'
 
    !---------------------------------------------------------------------------------------!
 
@@ -437,7 +439,7 @@ $ED_NL
    !                NSLCON or by prescribing the fraction of sand and clay (see SLXSAND    !
    !                and SLXCLAY).                                                          !
    !---------------------------------------------------------------------------------------!
-   NL%ISOILFLG = 2
+   NL%ISOILFLG = 1
    !---------------------------------------------------------------------------------------!
 
 
@@ -520,8 +522,8 @@ $ED_NL
    !     They are used only when ISOILFLG is 2, both values are between 0. and 1., and     !
    ! theira sum doesn't exceed 1.  Otherwise standard ED values will be used instead.      !
    !---------------------------------------------------------------------------------------!
-   NL%SLXCLAY = .345
-   NL%SLXSAND = .562 !Can't use these if I'm doing heterogeneous soil layers!
+   NL%SLXCLAY = -1.
+   NL%SLXSAND = -1.
    !---------------------------------------------------------------------------------------!
 
 
@@ -544,10 +546,10 @@ $ED_NL
    ! their sum doesn't exceed 1.  In case ISOILFLG is 2 but the fractions do not meet the  !
    ! criteria, ED-2 uses NSLCON instead.                                                   !
    !---------------------------------------------------------------------------------------!
-   NL%SLSOC   = 0.0266
+   NL%SLSOC   = 0.008
    NL%SLPH    = 4.7
-   NL%SLCEC   = 0.124
-   NL%SLDBD   = 1192.
+   NL%SLCEC   = 0.08
+   NL%SLDBD   = 1350.
    !---------------------------------------------------------------------------------------!
 
 
@@ -600,15 +602,15 @@ $ED_NL
    !                      soil temperature and moisture.                                   !
    !  SOILDEPTH_DB     -- Dataset in case you want to read in soil depth information.      !
    !---------------------------------------------------------------------------------------!
-   NL%VEG_DATABASE      = '../data/inputs/veg_oge/OGE2_'
-   NL%SOIL_DATABASE     = ''
-   NL%SLCOL_DATABASE    = '/mypath/soil_data/colour/LC2007JGRB/LC2007JGRB_'
+   NL%VEG_DATABASE      = '../scratch/inputs/veg_oge/OGE2_'
+   NL%SOIL_DATABASE     = 'init/soil_'
+   NL%SLCOL_DATABASE    = ''
    NL%LU_DATABASE	    = ''
    NL%PLANTATION_FILE   = ''
-   NL%THSUMS_DATABASE   = '../data/inputs/'
-   NL%ED_MET_DRIVER_DB  = '../data/met/ED_MET_DRIVER_HEADER'
+   NL%THSUMS_DATABASE   = '../scratch/inputs/'
+   NL%ED_MET_DRIVER_DB  = '../scratch/met/ED_MET_DRIVER_HEADER'
    NL%OBSTIME_DB        = ''
-   NL%SOILSTATE_DB      = ''
+   NL%SOILSTATE_DB      = 'init/soil_state.dat'
    NL%SOILDEPTH_DB      = ''
    !---------------------------------------------------------------------------------------!
 
@@ -624,7 +626,7 @@ $ED_NL
    !                   0.  Constant, always defined by the first SLZ layer.                !
    !                   1.  Read from SOILDEPTH_DB.                                         !
    !---------------------------------------------------------------------------------------!
-   NL%ISOILSTATEINIT = 0
+   NL%ISOILSTATEINIT = 1
    NL%ISOILDEPTHFLG  = 0
    !---------------------------------------------------------------------------------------!
 
@@ -864,7 +866,7 @@ $ED_NL
    !  1. Phenology is prescribed for cold-deciduous broadleaf trees and predicted for all  !
    !     other PFTs.                                                                       !
    !---------------------------------------------------------------------------------------!
-   NL%IPHEN_SCHEME    = 0
+   NL%IPHEN_SCHEME    = 1
    !---------------------------------------------------------------------------------------!
 
 
@@ -1163,7 +1165,7 @@ $ED_NL
    !                0.  No limitation                                                      !
    !                1.  ED-2.1 nitrogen limitation model.                                  !
    !---------------------------------------------------------------------------------------!
-   NL%N_PLANT_LIM     = 0
+   NL%N_PLANT_LIM     = 1
    !---------------------------------------------------------------------------------------!
 
 
@@ -1342,10 +1344,9 @@ $ED_NL
    ! 7 - southern pines                   | 17 - "Araucaria" (non-optimised                !
    ! 8 - late conifers                    |      Southern Pines).                          !
    !---------------------------------------------------------------------------------------!
-   ! Regional fla species analogues in the standard ED2 PFT set.
-   ! 6 = Scots pine analogue; 8 = Norway spruce and Larix analogue; 9 = Betula pendula analogue.
-   ! With IED_INIT_MODE=0, ED2 seeds every included PFT into every regional polygon.
-   NL%INCLUDE_THESE_PFT = 6,8,9
+   ! Boreal spruce stand: use the late-conifer slot, which is the closest Norway spruce
+   ! analogue in this ED2 PFT set.
+   NL%INCLUDE_THESE_PFT = 5,6,8,9
    NL%AGRI_STOCK        = 5
    NL%PLANTATION_STOCK  = 8
    NL%PASTURE_STOCK     = 5
@@ -1397,8 +1398,8 @@ $ED_NL
    !---------------------------------------------------------------------------------------!
    NL%IFUSION        =   0
    NL%MAXSITE        =     1
-   NL%MAXPATCH       =    20
-   NL%MAXCOHORT      =    20
+   NL%MAXPATCH       =    0
+   NL%MAXCOHORT      =     0
    NL%MIN_SITE_AREA  = 0.01
    NL%MIN_PATCH_AREA = 0.001
    !---------------------------------------------------------------------------------------!
@@ -1517,12 +1518,12 @@ $ED_NL
    ! If the years don't cover the entire simulation period, they will be recycled.         !
    !---------------------------------------------------------------------------------------!
 
-   NL%IPHENYS1 = 2001
-   NL%IPHENYSF = 2016
-   NL%IPHENYF1 = 2001
-   NL%IPHENYFF = 2016
+   NL%IPHENYS1 = 1991
+   NL%IPHENYSF = 1992
+   NL%IPHENYF1 = 1991
+   NL%IPHENYFF = 1992
    ! NL%PHENPATH   = '../data/inputs/phenology/phenology_'
-   NL%PHENPATH   = ''
+   NL%PHENPATH   = 'init/phenology.'
    !---------------------------------------------------------------------------------------!
 
 
@@ -1535,7 +1536,7 @@ $ED_NL
    !               simulation.                                                             !
    !---------------------------------------------------------------------------------------!
    NL%IEDCNFGF   = ''
-   NL%EVENT_FILE = ''
+   NL%EVENT_FILE = 'init/events.xml'
    !---------------------------------------------------------------------------------------!
 
 

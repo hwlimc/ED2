@@ -1,0 +1,7 @@
+record_type,horizon,top_m,bottom_m,sand_fraction,clay_fraction,soc_mass_fraction,ph,cec_mol_kg,dry_bulk_density_kg_m3,soil_depth_m,source_status
+profile_horizon,O,0.00,0.08,0.55,0.08,0.20,3.8,0.25,300,1.0,synthetic_placeholder
+profile_horizon,E,0.08,0.20,0.82,0.05,0.015,4.2,0.04,1200,1.0,synthetic_placeholder
+profile_horizon,B,0.20,0.60,0.65,0.12,0.010,4.7,0.10,1350,1.0,synthetic_placeholder
+profile_horizon,C,0.60,1.00,0.68,0.10,0.003,5.0,0.04,1450,1.0,synthetic_placeholder
+ed2_mode8_active,depth_weighted_mineral_profile,0.08,1.00,0.67,0.10,0.008,4.7,0.08,1350,1.0,synthetic_placeholder
+ed2_pooled_initial_state,all_patches,0,1,NA,NA,NA,NA,NA,NA,1.0,"PSS: fgc=0.2; fsc=0.3; stgc=1; stgl=0.25; stsc=2; stsl=0.5; msc=0; ssc=5; psc=0 kg C m-2; fsn=0.01; msn=0.001 kg N m-2; synthetic_placeholder"

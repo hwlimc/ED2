@@ -14,7 +14,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
 STAGING = ROOT / "projects/fla/data/synthetic/initial_conditions_1991/regional_4x4"
-RUN = ROOT / "scratch/fla/outputs/initial-conditions-region-4x4"
+RUN = ROOT / "projects/fla/scratch/outputs/initial-conditions-region-4x4"
 START = RUN / "history-S-1991-01-01-000000-g01.h5"
 END = RUN / "history-S-1991-01-02-000000-g01.h5"
 REPORT = STAGING / "INPUT_DIAGNOSTICS.md"

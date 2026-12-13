@@ -238,14 +238,14 @@ Examples from ~/ED2/ecmwf_tools:
   ./run_ed2_meteorology.sh --setup
   ./run_ed2_meteorology.sh \
     --start-month 2011-01 --end-month 2011-01 --reference-height 150 \
-    --output-dir ../projects/fla/data/met/fla-arco-2011-01 --dry-run
+    --output-dir ../projects/fla/scratch/met/fla-arco-2011-01 --dry-run
 
 Remove --dry-run to download and prepare the forcing. For offline conversion
 of the existing Svartberget files, choose a point within their grid:
   ./run_ed2_meteorology.sh \
     --start-month 2011-01 --end-month 2011-01 --reference-height 150 \
     --point 64.09 19.70 --source standard --netcdf-dir ./svartberget/downloads/svb_met \
-    --output-dir ../projects/fla/data/met/svartberget-standard-2011-01
+    --output-dir ../projects/fla/scratch/met/svartberget-standard-2011-01
 
 The 150 m example reproduces the legacy FLA forcing reference height.
 Choose an above-canopy height for your experiment. The pipeline generates

@@ -1,0 +1,97 @@
+Flakaliden event file guide
+===========================
+
+File read by ED2IN-fla
+  config/init/events.xml
+
+The event file is XML. Keep all events inside one <eventlist> root. Each event
+has a calendar year, a day of year (DOY), and one or more actions. DOY starts
+at 1. For example, June 1 is DOY 152 in a non-leap year and 153 in a leap year.
+Check leap years when changing event dates.
+
+Patch names
+-----------
+
+The current patch names are b1_c, b1_f, b1_i, b1_fi, through b4_c, b4_f,
+b4_i, b4_fi. The suffixes mean control, fertilizer, irrigation, and both.
+The patch names must match the pname column in the PSS file.
+
+Fertilizer format
+-----------------
+
+Use one <fertilize_patch> element per treated patch within an event:
+
+  <event>
+    <year>1991</year><doy>152</doy>
+    <fertilize_patch>
+      <patch>b1_f</patch>
+      <NH4>0.00325</NH4><N03>0.00325</N03><P>0.00065</P>
+    </fertilize_patch>
+  </event>
+
+NH4, N03, and P are kg element per m2 of ground area. N03 uses a zero, not
+the letter O. The current modified FLA executable supports <fertilize_patch>
+and applies only the named patch. The ED2 fertilizer routine currently changes
+the mineral nitrogen pool. Phosphorus is parsed but has no modeled effect.
+An ordinary <fertilize> action applies fertilizer to every patch.
+
+Current thinning format
+-----------------------
+
+  <event>
+    <year>2008</year><doy>275</doy>
+    <thin>
+      <patch>b1_c</patch>
+      <method>below</method>
+      <intensity>0.30</intensity>
+      <fate>whole_tree</fate>
+    </thin>
+  </event>
+
+The current source accepts method values below, above, and random. The random
+method currently chooses between the smallest and largest remaining DBH cohort
+at each step. It is not uniform random selection among trees. Intensity is a
+fraction from 0 to 1 of tree basal area. The legacy field name <fraction>
+is also accepted in place of <intensity>. The current FLA schedule uses
+<fraction>0.30</fraction>, with blocks 1 and 2 thinned from below and blocks
+3 and 4 from above in each treatment arm.
+
+Thinning fate values currently accepted by the source are whole_tree,
+whole_tree_no_stump, and stem_only. Their residue accounting is still being
+developed. Review the Fortran thinning handler before using these fate choices
+for scientific simulations.
+
+Damage events and planned fields
+--------------------------------
+
+The requested disease/insect damage choices are not implemented yet. A planned
+event can be represented as:
+
+  <event>
+    <year>2010</year><doy>180</doy>
+    <damage>
+      <patch>b2_f</patch>
+      <cause>insects</cause>
+      <mortality>0.25</mortality>
+      <fate>salvage</fate>
+    </damage>
+  </event>
+
+Planned cause values are disease or insects. Mortality is the fraction of
+trees killed. Planned fate values are salvage or leave. These fields are
+examples only and are not recognized by the current executable.
+
+XML editing notes
+-----------------
+
+Use comments <!-- like this --> for notes. Do not comment out the event element
+if it should run. Put separate events on separate dates. Keep one XML root and
+close every event and action tag. ED2 processes an event only when its year and
+DOY fall within the simulation period.
+
+Current file and executable
+---------------------------
+
+The namelist points to init/events.xml. The launcher selects the local FLA
+executable when available. Rebuild that executable after changing ED2 Fortran
+code. Editing an event value or date alone does not require recompilation.

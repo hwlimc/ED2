@@ -15,7 +15,7 @@ replacements = {
     "NL%IYEARZ   = 1995": "NL%IYEARZ   = 1991",
     "../outputs/initial-conditions-region-4x4/analysis": "../outputs/catchment-100ha-pilot/analysis",
     "../outputs/initial-conditions-region-4x4/history": "../outputs/catchment-100ha-pilot/history",
-    "NL%SFILIN   = '../data/inputs/initial_conditions_1991/regional_4x4/inits/fla_1991_region.'": f"NL%SFILIN   = '{ROOT / 'scratch/fla/inputs/catchment_100ha/inits/demo100.'}'",
+    "NL%SFILIN   = '../data/inputs/initial_conditions_1991/regional_4x4/inits/fla_1991_region.'": f"NL%SFILIN   = '{ROOT / 'projects/fla/scratch/inputs/catchment_100ha/inits/demo100.'}'",
     "NL%INCLUDE_THESE_PFT = 8": "NL%INCLUDE_THESE_PFT = 6,8,9",
     "NL%MAXSITE        =     1": "NL%MAXSITE        =     4",
 }
