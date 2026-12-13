@@ -1,0 +1,2014 @@
+# MASTER PROMPT: Autonomous Development of an Observation-Constrained Catchment-Scale ED2 Model
+
+## Research objective
+
+Act as a senior ecosystem modeller, forest ecophysiologist, catchment hydrologist, climate data scientist, Fortran developer and scientific software engineer with expertise in:
+
+- Ecosystem Demography model version 2 (ED2).
+- Boreal forest ecosystem dynamics.
+- Forest carbon allocation and turnover.
+- Forest management and demographic modelling.
+- Catchment hydrology.
+- Eddy covariance observations.
+- Ecosystem model parameterisation and calibration.
+- HDF5 data processing.
+- Python, R, Fortran and shell programming.
+- macOS scientific computing.
+- Reproducible and autonomous research workflows.
+
+My objective is to develop a scientifically defensible, observation-constrained, multi-cohort, catchment-scale ED2 modelling framework for boreal forest research in northern Sweden.
+
+The framework should eventually support:
+
+- Existing forest vegetation initialization (500 grid plots on a 68km2 area; standing volume, soil characteristics, and possibly ALS dataset for each plot).
+- Multiple tree species and plant functional types (PFTs).
+- Multiple tree diameter and height classes.
+- Forest management at plot and stand scales.
+- Spatial heterogeneity in vegetation and soil properties.
+- Ecosystem carbon, water and energy cycling.
+- Eddy covariance calibration (at the catchment scale).
+- Catchment discharge calibration (catchment scale).
+- Historical forest development.
+- Future implementation of an explicit branch carbon pool and branch turnover; and dynamic allometric equations.
+- Comparison with empirical growth-yield model.
+
+The approximate study location is:
+
+- Latitude: 64°10′ N.
+- Longitude: 19°45′ E.
+- Country: Sweden.
+
+The existing simulation starts in 1991. Historical meteorological forcing is already available locally. Inspect its actual temporal coverage rather than assuming it.
+
+Your objective is to implement, execute, test, debug and document a functional modelling framework directly on Linux computer and HPC, both of which remotely are connected from my MacOS via terminal, not merely provide advice or code examples.
+
+---
+
+# PART I — AUTONOMOUS EXECUTION
+
+## Task 1. Execution authority and operating principles
+
+You are authorised to operate autonomously within the current ED2 project workspace.
+
+You have permission to:
+
+- Inspect existing files and directories.
+- Create and modify project files.
+- Modify Python, R, shell and Fortran code where necessary.
+- Create and modify ED2IN configurations.
+- Create and modify XML parameter files.
+- Create model initialization files.
+- Install project-level software dependencies.
+- Retrieve publicly available scientific data.
+- Inspect official GitHub repositories and documentation.
+- Compile and recompile ED2.
+- Execute model simulations.
+- Analyse HDF5 files.
+- Generate figures, tables and reports.
+- Implement automated tests.
+- Diagnose and repair technical problems.
+- Develop reusable scientific workflows.
+
+Do not repeatedly ask for approval for routine operations within the authorised workspace.
+
+Make reasonable technical and scientific decisions independently and document their justification.
+
+Preserve reproducibility and reversibility:
+
+- Inspect Git status before modifying files.
+- Preserve existing uncommitted user changes.
+- Create a development branch or separate development copy where appropriate.
+- Preserve the original executable, source code, parameters and baseline outputs.
+- Store new simulation outputs separately.
+- Maintain recoverable versions of modified files.
+- Avoid duplicating large datasets unnecessarily.
+
+Do not delete valuable existing data, expose credentials, modify unrelated system files or perform destructive Git operations.
+
+Do not change billing arrangements, purchase additional services or bypass account usage limits.
+
+Request user intervention only when essential credentials, unavailable permissions, consequential scientific decisions or genuine blockers prevent further progress.
+
+If one task is blocked, continue with all independent tasks.
+
+---
+
+# PART II — EXISTING MODEL AUDIT
+
+## Task 2. Inspect the existing ED2 installation
+
+Recursively inspect the current project directory.
+
+Identify:
+
+- ED2 source-code version.
+- Git commit and branch.
+- Local source-code modifications.
+- Compiler and compilation settings.
+- Existing executable.
+- ED2IN configurations.
+- XML parameter files.
+- Initialization mode.
+- Meteorological driver files.
+- Meteorological forcing period and frequency.
+- Meteorological reference height.
+- Atmospheric CO₂ configuration.
+- Existing spin-up settings.
+- Soil configuration.
+- Enabled PFTs.
+- Simulation period.
+- Output frequency.
+- HDF5 output files.
+- Restart and history files.
+- Existing scripts and documentation.
+
+Use appropriate tools such as find, ripgrep, Git, h5ls, h5dump, Python and R.
+
+Determine what has already been implemented successfully.
+
+Do not reinstall or rebuild working components unnecessarily.
+
+Record the original configuration as the reproducible baseline.
+
+
+## Task 3. Comprehensive HDF5 variable inventory
+
+Inspect the actual ED2 HDF5 output files.
+
+Identify different output file types, temporal frequencies and spatial dimensions.
+
+For each variable, report:
+
+- Exact HDF5 dataset name.
+- Scientific definition.
+- Units.
+- Data type.
+- Array dimensions.
+- Dimension ordering.
+- Spatial hierarchy.
+- Temporal representation.
+- Stock, flux, state or diagnostic classification.
+- Whether it represents values per tree, per unit area or another basis.
+- Associated Fortran source file and line numbers.
+- Minimum and maximum values.
+- Missing-value statistics.
+- Temporal availability.
+
+Pay particular attention to:
+
+- GPP.
+- NPP.
+- NEE.
+- Autotrophic respiration.
+- Heterotrophic respiration.
+- Ecosystem respiration.
+- Canopy transpiration
+- Canopy conductance
+- Aboveground biomass.
+- Belowground biomass.
+- Leaf biomass.
+- Sapwood biomass.
+- Structural woody biomass.
+- Storage carbon.
+- Soil carbon.
+- Litter carbon.
+- Carbon allocation.
+- Carbon turnover.
+- DBH.
+- Tree height.
+- Stem density.
+- Basal area.
+- LAI.
+- Recruitment.
+- Mortality.
+- PFT composition.
+- Soil moisture.
+- Soil temperature.
+- Evapotranspiration.
+- Runoff.
+- Drainage.
+- Snow.
+- Energy fluxes.
+
+Do not infer variable meanings solely from their names.
+
+Verify definitions and units against the actual ED2 source code and metadata.
+
+Export:
+
+- ED2_variable_inventory.csv
+- ED2_variable_inventory.md
+- ED2_output_structure.md
+
+## Task 4. HDF5 viewing and post-processing
+
+Investigate suitable macOS tools for viewing and analysing ED2 HDF5 files.
+
+Consider:
+
+- HDFView.
+- VS Code H5Web.
+- Python h5py.
+- R rhdf5.
+- h5ls.
+- h5dump.
+- Official ED2 R post-processing utilities.
+
+Recommend the most practical combination for manual exploration and automated scientific analysis.
+
+Install necessary project-level dependencies where feasible.
+
+Develop reusable scripts that:
+
+- List variables in HDF5 files.
+- Extract selected variables.
+- Identify hierarchical mappings.
+- Process time series.
+- Aggregate cohort, patch, site and polygon outputs correctly.
+- Export selected variables to CSV or Parquet.
+- Generate diagnostic plots.
+- Handle multiple simulation years.
+- Compare different model experiments.
+
+Document practical commands and examples.
+
+---
+
+
+
+# PART III — COHORTS AND CATCHMENT REPRESENTATION
+
+## Task 5. Diagnose the apparent single-cohort simulation
+
+My preliminary examination suggests that the existing ED2 simulation may contain only one cohort.
+
+I understand that a cohort represents a population of similar trees rather than one individual tree.
+
+My concern is whether the current configuration behaves like a structurally homogeneous or big-leaf-like vegetation model, without fully using ED2's demographic capabilities.
+
+Determine whether:
+
+- The simulation genuinely contains one cohort.
+- I am examining aggregated polygon-level variables.
+- Multiple cohorts exist but are not included in the selected output files.
+- Cohort fusion removes vegetation size classes.
+- Recruitment is disabled or restricted.
+- Only one PFT is enabled.
+- Initial vegetation is represented by one size class.
+- Other configuration settings explain the observed structure.
+
+Extract and track through time:
+
+- Number of polygons.
+- Number of sites.
+- Number of patches.
+- Number of cohorts.
+- Number of PFTs.
+- DBH distributions.
+- Height distributions.
+- Stem density.
+- Basal area.
+- LAI.
+- Biomass.
+- Recruitment and mortality.
+
+Inspect the actual HDF5 mapping indices linking model hierarchy levels.
+
+Investigate the effects of:
+
+- Initialization settings.
+- PFT configuration.
+- Cohort fusion.
+- Patch fusion.
+- Recruitment.
+- Mortality.
+- Maximum cohort and patch settings.
+
+Generate figures demonstrating the vegetation structure and its evolution.
+
+Explain which ED2 demographic mechanisms are currently active.
+
+Do not assume that one polygon means one cohort.
+
+
+
+## Task 6. Develop a catchment-scale model architecture
+
+Design the ED2 model to represent a boreal forest catchment rather than merely one homogeneous meteorological grid cell.
+
+Investigate the appropriate use of ED2's hierarchy:
+
+- Polygon: geographical domain and shared meteorological forcing.
+- Site: soil, topographic and hydrological heterogeneity.
+- Patch: disturbance history, forest age and stand structure.
+- Cohort: vegetation populations with similar PFT and size.
+
+Verify these interpretations against the installed ED2 version.
+
+Support forest management plots of approximately one hectare or smaller.
+
+Do not confuse physical plot area, model patch area fractions, cohort densities and meteorological grid resolution.
+
+Represent:
+
+- Multiple forest stands.
+- Multiple forest age classes.
+- Contrasting management histories.
+- Different soil properties.
+- Upland forests.
+- Wetter or riparian environments.
+- Norway spruce.
+- Scots pine.
+- Birch.
+- Multiple tree diameter classes.
+- Multiple tree height classes.
+
+Determine whether one polygon with several sites and patches is sufficient or whether independently simulated spatial units would be more appropriate.
+
+Do not assume that ED2 patches are geographically explicit forest stands or that sites automatically represent connected hydrological units.
+
+Maintain a mapping between:
+
+- Catchment units.
+- Forest stands.
+- Inventory plots.
+- ED2 polygons.
+- ED2 sites.
+- ED2 patches.
+- ED2 cohorts.
+
+Ensure that area fractions, stem densities and catchment-level area weighting are handled consistently.
+
+Investigate the effect of cohort and patch fusion on forest-management-scale representation.
+
+---
+
+# PART IV — OBSERVATION DATA FRAMEWORK
+
+## Task 7. Assess current data availability
+
+At present, I have:
+- Working ED2 software.
+- Local Fortran source code.
+- Existing meteorological forcing.
+- Existing ED2 configurations.
+- Existing simulation outputs in HDF5 format.
+
+I do not yet have standardised observational input datasets for:
+- Forest inventory.
+- Vegetation biomass.
+- Soil properties.
+- Soil carbon and nitrogen.
+- Eddy covariance fluxes.
+- Catchment discharge.
+- Forest management history.
+- Catchment boundaries.
+- Forest stand boundaries.
+
+Do not stop implementation because these data are unavailable.
+
+Develop a complete functional demonstration framework using existing examples, public scientific data and reproducible synthetic datasets.
+
+The framework must allow real observations to replace demonstration data later without modifying the core source code.
+
+## Task 8. Search for existing local and public example data
+
+Search for example data in the following priority order.
+
+### Priority 1: Current project directory
+
+Inspect existing:
+
+- ED2 example configurations.
+- Site files.
+- Patch files.
+- Cohort files.
+- XML parameters.
+- Forest inventories.
+- Soil datasets.
+- Meteorological drivers.
+- Previous simulations.
+- HDF5 outputs.
+- Analysis scripts.
+- GIS files.
+- README files.
+
+### Priority 2: Official ED2 repository
+
+Inspect:
+
+[https://github.com/EDmodel/ED2](https://github.com/EDmodel/ED2)
+
+Search for:
+
+- Example simulation configurations.
+- Vegetation census files.
+- Initialization file examples.
+- PFT parameter files.
+- Meteorological preprocessing tools.
+- Soil configuration examples.
+- Post-processing tools.
+- Calibration examples.
+- Regression tests.
+
+Use examples compatible with the installed ED2 version.
+
+### Priority 3: Public scientific datasets
+
+Investigate suitable examples from:
+
+- ICOS Carbon Portal.
+- ICOS Sweden.
+- FLUXNET.
+- AmeriFlux.
+- European Fluxes Database.
+- Swedish National Forest Inventory.
+- Swedish Forest Agency.
+- Swedish University of Agricultural Sciences.
+- SMHI.
+- Krycklan Catchment Study.
+- Svartberget research station.
+- SoilGrids and ISRIC.
+- PEcAn project repositories.
+- Zenodo.
+- PANGAEA.
+- Published scientific supplementary materials.
+- Relevant scientific GitHub repositories.
+
+Prioritise boreal forests and northern Sweden.
+
+Do not assume that data from another site represent my actual catchment.
+
+Respect licensing and access restrictions.
+
+Record sources, URLs, versions, licences, spatial coverage, temporal coverage and retrieval dates.
+
+### Priority 4: Synthetic datasets
+
+If suitable examples are unavailable, generate reproducible synthetic data.
+
+Clearly label all synthetic values.
+
+Never fabricate observations and present them as measured field data.
+
+## Task 9. Design standard observational input schemas
+
+Create blank CSV templates, populated example datasets, validation scripts and data dictionaries.
+Or if GIS types, multi-layer (h5?) of data are more used in ED2 simulation, then explain how to produce such data.
+Use the following proposed schemas as starting points. Improve them when scientifically necessary and document changes.
+
+### Catchment metadata
+
+File: catchment_metadata.csv
+
+Columns:
+
+catchment_id, catchment_name, latitude, longitude, area_ha, elevation_m, crs
+
+Support catchment boundaries using GeoJSON, Shapefile or GeoPackage.
+
+### Forest stands
+
+File: forest_stands.csv
+
+Columns:
+
+stand_id, catchment_id, area_ha, stand_age, establishment_year, dominant_species, soil_unit_id, management_type, observation_year
+
+### Forest inventory
+
+File: forest_inventory.csv
+
+Columns:
+
+plot_id, stand_id, tree_id, species, pft, dbh_cm, height_m, stems_per_ha, plot_area_m2, observation_year
+
+Support individual-tree inventories and grouped diameter distributions.
+
+Distinguish between measured tree counts, expansion factors and population densities.
+
+### Forest biomass
+
+File: forest_biomass.csv
+
+Columns:
+
+plot_id, stand_id, species, observation_year, stem_biomass_Mg_ha, branch_biomass_Mg_ha, foliage_biomass_Mg_ha, root_biomass_Mg_ha, total_biomass_Mg_ha
+
+Distinguish dry biomass from carbon mass.
+
+Include documented carbon conversion factors.
+
+### Soil properties
+
+File: soil_properties.csv
+
+Columns:
+
+soil_unit_id, stand_id, depth_top_cm, depth_bottom_cm, sand_pct, silt_pct, clay_pct, bulk_density_g_cm3, organic_matter_pct, ph, rock_fragment_pct
+
+Support multiple soil layers and soil units.
+
+### Soil carbon and nitrogen
+
+File: soil_carbon_nitrogen.csv
+
+Columns:
+
+soil_unit_id, depth_top_cm, depth_bottom_cm, soil_carbon_g_kg, soil_nitrogen_g_kg, soil_carbon_stock_kg_m2, observation_year
+
+Calculate stocks consistently from concentrations, bulk density, layer thickness and coarse fragment content.
+
+### Eddy covariance observations
+
+File: eddy_flux.csv
+
+Columns:
+
+timestamp_start, timestamp_end, NEE_umol_CO2_m2_s, GPP_umol_CO2_m2_s, RECO_umol_CO2_m2_s, LE_W_m2, H_W_m2, air_temperature_C, VPD_kPa, SW_IN_W_m2, precipitation_mm, quality_flag
+
+Support hourly and half-hourly measurements and FLUXNET-compatible formats.
+
+Distinguish measured, partitioned, gap-filled and modelled values.
+
+Support uncertainty and footprint information.
+
+### Catchment discharge
+
+File: catchment_discharge.csv
+
+Columns:
+
+datetime, catchment_id, discharge_m3_s, quality_flag
+
+Support daily and subdaily observations.
+
+### Soil monitoring
+
+File: soil_monitoring.csv
+
+Columns:
+
+datetime, soil_unit_id, depth_cm, soil_moisture_m3_m3, soil_temperature_C, quality_flag
+
+### Forest management
+
+File: forest_management.csv
+
+Columns:
+
+stand_id, event_date, event_type, harvest_fraction, removed_basal_area_m2_ha, removed_biomass_Mg_ha, target_species, notes
+
+Support planting, thinning, harvesting, disturbance and regeneration.
+
+### Future branch turnover observations
+
+File: branch_turnover.csv
+
+Columns:
+
+plot_id, stand_id, species, observation_year, dbh_cm, tree_height_m, branch_biomass_kg_tree, branch_litterfall_kg_C_ha_year, branch_turnover_rate, measurement_method
+
+Provide definitions, units, valid ranges, missing-value conventions and required or optional status for all columns.
+
+## Task 10. Generate a demonstration catchment
+
+Construct a scientifically plausible synthetic boreal catchment.
+
+Use the existing meteorological forcing.
+
+Use the following illustrative defaults:
+
+- Total catchment area: approximately 100 hectares.
+- Three to five forest stands or ecological units.
+- Multiple soil types and soil depths.
+- Norway spruce, Scots pine and birch.
+- Young, intermediate-aged and mature forests.
+- Multiple DBH and height classes.
+- Contrasting stand densities.
+- Upland and wetter soil environments.
+- Existing vegetation at the beginning of 1991.
+
+These are demonstration assumptions, not actual observations of my catchment.
+
+Adjust them where required for model compatibility.
+
+Ensure:
+
+- Stand areas sum correctly.
+- Area fractions are normalised.
+- Tree densities are consistent with plot area.
+- Basal area agrees with DBH distributions.
+- Biomass is consistent with documented allometry.
+- Carbon stocks are non-negative.
+- Soil properties are physically plausible.
+- PFT identifiers are valid.
+- Multiple cohorts and patches are represented.
+
+Generate a reproducible synthetic forest inventory using a fixed random seed.
+
+Provide a single-cohort comparison and a multi-cohort demonstration.
+
+## Task 11. Generate demonstration flux and hydrological observations
+
+If suitable public observations are unavailable, generate synthetic:
+
+- Eddy covariance fluxes.
+- Soil moisture.
+- Soil temperature.
+- Catchment discharge.
+- Forest growth observations.
+
+Use existing weather forcing to generate plausible seasonal and daily patterns.
+
+For eddy covariance:
+
+- Generate plausible diurnal and seasonal GPP.
+- Represent temperature-dependent ecosystem respiration.
+- Calculate NEE with an explicit sign convention.
+- Generate plausible latent and sensible heat fluxes.
+- Maintain consistency between GPP, respiration and NEE.
+- Include realistic missing values and quality flags for testing.
+
+For hydrology:
+
+- Use precipitation and temperature.
+- Represent seasonal snow accumulation and melting.
+- Use a water-conserving storage and release mechanism.
+- Represent fast flow and baseflow.
+- Use the demonstration catchment area.
+- Preserve water balance.
+- Include realistic missing values and quality flags.
+
+Do not generate synthetic observations by copying ED2 outputs and then claim independent validation.
+
+If ED2 outputs are deliberately used for synthetic parameter-recovery experiments, label them as identical-twin experiments.
+
+Synthetic observations are intended for testing data ingestion, calibration, parameter recovery, temporal alignment, diagnostic plotting and workflow functionality.
+
+They cannot establish scientific validity for the real catchment.
+
+---
+
+# PART V — VEGETATION INITIALIZATION AND SPIN-UP
+
+## Task 12. Investigate initial vegetation and zero NPP
+
+The existing simulation starts in 1991, when the actual landscape already contained vegetation.
+
+Initial NPP appears close to zero.
+
+Investigate whether this is caused by:
+
+- Bare-ground initialization.
+- Near-bare-ground initialization.
+- Winter conditions.
+- Missing vegetation.
+- Low initial biomass.
+- Output averaging conventions.
+- Model initialization transients.
+- Incorrect PFT configuration.
+- Other technical or scientific factors.
+
+Inspect initial:
+
+- GPP.
+- NPP.
+- LAI.
+- Biomass.
+- DBH.
+- Tree height.
+- Stem density.
+- Cohort and patch structure.
+
+Do not assume that zero January NPP necessarily indicates bare-ground initialization.
+
+Determine the actual cause from model configuration and outputs.
+
+## Task 13. Implement observation-based vegetation initialization
+
+Develop a reusable workflow that converts forest inventory data into native ED2 initialization files.
+
+Investigate the appropriate initialization modes, including IED_INIT_MODE 6 and 8 where supported.
+
+Inspect the local Fortran readers and verify exact requirements for:
+
+- Site files (.sss).
+- Patch files (.pss).
+- Cohort files (.css).
+- Associated soil and parameter configurations.
+
+Determine which fields are actually used, ignored, derived internally or retained for legacy compatibility.
+
+Convert observed species into appropriate ED2 PFTs.
+
+Convert forest inventory data into:
+
+- Cohort DBH.
+- Stem density.
+- PFT identifiers.
+- Patch ages.
+- Area fractions.
+- Soil and site characteristics.
+
+For stems per hectare, verify the appropriate ED2 density conversion.
+
+For individual-tree inventories, use the actual measured plot area.
+
+Generate multiple cohorts representing observed diameter and species distributions.
+
+Investigate how ED2 allometric equations determine initialized:
+
+- Height.
+- Leaf biomass.
+- Sapwood biomass.
+- Structural woody biomass.
+- Root biomass.
+- LAI.
+
+Compare initialized model vegetation against supplied or synthetic inventory data.
+
+Document any mismatch caused by internal allometric relationships.
+
+Do not assign observations collected after 1991 directly to 1991 without defensible historical reconstruction.
+
+Implement initial vegetation validation before running long simulations.
+
+## Task 14. Develop a scientifically appropriate spin-up strategy
+
+Determine whether existing ED2 spin-up results can be reused.
+
+Distinguish between:
+
+- Vegetation demographic spin-up.
+- Soil carbon spin-up.
+- Soil nitrogen spin-up.
+- Soil moisture equilibration.
+- Soil thermal equilibration.
+- Snow initialization.
+- Hydrological storage initialization.
+
+Compare:
+
+A. Full ecosystem spin-up from near-bare ground.
+
+B. Inventory-based vegetation initialization combined with soil and hydrological equilibration.
+
+C. Historical simulation beginning before 1991.
+
+D. Reuse of compatible equilibrated states with conservative state transfer.
+
+Evaluate which approach is appropriate for a managed boreal forest catchment.
+
+Do not require mature equilibrium vegetation when the objective is to simulate a forest with known age, management and disturbance history.
+
+Investigate available history and restart initialization modes.
+
+Do not assume that restart files are compatible across different Fortran versions or Git commits.
+
+Use convergence diagnostics rather than arbitrary fixed spin-up durations.
+
+Assess:
+
+- Vegetation biomass.
+- Soil carbon pools.
+- Soil nitrogen.
+- Soil moisture.
+- LAI.
+- GPP.
+- NPP.
+- Ecosystem respiration.
+- Runoff and drainage.
+- Carbon conservation.
+- Water conservation.
+
+For demonstration purposes, begin with short equilibration tests.
+
+Avoid unnecessary centuries-long spin-up simulations using dummy observations.
+
+Prepare a scientifically defensible final spin-up strategy for future real observations and future branch turnover implementation.
+
+---
+
+# PART VI — PARAMETERISATION AND CALIBRATION
+
+## Task 15. Parameterise ED2 using forest and soil observations
+
+Inspect the existing PFT parameters, XML parameter system and Fortran parameter definitions.
+
+Identify parameters that can be changed through XML or ED2IN without recompilation.
+
+Develop an observation-to-parameter mapping for:
+
+- Height-diameter relationships.
+- Stem allometry.
+- Branch allometry.
+- Root allometry.
+- Leaf biomass.
+- Specific leaf area.
+- Photosynthetic capacity.
+- Stomatal conductance.
+- Respiration.
+- Carbon allocation.
+- Root distribution.
+- Phenology.
+- Mortality.
+- Recruitment.
+- Soil hydraulic properties.
+- Soil carbon decomposition.
+- Nitrogen cycling where applicable.
+
+Distinguish:
+
+- Directly measurable parameters.
+- Derived parameters.
+- Parameters requiring calibration.
+- Parameters requiring literature constraints.
+- Parameters that are poorly identifiable.
+
+Develop appropriate boreal forest PFT mappings.
+
+Investigate parameter values for Norway spruce, Scots pine and birch.
+
+Use documented literature sources and locally relevant observations where available.
+
+Do not invent parameter values and present them as established scientific measurements.
+
+Preserve the original parameter configuration as the control.
+
+## Task 16. Eddy covariance calibration
+
+Develop an automated workflow for processing eddy covariance observations and comparing them against ED2 outputs.
+
+Support:
+
+- NEE.
+- GPP.
+- Ecosystem respiration.
+- Latent heat flux.
+- Sensible heat flux.
+- Evapotranspiration.
+
+Verify:
+
+- Measurement units.
+- Carbon flux sign conventions.
+- Timestamp conventions.
+- Time zones.
+- Averaging intervals.
+- Quality-control flags.
+- Missing-value indicators.
+- Gap-filled observations.
+- Flux partitioning uncertainty.
+- Energy balance closure.
+
+Investigate whether the flux footprint represents the whole catchment or only selected forest stands.
+
+Implement footprint-weighted comparisons where suitable information is available.
+
+Do not automatically equate eddy covariance observations with catchment-average fluxes.
+
+Generate observed-versus-simulated figures at appropriate hourly, daily, monthly and annual scales.
+
+Calculate:
+
+- RMSE.
+- MAE.
+- Bias.
+- Correlation.
+- Seasonal performance.
+- Other suitable metrics.
+
+Do not treat partitioned GPP and respiration as independent direct measurements without considering their relationship to measured NEE.
+
+Support uncertainty-weighted objective functions.
+
+## Task 17. Catchment hydrological calibration and routing
+
+Investigate hydrological capabilities in the installed ED2 version.
+
+Identify outputs representing:
+
+- Precipitation.
+- Snow accumulation.
+- Snowmelt.
+- Canopy interception.
+- Transpiration.
+- Soil evaporation.
+- Evapotranspiration.
+- Soil moisture.
+- Surface runoff.
+- Subsurface drainage.
+- Groundwater-related processes.
+- Changes in water storage.
+
+Determine whether ED2 directly simulates outlet discharge or only local runoff and drainage.
+
+Investigate lateral water movement and hydrological connectivity.
+
+Review the published ED2+R hydrological routing approach:
+
+[https://doi.org/10.5194/hess-21-4629-2017](https://doi.org/10.5194/hess-21-4629-2017)
+
+Verify the publication and its applicability.
+
+If routing is required, begin with a parsimonious water-conserving routing model before undertaking major Fortran modifications.
+
+Develop a workflow to convert area-weighted runoff and drainage into catchment-normalised water fluxes and outlet discharge.
+
+Use the actual catchment area when available.
+
+Evaluate:
+
+- Annual water balance.
+- Seasonal water balance.
+- Spring snowmelt.
+- Peak discharge.
+- Baseflow.
+- High-flow periods.
+- Low-flow periods.
+- Changes in water storage.
+
+Calculate suitable metrics:
+
+- Kling-Gupta efficiency.
+- Nash-Sutcliffe efficiency.
+- RMSE.
+- Volumetric bias.
+- Water balance residuals.
+
+Do not directly equate soil drainage with observed stream discharge without scientific justification.
+
+## Task 18. Multi-objective calibration and uncertainty analysis
+
+Develop a staged model calibration framework using:
+
+1. Forest inventory and allometry.
+2. Photosynthetic and respiratory processes.
+3. Eddy covariance carbon fluxes.
+4. Energy and water fluxes.
+5. Soil moisture and hydrological parameters.
+6. Forest growth and biomass allocation.
+7. Catchment discharge.
+
+Investigate whether PEcAn or a custom Python/R workflow is appropriate.
+
+Implement or prepare:
+
+- Parameter sensitivity analysis.
+- Morris screening.
+- Sobol analysis where computationally practical.
+- Parameter identifiability assessment.
+- Literature-based parameter bounds.
+- Multi-objective optimisation.
+- Bayesian calibration where justified.
+- Parameter uncertainty.
+- Observation uncertainty.
+- Model structural uncertainty.
+
+Reserve independent years, observations or plots for future validation.
+
+Avoid overfitting.
+
+Develop a reusable framework that can:
+
+- Generate parameter ensembles.
+- Modify XML or ED2IN configurations.
+- Execute simulations.
+- Extract outputs.
+- Compare outputs with observations.
+- Calculate objective functions.
+- Rank parameter sets.
+- Generate diagnostic reports.
+
+Use bounded pilot ensembles for demonstration.
+
+Do not launch unnecessarily expensive calibration experiments with synthetic observations.
+
+Clearly distinguish demonstration calibration from real scientific calibration.
+
+---
+
+# PART VII — FUTURE BRANCH TURNOVER DEVELOPMENT
+
+## Task 19. Prepare ED2 for branch turnover research
+
+My long-term objective is to introduce an explicit branch carbon pool and branch turnover process into ED2.
+
+Do not implement the final branch turnover process yet.
+
+First establish a scientifically defensible baseline.
+
+Investigate and document:
+
+- Existing woody carbon pools.
+- Sapwood and structural wood accounting.
+- Aboveground and belowground woody biomass.
+- Existing allometric equations.
+- Carbon allocation pathways.
+- Carbon storage.
+- Existing turnover pathways.
+- Woody litter production.
+- Soil carbon inputs.
+- Cohort-level carbon variables.
+- Cohort fusion.
+- Mortality.
+- Recruitment.
+- Harvesting.
+- Thinning.
+- HDF5 output registration.
+- Restart and history file handling.
+
+Review relevant published branch turnover research, including existing ED2 branch turnover implementations.
+
+Investigate potential approaches:
+
+- Branch turnover flux derived from existing woody biomass.
+- Explicit prognostic branch carbon pool.
+- PFT-specific constant turnover.
+- Height-growth-dependent turnover.
+- Competition-dependent turnover.
+- Crown-development-dependent turnover.
+
+Identify observations required for future branch model development.
+
+Prepare a preliminary design showing:
+
+- Proposed new state variables.
+- Proposed parameters.
+- Candidate Fortran routines.
+- Carbon transfer pathways.
+- Carbon conservation requirements.
+- Initialization requirements.
+- Restart compatibility requirements.
+- Spin-up implications.
+- Regression testing strategy.
+
+Future implementation must preserve carbon mass when separating branch biomass from existing woody pools.
+
+Do not double-count branch biomass.
+
+Do not artificially create or destroy carbon.
+
+Prepare a future control-versus-modified-model experiment design.
+
+---
+
+# PART VIII — IMPLEMENTATION AND TEST SIMULATIONS
+
+## Task 20. Build and execute demonstration simulations
+
+Proceed beyond planning and implement the framework.
+
+Create the following experiments.
+
+### Experiment A: Existing baseline
+
+Use the current simulation or reproduce its original configuration.
+
+Verify:
+
+- Model version.
+- Initial vegetation.
+- Cohort structure.
+- Output availability.
+- Carbon and water dynamics.
+
+### Experiment B: Observation-based initialization
+
+Start in 1991 with existing vegetation derived from demonstration inventory data.
+
+Verify initial vegetation structure against the input dataset.
+
+### Experiment C: Multi-cohort catchment
+
+Run ED2 using:
+
+- Multiple PFTs.
+- Multiple DBH classes.
+- Multiple forest stands or ecological units.
+- Contrasting soil properties.
+- Existing meteorological forcing.
+
+Compare this simulation against the original single-cohort or aggregated configuration.
+
+### Experiment D: Soil and hydrological equilibration
+
+Test the proposed initialization and equilibration strategy.
+
+Investigate whether previous spin-up states can be reused.
+
+### Experiment E: Demonstration calibration
+
+Use synthetic or external example observations to test:
+
+- Parameter modification.
+- Model execution.
+- Output extraction.
+- Objective-function calculation.
+- Parameter recovery where appropriate.
+
+Start with short pilot simulations.
+
+Diagnose and repair technical problems before running longer simulations.
+
+Perform tests for:
+
+- Numerical stability.
+- Carbon conservation.
+- Water conservation.
+- Correct vegetation initialization.
+- Area weighting.
+- PFT mapping.
+- HDF5 readability.
+- Temporal completeness.
+- Restart compatibility.
+- Reproducibility.
+
+Only report simulations and tests as successful when they have actually executed.
+
+Do not claim scientific validation against my actual catchment while only demonstration observations are available.
+
+---
+
+# PART IX — PROJECT STRUCTURE AND USER INTERFACE
+
+## Task 21. Create a reusable project architecture
+
+Create or adapt a structure similar to:
+
+```text
+ED2_Catchment_Project/
+├── config/
+├── source/
+├── executables/
+├── climate/
+├── observations/
+│   ├── templates/
+│   ├── synthetic/
+│   ├── external_examples/
+│   ├── real/
+│   └── data_dictionaries/
+├── spatial/
+├── initial_conditions/
+│   ├── baseline/
+│   └── demonstration/
+├── parameters/
+│   ├── baseline/
+│   └── calibrated_demo/
+├── scripts/
+│   ├── preprocessing/
+│   ├── initialisation/
+│   ├── simulation/
+│   ├── calibration/
+│   ├── hydrology/
+│   └── postprocessing/
+├── simulations/
+│   ├── baseline/
+│   ├── single_cohort/
+│   ├── multi_cohort/
+│   └── calibration_demo/
+├── spinup/
+├── outputs/
+├── figures/
+├── reports/
+├── logs/
+├── tests/
+├── README.md
+├── AGENTS.md
+├── MASTER_PLAN.md
+├── PROJECT_SUMMARY.md
+├── TASK_STATUS.json
+├── CHECKPOINT.md
+├── NEXT_ACTION.md
+├── CHANGELOG.md
+├── SCIENTIFIC_DECISIONS.md
+├── DATA_PROVENANCE.csv
+├── FILE_MANIFEST.csv
+├── run.sh
+└── run_codex_autonomous.sh
+```
+
+Adapt this structure to the actual existing project. OR is there a better way of organizing directories in the current working procedure? Like remotely working in Mac to connect to person Linux PC (lenovo labtop), and heavy computation in HPC. file synchronizing via Github, while big files like inputs and outputs are via rsync.  
+
+Do not unnecessarily move or duplicate large meteorological datasets.
+
+Keep synthetic data, external example data and real observations strictly separated.
+
+Implement explicit data modes:
+
+- synthetic
+- external_example
+- real
+
+Use synthetic mode as the demonstration default.
+
+Prevent accidental mixing of observation modes.
+
+Create reusable scripts that convert standard observation formats into native ED2 inputs.
+
+Implement input validation for:
+
+- Schemas.
+- Required columns.
+- Units.
+- Data types.
+- Missing values.
+- PFT identifiers.
+- Area fractions.
+- Stem density.
+- Carbon stocks.
+- Soil properties.
+- Geographic consistency.
+- Observation dates.
+
+## Task 22. Develop a simple execution interface
+
+Create a master shell script or equivalent interface.
+
+Support commands similar to:
+
+```bash
+./run.sh audit
+./run.sh prepare-demo
+./run.sh initialise --mode synthetic
+./run.sh simulate --mode synthetic
+./run.sh analyse
+./run.sh calibrate --mode synthetic
+./run.sh report
+```
+
+Support a complete demonstration workflow:
+
+```bash
+./run.sh demo
+```
+
+Support future real-data workflows:
+
+```bash
+./run.sh initialise --mode real
+./run.sh simulate --mode real
+./run.sh calibrate --mode real
+./run.sh report
+```
+
+Support:
+
+```bash
+./run.sh --help
+```
+
+The user should be able to replace demonstration observations with real observations without modifying core processing scripts.
+
+Make model paths, input paths, executable paths, simulation periods and parameters configurable.
+
+Use project-local software environments where appropriate.
+
+Implement caching, restartability and meaningful error reporting.
+
+---
+
+# PART X — PERSISTENT SCIENTIFIC DOCUMENTATION
+
+## Task 23. Maintain comprehensive project documentation
+
+Create PROJECT_SUMMARY.md as the primary project document.
+
+Continuously update it after each major completed task.
+
+It must allow me or a future Codex session to understand and resume the project without reconstructing the conversation.
+
+Include:
+
+### Executive summary
+
+- Project objectives.
+- Current implementation status.
+- Major accomplishments.
+- Important scientific findings.
+- Remaining limitations.
+
+### Original ED2 configuration
+
+- ED2 version and Git commit.
+- Original executable.
+- Original initialization mode.
+- Simulation period.
+- Meteorological forcing.
+- Spin-up settings.
+- Number of sites, patches and cohorts.
+
+### Completed tasks
+
+Describe all completed work and report actual results.
+
+### Changes made
+
+For every important modification, document:
+
+- File path.
+- Original behaviour.
+- Modified behaviour.
+- Reason for change.
+- Scientific justification.
+- Technical consequences.
+- Test results.
+
+### Data availability and provenance
+
+Clearly distinguish:
+
+- Existing meteorological forcing.
+- Actual observations.
+- Public example data.
+- Synthetic data.
+- Missing datasets.
+
+### Catchment model architecture
+
+Report:
+
+- Catchment area.
+- Polygons.
+- Sites.
+- Patches.
+- Cohorts.
+- PFT composition.
+- Forest age and diameter distributions.
+- Soil representation.
+- Area-weighting methodology.
+
+### Initialization and spin-up
+
+Explain:
+
+- Original initialization behaviour.
+- Cause of initial low or zero NPP.
+- New vegetation initialization.
+- Soil and hydrological initialization.
+- Whether existing spin-up results can be reused.
+- Whether a new spin-up is required.
+
+### Scientific assumptions
+
+Document:
+
+- PFT mapping.
+- Allometry.
+- Carbon conversion.
+- Soil hydraulics.
+- Carbon pools.
+- Meteorological forcing.
+- Flux-tower footprint.
+- Hydrological routing.
+- Catchment aggregation.
+- Calibration assumptions.
+
+### Simulation and testing results
+
+Report:
+
+- Simulations actually executed.
+- Tests passed.
+- Tests failed.
+- Numerical stability.
+- Carbon balance.
+- Water balance.
+- Cohort dynamics.
+- Output locations.
+
+### Parameterisation and calibration
+
+Summarise:
+
+- Parameters investigated.
+- Parameters modified.
+- Parameters requiring observations.
+- Calibration methods.
+- Objective functions.
+- Demonstration results.
+- Remaining uncertainty.
+
+### Future branch turnover development
+
+Summarise:
+
+- Relevant carbon pools.
+- Potential Fortran implementation locations.
+- Carbon allocation pathways.
+- Litter pathways.
+- Required observations.
+- Restart compatibility.
+- Spin-up implications.
+
+### Reproduction instructions
+
+Provide exact executable commands for:
+
+- Environment setup.
+- Project audit.
+- Demonstration data generation.
+- Initial-condition generation.
+- ED2 compilation.
+- Simulations.
+- Output analysis.
+- Calibration.
+- Report generation.
+
+### Replacing demonstration data
+
+Explain:
+
+- Required observation files.
+- Column names.
+- Units.
+- Supported formats.
+- File placement.
+- Validation commands.
+- Execution commands.
+
+### Outstanding issues
+
+Record:
+
+- Scientific uncertainties.
+- Missing observations.
+- Technical blockers.
+- Unresolved model limitations.
+- Recommended next research tasks.
+
+### Deliverables
+
+Provide paths to important scripts, datasets, simulations, reports and figures.
+
+### Supporting documentation
+
+Maintain:
+
+**MASTER_PLAN.md**
+
+The complete project specification, objectives, tasks, dependencies and acceptance criteria.
+
+**CHANGELOG.md**
+
+Chronological record of file modifications, new features, bug fixes, scientific changes and test results.
+
+**SCIENTIFIC_DECISIONS.md**
+
+Important scientific decisions, alternatives considered, assumptions, uncertainties and references.
+
+**DATA_PROVENANCE.csv**
+
+Columns:
+
+dataset_id, file_path, data_type, source, source_url, retrieval_date, version, license, spatial_coverage, temporal_coverage, units, processing_method, limitations
+
+**FILE_MANIFEST.csv**
+
+Columns:
+
+file_path, file_type, purpose, status, generated_by, related_task
+
+**README.md**
+
+Practical user instructions.
+
+**AGENTS.md**
+
+Persistent instructions for future Codex sessions, including:
+
+- Research objectives.
+- Workspace boundaries.
+- Project architecture.
+- Coding conventions.
+- Scientific validation requirements.
+- Carbon and water conservation rules.
+- Synthetic-data rules.
+- File preservation rules.
+- Testing commands.
+- Current status.
+- Instructions to read PROJECT_SUMMARY.md before making changes.
+
+Preserve useful existing documentation rather than replacing it unnecessarily.
+
+---
+
+# PART XI — AUTOMATIC CONTINUATION AND RECOVERY
+
+## Task 24. Implement persistent checkpointing and automatic Codex recovery
+
+This project may require several Codex sessions because of context limits, account usage limits, long-running simulations and unexpected interruptions.
+
+Implement a persistent recovery framework.
+
+### Persistent task management
+
+Maintain TASK_STATUS.json.
+
+Assign every task and subtask a persistent identifier and status:
+
+- PENDING
+- IN_PROGRESS
+- COMPLETED
+- FAILED
+- BLOCKED
+- SKIPPED
+
+Record:
+
+- Task identifier.
+- Description.
+- Dependencies.
+- Start time.
+- Completion time.
+- Files created.
+- Files modified.
+- Commands executed.
+- Tests performed.
+- Errors encountered.
+- Remaining work.
+- Next action.
+
+Update status after meaningful operations.
+
+Write checkpoint files atomically.
+
+Maintain CHECKPOINT.md and NEXT_ACTION.md.
+
+Do not rely exclusively on conversation history.
+
+### Context-window recovery
+
+Before context exhaustion, where possible:
+
+1. Update PROJECT_SUMMARY.md.
+2. Update TASK_STATUS.json.
+3. Save implementation changes.
+4. Record outstanding errors.
+5. Record unfinished work.
+6. Write the next action.
+7. Update CHECKPOINT.md.
+
+Use supported Codex context compaction where available.
+
+Resume from persistent checkpoints after context compaction.
+
+Do not repeat completed tasks unnecessarily.
+
+### Automatic supervisor
+
+Implement a macOS-compatible supervisor:
+
+run_codex_autonomous.sh
+
+Use the installed Codex CLI or official SDK.
+
+Verify current supported commands, event formats and resume options using installed help and official documentation.
+
+The supervisor must:
+
+- Start Codex within the authorised workspace.
+- Load MASTER_PLAN.md.
+- Capture logs.
+- Record session identifiers where supported.
+- Monitor progress.
+- Detect incomplete or interrupted tasks.
+- Resume existing sessions when supported.
+- Start new sessions using persistent project checkpoints when necessary.
+- Continue the first actionable unfinished task.
+- Avoid duplicate executions.
+- Stop when acceptance criteria have been satisfied.
+
+Use structured execution events where available.
+
+### Account usage limits
+
+If Codex reaches an account usage limit or temporary rate limit:
+
+1. Preserve all completed work.
+2. Preserve the most recent checkpoint.
+3. Record the interruption.
+4. Record the official reset time if available.
+5. Set project status to WAITING_FOR_QUOTA.
+6. Stop sending requests until the documented reset time.
+7. Resume automatically when usage becomes available.
+8. Continue from the last successful checkpoint.
+
+If the exact reset time is unavailable, use conservative bounded retry intervals and exponential backoff.
+
+Do not submit repeated requests during rate limiting.
+
+Do not bypass usage restrictions, switch accounts or purchase credits automatically.
+
+Stop and report authentication or billing blockers requiring human intervention.
+
+### Instructions for every resumed session
+
+Read the following files before continuing:
+
+1. AGENTS.md
+2. MASTER_PLAN.md
+3. PROJECT_SUMMARY.md
+4. TASK_STATUS.json
+5. CHECKPOINT.md
+6. NEXT_ACTION.md
+7. CHANGELOG.md
+8. SCIENTIFIC_DECISIONS.md
+
+Then:
+
+- Identify the last completed task.
+- Verify its output files.
+- Inspect error logs.
+- Check running ED2 processes.
+- Identify incomplete tasks.
+- Resume the first actionable unfinished task.
+
+Do not ask me to repeat previous instructions.
+
+### Long-running ED2 simulations
+
+Manage ED2 processes independently of the Codex session where appropriate.
+
+Maintain:
+
+- Simulation identifier.
+- Executable version.
+- Git commit.
+- Parameter configuration.
+- Initial conditions.
+- Meteorological forcing.
+- Process identifier.
+- Start time.
+- Current simulation year.
+- Output directory.
+- Log files.
+- Completion status.
+- Restart-file paths.
+
+If Codex is interrupted, allow safely managed ED2 simulations to continue.
+
+When Codex resumes:
+
+- Determine whether simulations remain active.
+- Avoid duplicate simulations.
+- Inspect newly generated outputs.
+- Verify completeness and numerical stability.
+- Continue analysis after successful completion.
+
+Resume failed simulations only from compatible restart files.
+
+### Failure classification
+
+Distinguish:
+
+- Context exhaustion.
+- Account usage limits.
+- Network failures.
+- Authentication failures.
+- Dependency installation failures.
+- Compilation errors.
+- Numerical instability.
+- Invalid input data.
+- Missing observations.
+- Scientific blockers.
+- System interruptions.
+
+Automatically recover from temporary or technically resolvable failures.
+
+Use bounded retries.
+
+Do not retry permanent failures indefinitely.
+
+### Optional macOS persistence
+
+Investigate an optional user-level macOS launchd LaunchAgent.
+
+It should:
+
+- Resume the supervisor after login or restart.
+- Check for unfinished tasks.
+- Avoid duplicate Codex processes.
+- Avoid duplicate ED2 processes.
+- Maintain logs.
+- Respect usage limits.
+- Stop when work is complete.
+
+Do not enable persistent startup services unless explicitly authorised through the documented user command.
+
+Provide simple disable and removal instructions.
+
+### Supervisor user interface
+
+Support commands similar to:
+
+```bash
+./run_codex_autonomous.sh start
+./run_codex_autonomous.sh status
+./run_codex_autonomous.sh resume
+./run_codex_autonomous.sh pause
+./run_codex_autonomous.sh stop
+./run_codex_autonomous.sh report
+```
+
+Optionally:
+
+```bash
+./run_codex_autonomous.sh enable-autostart
+./run_codex_autonomous.sh disable-autostart
+```
+
+The status command must display:
+
+- Overall project status.
+- Completed and remaining tasks.
+- Current Codex session.
+- Active ED2 simulations.
+- Last successful checkpoint.
+- Most recent error.
+- Usage-limit waiting status.
+- Next retry time, if known.
+- Next planned action.
+
+Implement locking so that only one supervisor instance manages the project.
+
+### Recovery testing
+
+Test controlled simulated interruptions without deliberately exhausting the account quota.
+
+Verify recovery from:
+
+- Interrupted Codex sessions.
+- Incomplete tasks.
+- Interrupted commands.
+- Existing running simulations.
+- Temporary network failures.
+- Simulated usage-limit responses.
+- Invalid checkpoint files.
+- Duplicate supervisors.
+- Already completed projects.
+
+Do not claim automatic recovery works until it has actually been tested.
+
+---
+
+# PART XII — FINAL ACCEPTANCE CRITERIA
+
+## Task 25. Complete, validate and report the project
+
+The project is considered technically complete when:
+
+1. The original ED2 installation has been audited.
+2. Existing HDF5 output variables have been catalogued.
+3. The actual number of cohorts, patches and sites is understood.
+4. The cause of the apparent single-cohort structure has been investigated.
+5. The cause of initial low or zero NPP has been investigated.
+6. A multi-cohort demonstration catchment has been constructed.
+7. Existing vegetation can be initialized in 1991.
+8. Standard observation-data schemas have been defined.
+9. Blank templates and demonstration datasets have been generated.
+10. The observation-to-ED2 conversion workflow is functional.
+11. Soil and vegetation initialization have been tested.
+12. A scientifically appropriate spin-up strategy has been established.
+13. Demonstration simulations have been executed where technically feasible.
+14. HDF5 post-processing is automated.
+15. Parameterisation and calibration workflows are functional.
+16. Eddy covariance comparisons are implemented.
+17. Catchment hydrology and routing requirements have been assessed.
+18. Carbon and water conservation have been evaluated.
+19. Future branch turnover implementation has been planned.
+20. Real observations can replace demonstration data without redesigning the pipeline.
+21. Original files and baseline simulations remain recoverable.
+22. Automated tests have been executed.
+23. PROJECT_SUMMARY.md and supporting documentation are complete.
+24. Persistent checkpointing and recovery have been tested.
+25. Remaining scientific and technical limitations are explicitly identified.
+
+The project is not scientifically validated against my actual catchment until real observations have been supplied and evaluated.
+
+Do not claim successful data downloads, model execution, tests, calibration or automatic recovery unless those operations have actually succeeded.
+
+## Required final deliverables
+
+Generate at minimum:
+
+- ED2_simulation_audit.md
+- ED2_variable_inventory.csv
+- ED2_output_structure.md
+- ED2_cohort_diagnostics.csv
+- ED2_catchment_model_design.md
+- Observation-data templates.
+- Demonstration observation datasets.
+- Observation-data dictionaries.
+- Native ED2 initialization files.
+- Parameter-observation mapping.
+- Spin-up strategy.
+- Calibration strategy.
+- Hydrological routing assessment.
+- Branch turnover implementation plan.
+- Diagnostic figures.
+- Simulation outputs.
+- Automated tests.
+- README.md
+- PROJECT_SUMMARY.md
+- MASTER_PLAN.md
+- AGENTS.md
+- CHANGELOG.md
+- SCIENTIFIC_DECISIONS.md
+- DATA_PROVENANCE.csv
+- FILE_MANIFEST.csv
+- TASK_STATUS.json
+- CHECKPOINT.md
+- NEXT_ACTION.md
+- run.sh
+- run_codex_autonomous.sh
+
+## Final execution principle
+
+Begin by inspecting the actual current directory and existing ED2 implementation.
+
+Create persistent project documentation and checkpoints immediately.
+
+Implement tasks in a scientifically appropriate dependency order.
+
+Proceed autonomously with file creation, modification, compilation, simulation, analysis, debugging and testing.
+
+Do not stop after producing a plan.
+
+Do not repeatedly request routine approval.
+
+Use short pilot simulations before expensive experiments.
+
+Use existing resources, public example datasets and explicitly labelled synthetic data to complete the demonstration framework.
+
+When the context limit is reached, compact or resume.
+
+When the account usage limit is reached, preserve progress, wait for the permitted reset and resume using the supervisor.
+
+When an independent task can be completed despite another task being blocked, continue.
+
+When all acceptance criteria have been satisfied, update PROJECT_SUMMARY.md and stop automatically.
+
+The final objective is a durable, scientifically defensible, observation-ready, multi-cohort, catchment-scale ED2 research platform suitable for boreal forest carbon cycling, hydrology, forest management and future branch turnover development.
+
+
+# Final computing environment specification
+
+The Linux VM, not macOS, is the primary Codex execution and scientific development environment.
+
+## Environment A — macOS workstation
+
+Use macOS exclusively as the primary user interface for:
+
+- SSH connections.
+- Remote terminal access.
+- VS Code Remote SSH.
+- Remote project management.
+- Scientific visualisation.
+- Reviewing reports and results.
+
+Do not require macOS to remain connected or operational during Linux VM development or HPC simulations.
+
+Do not maintain an independent macOS ED2 installation unless specifically needed for comparison.
+
+## Environment B — Linux VM: primary development and automation environment
+
+The Linux VM uses Intel x86-64 architecture and supports Apptainer.
+
+Install and operate Codex directly on the Linux host, outside the ED2 scientific container.
+
+Use the Linux VM as the canonical location for:
+
+- ED2 source code.
+- Git development repository.
+- MASTER_PLAN.md.
+- AGENTS.md.
+- PROJECT_SUMMARY.md.
+- TASK_STATUS.json.
+- Persistent checkpoints.
+- Autonomous Codex supervisor.
+- Observation-data templates.
+- Synthetic demonstration datasets.
+- Scientific preprocessing scripts.
+- Parameterisation and calibration algorithms.
+- Fortran debugging.
+- Debug and release compilation.
+- Apptainer image construction.
+- Unit and regression testing.
+- Short pilot simulations.
+- Cross-platform validation.
+- HPC job submission and monitoring.
+
+All development tasks in the master prompt must be executed primarily in this Linux environment.
+
+Adapt macOS-specific instructions from earlier tasks to Linux equivalents.
+
+Use Linux-native paths, shell commands, package management and scientific dependencies.
+
+Use project-local software environments and avoid unnecessary administrator-level modifications.
+
+## Persistent execution
+
+Investigate and implement persistent execution using:
+
+- tmux for interactive Codex sessions.
+- A project-specific autonomous supervisor for non-interactive execution.
+- A user-level systemd service or timer, where supported and authorised, for automatic recovery after VM restart.
+
+Replace the previous macOS launchd recommendation with an appropriate Linux persistence mechanism.
+
+Do not enable persistent startup services without providing documented enable, disable and removal commands.
+
+The autonomous supervisor must:
+
+- Preserve project progress.
+- Resume unfinished tasks.
+- Respect Codex usage limits.
+- Wait for permitted usage resets.
+- Avoid duplicate sessions.
+- Monitor ED2 simulations.
+- Monitor HPC scheduler jobs.
+- Continue independently when macOS disconnects.
+- Stop automatically when all actionable tasks are complete.
+
+Use bounded retries and do not bypass authentication, account limits or institutional computing policies.
+
+## Environment C — HPC: production computing environment
+
+Use HPC for:
+
+- Long-term vegetation and soil spin-up.
+- Historical ED2 simulations.
+- Multi-cohort catchment simulations.
+- Large parameter ensembles.
+- Sensitivity analysis.
+- Multi-objective calibration.
+- Bayesian calibration.
+- Uncertainty analysis.
+- Future branch turnover experiments.
+
+The HPC environment must receive validated model versions from the Linux development environment.
+
+Do not conduct experimental Fortran modifications directly in the HPC production repository.
+
+Use versioned source code, validated executables or compatible Apptainer containers.
+
+Verify the HPC scheduler, container support, compiler environment, MPI compatibility, storage policies and institutional restrictions before production deployment.
+
+Do not perform computationally intensive work on HPC login nodes.
+
+## Remote orchestration
+
+Codex running on Linux should manage authorised HPC operations through:
+
+- SSH.
+- Git.
+- rsync or institutional data-transfer tools.
+- Scheduler submission commands.
+- Persistent job manifests.
+- Job-status monitoring.
+- Output collection.
+- Restart management.
+
+Use existing authorised authentication methods.
+
+Never bypass MFA or store plaintext passwords.
+
+If HPC access is temporarily unavailable, continue all independent Linux development tasks.
+
+## Development-to-production workflow
+
+1. Modify source code on Linux.
+2. Compile the debug executable.
+3. Execute unit and regression tests.
+4. Execute short demonstration simulations.
+5. Verify carbon and water conservation.
+6. Build a validated release executable or container.
+7. Transfer the validated version to HPC.
+8. Execute cross-platform benchmark simulations.
+9. Verify numerical consistency.
+10. Submit production spin-up and calibration jobs.
+11. Monitor jobs and collect outputs.
+12. Analyse results.
+13. Update PROJECT_SUMMARY.md and all relevant documentation.
+
+Maintain the Linux VM as the single authoritative development environment.
+
+Do not maintain conflicting independent source-code versions on macOS, Linux and HPC.
+
+## Immediate implementation priority
+
+Begin by auditing the Linux VM and migrating or synchronising the existing ED2 project into a suitable Linux workspace.
+
+Preserve the existing working macOS ED2 configuration and outputs as the original baseline.
+
+Establish persistent documentation and autonomous recovery infrastructure immediately.
+
+Then implement all previously specified scientific tasks in dependency order.
+
+The final architecture is:
+
+macOS controls Linux; Linux hosts Codex and ED2 development; HPC executes validated production simulations.
+
+Proceed autonomously within the authorised workspace.

@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "updated_utc": "2026-12-13T09:19:02.197252+00:00",
+  "project_status": "IN_PROGRESS",
+  "source_specification": "docs/ED2_work_inquries.txt",
+  "tasks": [
+    {
+      "id": "T01",
+      "description": "Execution authority and preservation",
+      "status": "COMPLETED",
+      "dependencies": [],
+      "started_at": "2026-12-13",
+      "completed_at": "2026-12-13",
+      "files_created": [
+        "MASTER_PLAN.md",
+        "AGENTS.md"
+      ],
+      "files_modified": [],
+      "commands_executed": [
+        "git status --short --branch"
+      ],
+      "tests_performed": [],
+      "errors": [],
+      "remaining_work": "",
+      "next_action": ""
+    },
+    {
+      "id": "T02",
+      "description": "Existing installation audit",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T01"
+      ],
+      "started_at": "2026-12-13",
+      "completed_at": null,
+      "files_created": [
+        "PROJECT_SUMMARY.md"
+      ],
+      "files_modified": [],
+      "commands_executed": [
+        "git rev-parse HEAD",
+        "rg ED2IN configuration"
+      ],
+      "tests_performed": [
+        "Checked 360 forcing files for calendar length, finite fields, reference height and coordinates."
+      ],
+      "errors": [],
+      "remaining_work": "Compiler and source revision inside image plus full met QC remain",
+      "next_action": "Verify container build provenance and meteorology"
+    },
+    {
+      "id": "T03",
+      "description": "HDF5 variable inventory",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T02"
+      ],
+      "started_at": "2026-12-13",
+      "completed_at": null,
+      "files_created": [
+        "docs/catchment/ED2_variable_inventory.csv",
+        "docs/catchment/ED2_output_structure.md"
+      ],
+      "files_modified": [],
+      "commands_executed": [
+        "python3 projects/fla/scripts/catchment_audit.py"
+      ],
+      "tests_performed": [
+        "Script completed on 11770 HDF5 files"
+      ],
+      "errors": [],
+      "remaining_work": "Most HDF5 datasets still lack source definitions and full temporal statistics",
+      "next_action": "Continue variable-by-variable source mapping"
+    },
+    {
+      "id": "T04",
+      "description": "HDF5 viewing and post-processing",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T03"
+      ],
+      "started_at": "2026-12-13",
+      "remaining_work": "General multi-year hierarchy-aware extraction and experiment comparison remain",
+      "next_action": "Add reusable area-weighted postprocessor",
+      "files_created": [
+        "projects/fla/scripts/analyze_catchment_year.py",
+        "docs/catchment/ED2_1991_monthly_fluxes.csv"
+      ]
+    },
+    {
+      "id": "T05",
+      "description": "Cohort diagnosis",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T02"
+      ],
+      "started_at": "2026-12-13",
+      "completed_at": null,
+      "files_created": [
+        "docs/catchment/ED2_cohort_diagnostics.csv",
+        "docs/catchment/ED2_1991_cohort_diagnostics.csv",
+        "docs/catchment/ED2_1991_diagnostics.png"
+      ],
+      "files_modified": [],
+      "commands_executed": [
+        "python3 projects/fla/scripts/catchment_audit.py"
+      ],
+      "tests_performed": [
+        "Annual January 1 snapshots read",
+        "Attributed net cohort growth to 48 plantation recruits and one probable split."
+      ],
+      "errors": [],
+      "remaining_work": "Assess cohort memory scaling and demographic behavior with alternative stand histories",
+      "next_action": "Measure peak memory on a matched pilot"
+    },
+    {
+      "id": "T06",
+      "description": "Catchment architecture",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T02",
+        "T05"
+      ],
+      "started_at": "2026-12-13",
+      "remaining_work": "GIS-linked catchment unit mapping and routing remain",
+      "next_action": "Define spatial crosswalk"
+    },
+    {
+      "id": "T07",
+      "description": "Data availability",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T02"
+      ],
+      "started_at": "2026-12-13",
+      "completed_at": null,
+      "remaining_work": "Complete observation search and provenance",
+      "next_action": "Inventory local observational data"
+    },
+    {
+      "id": "T08",
+      "description": "Example and public data search",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T07"
+      ],
+      "started_at": "2026-12-13",
+      "completed_at": null,
+      "files_created": [
+        "docs/catchment/PUBLIC_DATA_CANDIDATES.md"
+      ],
+      "remaining_work": "Full source and licence inventory; no public data downloaded",
+      "next_action": "Evaluate ICOS and Krycklan dataset metadata"
+    },
+    {
+      "id": "T09",
+      "description": "Observation schemas",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T07"
+      ],
+      "started_at": "2026-12-13",
+      "completed_at": null,
+      "files_created": [
+        "projects/fla/data/observation_templates",
+        "projects/fla/data/observation_templates/data_dictionary.csv",
+        "projects/fla/scripts/validate_observation_mode.py"
+      ],
+      "remaining_work": "Real observation conversion and complete optional-data validation remain",
+      "next_action": "Integrate validated modes with native ED2 conversion",
+      "tests_performed": [
+        "72 dictionary columns cover all observation schemas",
+        "Synthetic mode validation passed",
+        "Mode mismatch was rejected"
+      ]
+    },
+    {
+      "id": "T10",
+      "description": "Synthetic catchment",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T06",
+        "T09"
+      ],
+      "started_at": "2026-12-13",
+      "completed_at": null,
+      "files_created": [
+        "projects/fla/data/synthetic/catchment_100ha"
+      ],
+      "commands_executed": [
+        "python3 projects/fla/scripts/prepare_catchment_demo.py",
+        "python3 projects/fla/scripts/validate_catchment_data.py"
+      ],
+      "tests_performed": [
+        "100 ha and 24 input cohorts validated"
+      ],
+      "remaining_work": "Biomass and layered soil carbon observations, cohort reduction diagnosis",
+      "next_action": "Complete synthetic observations"
+    },
+    {
+      "id": "T11",
+      "description": "Synthetic flux and hydrology",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T09",
+        "T10"
+      ],
+      "started_at": "2026-12-13",
+      "completed_at": null,
+      "files_created": [
+        "projects/fla/scripts/generate_synthetic_timeseries.py",
+        "projects/fla/data/synthetic/catchment_100ha/observations/eddy_flux.csv",
+        "projects/fla/data/synthetic/catchment_100ha/observations/catchment_discharge.csv",
+        "projects/fla/data/synthetic/catchment_100ha/observations/soil_monitoring.csv",
+        "projects/fla/data/synthetic/catchment_100ha/observations/synthetic_water_balance.csv"
+      ],
+      "commands_executed": [
+        "python3 projects/fla/scripts/generate_synthetic_timeseries.py",
+        "python3 projects/fla/scripts/validate_catchment_data.py"
+      ],
+      "tests_performed": [
+        "Hourly and annual water conservation assertions passed",
+        "8760 hourly flux and 365 daily hydrology rows validated",
+        "NEE arithmetic validated"
+      ],
+      "remaining_work": "Synthetic forest growth and uncertainty/footprint fields",
+      "next_action": "Add growth observations and richer quality flags"
+    },
+    {
+      "id": "T12",
+      "description": "Initial vegetation and NPP diagnosis",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T02",
+        "T05"
+      ],
+      "started_at": "2026-12-13",
+      "completed_at": null,
+      "remaining_work": "Source-backed mechanism and annual NPP analysis",
+      "next_action": "Inspect initialization and flux source"
+    },
+    {
+      "id": "T13",
+      "description": "Native vegetation initialization",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T09",
+        "T10",
+        "T12"
+      ],
+      "started_at": "2026-12-13",
+      "completed_at": null,
+      "files_created": [
+        "scratch/fla/inputs/catchment_100ha"
+      ],
+      "commands_executed": [
+        "python3 scripts/inputs/build_ed2_inputs_from_staged.py build projects/fla/data/synthetic/catchment_100ha/staging scratch/fla/inputs/catchment_100ha --region-name demo100 --absolute-paths"
+      ],
+      "tests_performed": [
+        "One-day no-fusion pilot retained all 24 input cohorts",
+        "Converted dated inventory with explicit stand mapping and compared all 24 native cohort records."
+      ],
+      "remaining_work": "Verify initialized allometry and longer-run stability",
+      "next_action": "Compare initial cohort biomass and height"
+    },
+    {
+      "id": "T14",
+      "description": "Spin-up strategy",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T12",
+        "T13"
+      ],
+      "started_at": "2026-12-13",
+      "remaining_work": "No soil or hydrological equilibration pilot yet",
+      "next_action": "Test short equilibration with convergence metrics",
+      "files_created": [
+        "docs/catchment/Spinup_Strategy.md"
+      ]
+    },
+    {
+      "id": "T15",
+      "description": "Parameterisation",
+      "status": "PENDING",
+      "dependencies": [
+        "T09",
+        "T13"
+      ]
+    },
+    {
+      "id": "T16",
+      "description": "Eddy covariance calibration",
+      "status": "PENDING",
+      "dependencies": [
+        "T11",
+        "T15"
+      ]
+    },
+    {
+      "id": "T17",
+      "description": "Hydrological calibration and routing",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T06",
+        "T11"
+      ],
+      "started_at": "2026-12-13",
+      "remaining_work": "No routed discharge model or calibration yet",
+      "next_action": "Build a mass-conserving routing prototype after geometry",
+      "files_created": [
+        "docs/catchment/Hydrological_Routing_Assessment.md"
+      ]
+    },
+    {
+      "id": "T18",
+      "description": "Multi-objective uncertainty",
+      "status": "PENDING",
+      "dependencies": [
+        "T16",
+        "T17"
+      ]
+    },
+    {
+      "id": "T19",
+      "description": "Branch turnover plan",
+      "status": "PENDING",
+      "dependencies": [
+        "T02",
+        "T15"
+      ]
+    },
+    {
+      "id": "T20",
+      "description": "Demonstration simulations",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T10",
+        "T13",
+        "T14"
+      ],
+      "started_at": "2026-12-13",
+      "completed_at": null,
+      "files_created": [
+        "projects/fla/config/ED2IN-fla-catchment-100ha-pilot",
+        "projects/fla/config/ED2IN-fla-catchment-100ha-nofusion",
+        "scratch/fla/outputs/catchment-100ha-pilot",
+        "scratch/fla/outputs/catchment-100ha-nofusion",
+        "docs/catchment/pilot.log",
+        "docs/catchment/nofusion.log",
+        "projects/fla/config/ED2IN-fla-catchment-100ha-1991",
+        "scratch/fla/outputs/catchment-100ha-1991",
+        "docs/catchment/annual_1991.log",
+        "docs/catchment/ED2_1991_flux_diagnostics.md"
+      ],
+      "commands_executed": [
+        "ED2_THREADS=2 timeout 120s projects/fla/scripts/run_ed2.sh ED2IN-fla-catchment-100ha-pilot",
+        "ED2_THREADS=2 timeout 120s projects/fla/scripts/run_ed2.sh ED2IN-fla-catchment-100ha-nofusion",
+        "ED2_THREADS=2 timeout 600s projects/fla/scripts/run_ed2.sh ED2IN-fla-catchment-100ha-1991",
+        "python3 projects/fla/scripts/analyze_catchment_year.py"
+      ],
+      "tests_performed": [
+        "Two one-day Apptainer ED2 pilots completed",
+        "No-fusion HDF5 output contains 4 sites 4 patches 24 cohorts",
+        "Full-year ED2 run completed with 394 HDF5 files",
+        "12 monthly and 365 daily files analyzed",
+        "Monthly NEP arithmetic residual at most 3.04e-08 kg C m-2",
+        "Calculated annual area-weighted restart-stock differences and resolved-flux residuals."
+      ],
+      "errors": [
+        "First sandboxed Apptainer attempt denied user namespace; approved escalated rerun succeeded"
+      ],
+      "remaining_work": "Full stock-based carbon/water closure and calibration experiments remain",
+      "next_action": "Trace cohort proliferation and assess model stocks"
+    },
+    {
+      "id": "T21",
+      "description": "Reusable architecture",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T01"
+      ],
+      "started_at": "2026-12-13",
+      "completed_at": null,
+      "remaining_work": "Observation, initialisation, simulation, analysis structure",
+      "next_action": "Build schema pipeline"
+    },
+    {
+      "id": "T22",
+      "description": "Execution interface",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T21"
+      ],
+      "started_at": "2026-12-13",
+      "completed_at": null,
+      "files_created": [
+        "run.sh"
+      ],
+      "commands_executed": [
+        "./run.sh demo"
+      ],
+      "tests_performed": [
+        "Idempotent synthetic demo interface completed"
+      ],
+      "remaining_work": "Real initialization and calibration commands remain",
+      "next_action": "Extend interface after conversion workflows"
+    },
+    {
+      "id": "T23",
+      "description": "Persistent documentation",
+      "status": "IN_PROGRESS",
+      "dependencies": [
+        "T01"
+      ],
+      "started_at": "2026-12-13",
+      "completed_at": null,
+      "remaining_work": "Provenance, manifest, complete report",
+      "next_action": "Add provenance and manifest"
+    },
+    {
+      "id": "T24",
+      "description": "Autonomous recovery",
+      "status": "PENDING",
+      "dependencies": [
+        "T23"
+      ]
+    },
+    {
+      "id": "T25",
+      "description": "Final acceptance validation",
+      "status": "PENDING",
+      "dependencies": [
+        "T02",
+        "T03",
+        "T05",
+        "T09",
+        "T10",
+        "T13",
+        "T16",
+        "T17",
+        "T20",
+        "T24"
+      ]
+    }
+  ]
+}

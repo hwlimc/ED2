@@ -94,7 +94,7 @@ Keep all staged data in WGS84 lon/lat, UTC timestamps, and ED2 units before writ
 For arbitrary observation/reanalysis data, convert to ED2 monthly HDF5 and header. I added:
 
 ```bash
-scripts/csv_to_ed2_met.py source_met.csv projects/data/<region>/met --prefix REGION_MET_
+ecmwf_tools/src/csv_to_ed2_met.py source_met.csv projects/data/<region>/met --prefix REGION_MET_
 ```
 
 Expected staging CSV columns:

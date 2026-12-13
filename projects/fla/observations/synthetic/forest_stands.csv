@@ -1,0 +1,5 @@
+stand_id,catchment_id,area_ha,stand_age,establishment_year,dominant_species,soil_unit_id,management_type,observation_year
+S1,demo100,25,25,1966,Norway spruce,soil1,illustrative,1991
+S2,demo100,25,45,1946,Scots pine,soil2,illustrative,1991
+S3,demo100,25,70,1921,Silver birch,soil3,illustrative,1991
+S4,demo100,25,95,1896,Norway spruce,soil4,illustrative,1991

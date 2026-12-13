@@ -1,0 +1,5 @@
+plot_id,stand_id,species,observation_year,stem_biomass_Mg_ha,branch_biomass_Mg_ha,foliage_biomass_Mg_ha,root_biomass_Mg_ha,total_biomass_Mg_ha
+P1,S1,Norway spruce,1991,20,3.6,1.4,5.6,30.6
+P2,S2,Scots pine,1991,32,5.76,2.24,8.96,48.96
+P3,S3,Silver birch,1991,44,7.92,3.08,12.32,67.32
+P4,S4,Norway spruce,1991,56,10.08,3.92,15.68,85.68

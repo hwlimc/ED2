@@ -1,0 +1,28 @@
+# Observation constrained ED2 catchment project
+
+Status: **in progress; research platform incomplete**. Date: 2026-12-13.
+
+## Verified baseline
+
+- Repository: `master`, commit `2e04dbf2c0ca4494e337e095fc7436e656689e3c`. The worktree already contains extensive unrelated changes and deleted legacy directories.
+- Active FLA configuration: `projects/fla/config/ED2IN-fla`. It starts in 1991, ends in 2021, uses `RUNTYPE='INITIAL'`, `IED_INIT_MODE=0`, `IBIGLEAF=0`, `IFUSION=0`, `MAXSITE=1`, `MAXPATCH=20`, `MAXCOHORT=20`, and PFT IDs 6, 8, 9. These are allowed PFTs; actual output contains only PFT 8 in the sampled run.
+- Existing meteorology: `scratch/fla/met/ED_MET_YYYYMMM.h5`, 1991–2020 monthly files. Header declares 3600 second variables and location 64.09 N, 19.7 E. The local metadata records a 150 m reference height and ERA5-Land source processing. Temporal continuity and units within files still need detailed QC.
+- Existing output: `scratch/fla/outputs/spinup-svb-1991-2020/init`, 11,770 HDF5 files spanning daily, monthly, history, and annual products. The 1991-01-01 daily file has one site, one patch, and one cohort. Annual January 1 snapshots show three cohorts from 1992 onward, all PFT 8, with DBH under 0.44 cm through 2020. Thus the available run begins near bare ground and does not represent an existing mature 1991 forest. This is a structural finding, not yet a full NPP causal analysis.
+- Existing synthetic ED2.2 staged examples and native input converter are in `projects/fla/data/synthetic/initial_conditions_1991` and `scripts/inputs/build_ed2_inputs_from_staged.py`.
+- A separate synthetic 100 ha catchment now has 4 sites, 4 patches and 24 input cohorts across PFTs 6, 8, 9. Native ED2.2 initialization files were generated from it. A one-day ED2 pilot completed with the existing Apptainer image, producing 4 sites, 4 patches and 23 output cohorts. Source inspection traced this to initialization fusion: `IFUSION=0` selects the older fusion algorithm. A second isolated pilot with `MAXCOHORT=0` retained all 24 input cohorts.
+
+## Work completed to date
+
+Read the request and baseline configuration, inspected local HDF5 and Fortran initialization readers, and generated a sampled dataset inventory, output structure report, and annual cohort diagnostics with `projects/fla/scripts/catchment_audit.py`. Created eleven blank observation CSV headers, a labelled synthetic 100 ha inventory and soils, native ED2.2 inputs, a validator, and isolated pilot namelists. Two one-day pilots ran to completion. Independent weather-driven synthetic hourly fluxes, daily discharge, and a water balance ledger are now generated and validated; see the design note.
+
+An isolated full-year 1991 ED2 run also completed, producing 365 daily files, 24 monthly files, two annual files and three history files. It retains four sites and four patches. Cohorts rose from 24 on January 1 to 73 on December 31, with the increase concentrated in PFT 8. The source-backed polygon flux summary gives GPP 0.541, NPP 0.323, plant respiration 0.217, heterotrophic respiration 0.504 and NEP -0.181 kg C m-2 for 1991. The NEP = GPP - plant respiration - heterotrophic respiration identity closes to monthly rounding precision. This is not a full carbon stock balance. A 72-column observation dictionary, mode-aware validator, daily cohort series, monthly flux series and diagnostic figure were added. The hydrological routing and spin-up assessments identify the remaining model requirements.
+
+## Scientific limitations
+
+No standardized real forest, flux, soil, boundary, discharge, or management observations were supplied. The new synthetic catchment tests the input path but does not validate the actual landscape. ED2 patch/site hierarchy does not establish connected hydrological routing. Most HDF5 variables still lack source-backed definitions and full temporal statistics. Full carbon and water stock closure, calibrated parameters, and restart compatibility remain pending.
+
+## Next action
+
+Investigate monthly PFT 8 cohort proliferation under no-fusion settings, complete model stock-based carbon and water balances, connect validated observations to native inputs, and implement persistent recovery. Review `NEXT_ACTION.md` before resuming.
+
+Archived five earlier regional planning records under projects/fla/reports/regional-checkpoint-2026-12-13 and linked their active paths to the root records. Diagnosed 48 PFT 8 plantation recruits plus one likely split. Compared restart stocks with annual fluxes. Verified all 360 monthly forcing files and 262992 hourly slots. Implemented dated inventory conversion with explicit stand assumptions and matched all 24 native cohort records.

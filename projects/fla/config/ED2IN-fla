@@ -606,7 +606,7 @@ $ED_NL
    NL%LU_DATABASE	    = ''
    NL%PLANTATION_FILE   = ''
    NL%THSUMS_DATABASE   = '../data/inputs/'
-   NL%ED_MET_DRIVER_DB  = '../data/met/svb/ED_MET_DRIVER_HEADER'
+   NL%ED_MET_DRIVER_DB  = '../data/met/ED_MET_DRIVER_HEADER'
    NL%OBSTIME_DB        = ''
    NL%SOILSTATE_DB      = ''
    NL%SOILDEPTH_DB      = ''

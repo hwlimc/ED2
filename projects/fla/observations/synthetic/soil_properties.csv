@@ -1,0 +1,9 @@
+soil_unit_id,stand_id,depth_top_cm,depth_bottom_cm,sand_pct,silt_pct,clay_pct,bulk_density_g_cm3,organic_matter_pct,ph,rock_fragment_pct
+soil1,S1,0,20,40,35,25,0.85,3.5,4.7,5
+soil1,S1,20,60,40,35,25,0.97,1.5,4.7,5
+soil2,S2,0,20,45,32,23,0.93,3.5,4.8,7
+soil2,S2,20,60,45,32,23,1.05,1.5,4.8,7
+soil3,S3,0,20,50,29,21,1.01,3.5,4.9,9
+soil3,S3,20,60,50,29,21,1.13,1.5,4.9,9
+soil4,S4,0,20,55,26,19,1.09,3.5,5.0,11
+soil4,S4,20,60,55,26,19,1.21,1.5,5.0,11

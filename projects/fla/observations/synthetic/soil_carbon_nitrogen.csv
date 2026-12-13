@@ -1,0 +1,9 @@
+soil_unit_id,depth_top_cm,depth_bottom_cm,soil_carbon_g_kg,soil_nitrogen_g_kg,soil_carbon_stock_kg_m2,observation_year
+soil1,0,20,35,1.4,5.6525,1991
+soil1,20,60,15,0.6,5.529,1991
+soil2,0,20,37,1.48,6.4003,1991
+soil2,20,60,17,0.68,6.6402,1991
+soil3,0,20,39,1.56,7.169,1991
+soil3,20,60,19,0.76,7.8151,1991
+soil4,0,20,41,1.64,7.9548,1991
+soil4,20,60,21,0.84,9.046,1991

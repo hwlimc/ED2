@@ -1,0 +1,73 @@
+column,definition,unit_or_format,required,valid_range_or_values,missing_convention
+catchment_id,Unique catchment identifier,text,yes,nonempty,never blank
+catchment_name,Human-readable catchment name,text,no,any,blank allowed
+latitude,Geographic latitude of catchment reference point,decimal degrees north,yes,-90 to 90,never blank
+longitude,Geographic longitude of catchment reference point,decimal degrees east,yes,-180 to 180,never blank
+area_ha,Horizontal catchment area,ha,yes,greater than 0,never blank
+elevation_m,Reference elevation above sea level,m,no,site plausible,blank allowed
+crs,Coordinate reference system identifier,EPSG code or WKT,yes,valid CRS identifier,never blank
+data_mode,Observation source isolation mode,text,yes,synthetic or external_example or real,never blank
+stand_id,Unique forest stand identifier within catchment,text,yes,nonempty,never blank
+stand_age,Stand age at observation year,years,no,0 or greater,blank allowed
+establishment_year,Approximate establishment calendar year,year,no,plausible calendar year,blank allowed
+dominant_species,Most abundant stand tree species,text,no,documented taxon,blank allowed
+soil_unit_id,Identifier linking soil layers and monitoring,text,yes,nonempty,never blank
+management_type,Stand management category,text,no,controlled vocabulary documented by source,blank allowed
+observation_year,Calendar year of observation,year,yes,plausible calendar year,never blank
+plot_id,Inventory plot identifier,text,yes,nonempty,never blank
+tree_id,Individual tree or grouped size-class identifier,text,no,unique within plot when present,blank allowed
+species,Tree species scientific or documented common name,text,yes,documented taxon,never blank
+pft,ED2 plant functional type identifier,integer,yes,valid enabled local ED2 PFT,never blank
+dbh_cm,Diameter at breast height,cm,yes,greater than 0,never blank
+height_m,Tree height,m,no,greater than 0 when present,blank allowed
+stems_per_ha,Population density represented by inventory row,stems ha-1,yes,0 or greater,never blank
+plot_area_m2,Measured inventory plot area,m2,yes,greater than 0,never blank
+record_type,Whether row is tree or grouped population,text,yes,individual_tree or grouped_density,never blank
+stem_biomass_Mg_ha,Stem dry biomass per ground area,Mg dry mass ha-1,no,0 or greater,blank allowed
+branch_biomass_Mg_ha,Branch dry biomass per ground area,Mg dry mass ha-1,no,0 or greater,blank allowed
+foliage_biomass_Mg_ha,Foliage dry biomass per ground area,Mg dry mass ha-1,no,0 or greater,blank allowed
+root_biomass_Mg_ha,Root dry biomass per ground area,Mg dry mass ha-1,no,0 or greater,blank allowed
+total_biomass_Mg_ha,Sum of reported dry biomass components,Mg dry mass ha-1,no,0 or greater,blank allowed
+carbon_fraction,Carbon mass divided by dry biomass mass,dimensionless,no,greater than 0 and at most 1,blank means unknown
+depth_top_cm,Top of soil layer below surface,cm,yes,0 or greater,never blank
+depth_bottom_cm,Bottom of soil layer below surface,cm,yes,greater than depth_top_cm,never blank
+sand_pct,Sand mass fraction of mineral fine-earth texture,percent,yes,0 to 100,never blank
+silt_pct,Silt mass fraction of mineral fine-earth texture,percent,yes,0 to 100,never blank
+clay_pct,Clay mass fraction of mineral fine-earth texture,percent,yes,0 to 100,never blank
+bulk_density_g_cm3,Dry fine-earth bulk density,g cm-3,no,greater than 0 and site plausible,blank allowed
+organic_matter_pct,Soil organic matter dry-mass fraction,percent,no,0 to 100,blank allowed
+ph,Soil pH in documented extraction medium,pH units,no,0 to 14,blank allowed
+rock_fragment_pct,Coarse-fragment volume fraction of soil layer,percent,no,0 to 100,blank allowed
+soil_carbon_g_kg,Soil organic carbon concentration,g C kg-1 dry fine earth,no,0 or greater,blank allowed
+soil_nitrogen_g_kg,Soil nitrogen concentration,g N kg-1 dry fine earth,no,0 or greater,blank allowed
+soil_carbon_stock_kg_m2,Layer organic carbon stock per ground area,kg C m-2,no,0 or greater,blank allowed
+timestamp_start,Start of flux averaging interval,ISO 8601 UTC,yes,before timestamp_end,never blank
+timestamp_end,End of flux averaging interval,ISO 8601 UTC,yes,after timestamp_start,never blank
+NEE_umol_CO2_m2_s,Net ecosystem CO2 exchange positive to atmosphere,umol CO2 m-2 s-1,no,finite signed,blank when missing
+GPP_umol_CO2_m2_s,Gross primary production positive uptake magnitude,umol CO2 m-2 s-1,no,0 or greater,blank when missing
+RECO_umol_CO2_m2_s,Ecosystem respiration positive emission magnitude,umol CO2 m-2 s-1,no,0 or greater,blank when missing
+LE_W_m2,Turbulent latent heat flux positive away from surface,W m-2,no,finite signed,blank when missing
+H_W_m2,Turbulent sensible heat flux positive away from surface,W m-2,no,finite signed,blank when missing
+air_temperature_C,Air temperature at documented measurement height,degree C,no,site plausible,blank when missing
+VPD_kPa,Air vapour pressure deficit,kPa,no,0 or greater,blank when missing
+SW_IN_W_m2,Incoming shortwave radiation,W m-2,no,0 or greater,blank when missing
+precipitation_mm,Precipitation depth during flux interval,mm,no,0 or greater,blank when missing
+quality_flag,Source-specific quality or missingness flag,text,yes,documented source vocabulary,never blank
+data_origin,Measured or partitioned or gap-filled or modelled origin,text,yes,documented source vocabulary,never blank
+datetime,Timestamp of observation or end of discharge interval,ISO 8601 UTC,yes,valid UTC timestamp,never blank
+discharge_m3_s,Outlet volumetric water flow rate,m3 s-1,no,0 or greater,blank when missing
+depth_cm,Monitoring sensor depth below surface,cm,yes,0 or greater,never blank
+soil_moisture_m3_m3,Volumetric soil water content,m3 m-3,no,0 to 1,blank when missing
+soil_temperature_C,Soil temperature at depth,degree C,no,site plausible,blank when missing
+event_date,Date of forest management or disturbance event,ISO 8601 date,yes,valid calendar date,never blank
+event_type,Planting thinning harvest disturbance or regeneration category,text,yes,documented category,never blank
+harvest_fraction,Fraction of eligible stand biomass removed,dimensionless,no,0 to 1,blank allowed
+removed_basal_area_m2_ha,Basal area removed by event,m2 ha-1,no,0 or greater,blank allowed
+removed_biomass_Mg_ha,Dry biomass removed by event,Mg dry mass ha-1,no,0 or greater,blank allowed
+target_species,Species targeted by management event,text,no,documented taxon,blank allowed
+notes,Free-text provenance or method note,text,no,any,blank allowed
+tree_height_m,Tree height for branch turnover record,m,no,greater than 0,blank allowed
+branch_biomass_kg_tree,Branch dry biomass per tree,kg dry mass tree-1,no,0 or greater,blank allowed
+branch_litterfall_kg_C_ha_year,Annual branch litter carbon input per area,kg C ha-1 yr-1,no,0 or greater,blank allowed
+branch_turnover_rate,Annual branch carbon turnover fraction,yr-1,no,0 or greater,blank allowed
+measurement_method,Field or lab method used for branch observation,text,no,documented method,blank allowed

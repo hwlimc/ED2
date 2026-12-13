@@ -1,0 +1,3 @@
+# FLA project instructions
+
+Read `MASTER_PLAN.md`, `PROJECT_SUMMARY.md`, `TASK_STATUS.json`, `CHECKPOINT.md`, and `NEXT_ACTION.md` before editing. The repository root is `/home/hlim/ED2`; generated large inputs and outputs are in `scratch/fla`. Preserve existing user edits and baseline outputs. Record provenance for every generated dataset. Label synthetic data explicitly. Use short pilot runs before long simulations. Verify carbon and water units and area weighting before aggregation. Do not claim real-catchment validation without real observations. Update status and checkpoint files after meaningful work.

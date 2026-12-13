@@ -1,0 +1,32 @@
+{
+  "updated": "2026-12-13",
+  "overall": "IN_PROGRESS",
+  "specification": "docs/ED2_work_inquries.txt",
+  "tasks": [
+    {"id": 1, "status": "COMPLETED", "result": "Workspace authority and preservation rules recorded in AGENTS.md."},
+    {"id": 2, "status": "IN_PROGRESS", "result": "Initial baseline audit recorded; compiler, image provenance and source modifications require detailed audit."},
+    {"id": 3, "status": "IN_PROGRESS", "result": "309 datasets inventoried from first 4x4 daily output; Fortran definitions and full temporal coverage remain."},
+    {"id": 4, "status": "IN_PROGRESS", "result": "Reusable metadata and cohort audit script added; aggregation and plots remain."},
+    {"id": 5, "status": "IN_PROGRESS", "result": "4x4 run has 64 initial cohorts, 16 patches, 16 sites, one PFT; broader comparisons remain."},
+    {"id": 6, "status": "PENDING"},
+    {"id": 7, "status": "IN_PROGRESS", "result": "Actual observations not located; existing synthetic inputs identified."},
+    {"id": 8, "status": "PENDING"},
+    {"id": 9, "status": "PENDING"},
+    {"id": 10, "status": "IN_PROGRESS", "result": "Prior synthetic 4x4 initial conditions exist but contain only PFT 8."},
+    {"id": 11, "status": "PENDING"},
+    {"id": 12, "status": "IN_PROGRESS", "result": "First daily 4x4 output has zero GPP and slightly negative NPP with nonzero LAI; causal analysis remains."},
+    {"id": 13, "status": "IN_PROGRESS", "result": "Prior CSV-to-ED2.2 initialization builder exists; species mapping and observation validation remain."},
+    {"id": 14, "status": "IN_PROGRESS", "result": "Existing 2521 restart located; state transfer to 4x4 not established."},
+    {"id": 15, "status": "PENDING"},
+    {"id": 16, "status": "PENDING"},
+    {"id": 17, "status": "PENDING"},
+    {"id": 18, "status": "PENDING"},
+    {"id": 19, "status": "PENDING"},
+    {"id": 20, "status": "IN_PROGRESS", "result": "Prior 4x4 1991-1995 output exists; new multi-PFT experiments remain."},
+    {"id": 21, "status": "IN_PROGRESS", "result": "Existing projects/fla architecture retained; observation modes and validation remain."},
+    {"id": 22, "status": "PENDING"},
+    {"id": 23, "status": "IN_PROGRESS", "result": "Persistent summary, plan, decisions and provenance started."},
+    {"id": 24, "status": "IN_PROGRESS", "result": "Checkpoint and task status files created; supervisor and recovery testing remain."},
+    {"id": 25, "status": "PENDING"}
+  ]
+}

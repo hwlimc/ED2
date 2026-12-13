@@ -1,0 +1,95 @@
+file,column,unit_or_format,required,notes
+catchment_metadata.csv,catchment_id,id,yes,blank allowed only when source marks a missing measurement
+catchment_metadata.csv,catchment_name,name,yes,blank allowed only when source marks a missing measurement
+catchment_metadata.csv,latitude,see source,yes,blank allowed only when source marks a missing measurement
+catchment_metadata.csv,longitude,see source,yes,blank allowed only when source marks a missing measurement
+catchment_metadata.csv,area_ha,ha,yes,blank allowed only when source marks a missing measurement
+catchment_metadata.csv,elevation_m,m,yes,blank allowed only when source marks a missing measurement
+catchment_metadata.csv,crs,see source,yes,blank allowed only when source marks a missing measurement
+forest_stands.csv,stand_id,id,yes,blank allowed only when source marks a missing measurement
+forest_stands.csv,catchment_id,id,yes,blank allowed only when source marks a missing measurement
+forest_stands.csv,area_ha,ha,yes,blank allowed only when source marks a missing measurement
+forest_stands.csv,stand_age,age,yes,blank allowed only when source marks a missing measurement
+forest_stands.csv,establishment_year,year,yes,blank allowed only when source marks a missing measurement
+forest_stands.csv,dominant_species,species,yes,blank allowed only when source marks a missing measurement
+forest_stands.csv,soil_unit_id,id,yes,blank allowed only when source marks a missing measurement
+forest_stands.csv,management_type,type,yes,blank allowed only when source marks a missing measurement
+forest_stands.csv,observation_year,year,yes,blank allowed only when source marks a missing measurement
+forest_inventory.csv,plot_id,id,yes,blank allowed only when source marks a missing measurement
+forest_inventory.csv,stand_id,id,yes,blank allowed only when source marks a missing measurement
+forest_inventory.csv,tree_id,id,yes,blank allowed only when source marks a missing measurement
+forest_inventory.csv,species,see source,yes,blank allowed only when source marks a missing measurement
+forest_inventory.csv,pft,see source,yes,blank allowed only when source marks a missing measurement
+forest_inventory.csv,dbh_cm,cm,yes,blank allowed only when source marks a missing measurement
+forest_inventory.csv,height_m,m,yes,blank allowed only when source marks a missing measurement
+forest_inventory.csv,stems_per_ha,ha,yes,blank allowed only when source marks a missing measurement
+forest_inventory.csv,plot_area_m2,m2,yes,blank allowed only when source marks a missing measurement
+forest_inventory.csv,observation_year,year,yes,blank allowed only when source marks a missing measurement
+forest_biomass.csv,plot_id,id,yes,blank allowed only when source marks a missing measurement
+forest_biomass.csv,stand_id,id,yes,blank allowed only when source marks a missing measurement
+forest_biomass.csv,species,see source,yes,blank allowed only when source marks a missing measurement
+forest_biomass.csv,observation_year,year,yes,blank allowed only when source marks a missing measurement
+forest_biomass.csv,stem_biomass_Mg_ha,ha,yes,blank allowed only when source marks a missing measurement
+forest_biomass.csv,branch_biomass_Mg_ha,ha,yes,blank allowed only when source marks a missing measurement
+forest_biomass.csv,foliage_biomass_Mg_ha,ha,yes,blank allowed only when source marks a missing measurement
+forest_biomass.csv,root_biomass_Mg_ha,ha,yes,blank allowed only when source marks a missing measurement
+forest_biomass.csv,total_biomass_Mg_ha,ha,yes,blank allowed only when source marks a missing measurement
+soil_properties.csv,soil_unit_id,id,yes,blank allowed only when source marks a missing measurement
+soil_properties.csv,stand_id,id,yes,blank allowed only when source marks a missing measurement
+soil_properties.csv,depth_top_cm,cm,yes,blank allowed only when source marks a missing measurement
+soil_properties.csv,depth_bottom_cm,cm,yes,blank allowed only when source marks a missing measurement
+soil_properties.csv,sand_pct,pct,yes,blank allowed only when source marks a missing measurement
+soil_properties.csv,silt_pct,pct,yes,blank allowed only when source marks a missing measurement
+soil_properties.csv,clay_pct,pct,yes,blank allowed only when source marks a missing measurement
+soil_properties.csv,bulk_density_g_cm3,cm3,yes,blank allowed only when source marks a missing measurement
+soil_properties.csv,organic_matter_pct,pct,yes,blank allowed only when source marks a missing measurement
+soil_properties.csv,ph,see source,yes,blank allowed only when source marks a missing measurement
+soil_properties.csv,rock_fragment_pct,pct,yes,blank allowed only when source marks a missing measurement
+soil_carbon_nitrogen.csv,soil_unit_id,id,yes,blank allowed only when source marks a missing measurement
+soil_carbon_nitrogen.csv,depth_top_cm,cm,yes,blank allowed only when source marks a missing measurement
+soil_carbon_nitrogen.csv,depth_bottom_cm,cm,yes,blank allowed only when source marks a missing measurement
+soil_carbon_nitrogen.csv,soil_carbon_g_kg,kg,yes,blank allowed only when source marks a missing measurement
+soil_carbon_nitrogen.csv,soil_nitrogen_g_kg,kg,yes,blank allowed only when source marks a missing measurement
+soil_carbon_nitrogen.csv,soil_carbon_stock_kg_m2,m2,yes,blank allowed only when source marks a missing measurement
+soil_carbon_nitrogen.csv,observation_year,year,yes,blank allowed only when source marks a missing measurement
+eddy_flux.csv,timestamp_start,start,yes,blank allowed only when source marks a missing measurement
+eddy_flux.csv,timestamp_end,end,yes,blank allowed only when source marks a missing measurement
+eddy_flux.csv,NEE_umol_CO2_m2_s,s,yes,blank allowed only when source marks a missing measurement
+eddy_flux.csv,GPP_umol_CO2_m2_s,s,yes,blank allowed only when source marks a missing measurement
+eddy_flux.csv,RECO_umol_CO2_m2_s,s,yes,blank allowed only when source marks a missing measurement
+eddy_flux.csv,LE_W_m2,m2,yes,blank allowed only when source marks a missing measurement
+eddy_flux.csv,H_W_m2,m2,yes,blank allowed only when source marks a missing measurement
+eddy_flux.csv,air_temperature_C,C,yes,blank allowed only when source marks a missing measurement
+eddy_flux.csv,VPD_kPa,kPa,yes,blank allowed only when source marks a missing measurement
+eddy_flux.csv,SW_IN_W_m2,m2,yes,blank allowed only when source marks a missing measurement
+eddy_flux.csv,precipitation_mm,mm,yes,blank allowed only when source marks a missing measurement
+eddy_flux.csv,quality_flag,flag,yes,blank allowed only when source marks a missing measurement
+eddy_flux.csv,data_origin,origin,yes,blank allowed only when source marks a missing measurement
+catchment_discharge.csv,datetime,see source,yes,blank allowed only when source marks a missing measurement
+catchment_discharge.csv,catchment_id,id,yes,blank allowed only when source marks a missing measurement
+catchment_discharge.csv,discharge_m3_s,s,yes,blank allowed only when source marks a missing measurement
+catchment_discharge.csv,quality_flag,flag,yes,blank allowed only when source marks a missing measurement
+soil_monitoring.csv,datetime,see source,yes,blank allowed only when source marks a missing measurement
+soil_monitoring.csv,soil_unit_id,id,yes,blank allowed only when source marks a missing measurement
+soil_monitoring.csv,depth_cm,cm,yes,blank allowed only when source marks a missing measurement
+soil_monitoring.csv,soil_moisture_m3_m3,m3,yes,blank allowed only when source marks a missing measurement
+soil_monitoring.csv,soil_temperature_C,C,yes,blank allowed only when source marks a missing measurement
+soil_monitoring.csv,quality_flag,flag,yes,blank allowed only when source marks a missing measurement
+forest_management.csv,stand_id,id,yes,blank allowed only when source marks a missing measurement
+forest_management.csv,event_date,date,yes,blank allowed only when source marks a missing measurement
+forest_management.csv,event_type,type,yes,blank allowed only when source marks a missing measurement
+forest_management.csv,harvest_fraction,fraction,yes,blank allowed only when source marks a missing measurement
+forest_management.csv,removed_basal_area_m2_ha,ha,yes,blank allowed only when source marks a missing measurement
+forest_management.csv,removed_biomass_Mg_ha,ha,yes,blank allowed only when source marks a missing measurement
+forest_management.csv,target_species,species,yes,blank allowed only when source marks a missing measurement
+forest_management.csv,notes,see source,yes,blank allowed only when source marks a missing measurement
+branch_turnover.csv,plot_id,id,yes,blank allowed only when source marks a missing measurement
+branch_turnover.csv,stand_id,id,yes,blank allowed only when source marks a missing measurement
+branch_turnover.csv,species,see source,yes,blank allowed only when source marks a missing measurement
+branch_turnover.csv,observation_year,year,yes,blank allowed only when source marks a missing measurement
+branch_turnover.csv,dbh_cm,cm,yes,blank allowed only when source marks a missing measurement
+branch_turnover.csv,tree_height_m,m,yes,blank allowed only when source marks a missing measurement
+branch_turnover.csv,branch_biomass_kg_tree,tree,yes,blank allowed only when source marks a missing measurement
+branch_turnover.csv,branch_litterfall_kg_C_ha_year,year,yes,blank allowed only when source marks a missing measurement
+branch_turnover.csv,branch_turnover_rate,rate,yes,blank allowed only when source marks a missing measurement
+branch_turnover.csv,measurement_method,method,yes,blank allowed only when source marks a missing measurement

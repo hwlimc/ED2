@@ -1,0 +1,39 @@
+file_path,file_type,purpose,status,generated_by,related_task
+projects/fla/scripts/catchment_audit.py,python_script,read-only HDF5 audit,completed,manual,T03
+docs/catchment/ED2_variable_inventory.csv,csv,sampled HDF5 dataset inventory,partial,catchment_audit.py,T03
+docs/catchment/ED2_cohort_diagnostics.csv,csv,annual January 1 vegetation snapshots,partial,catchment_audit.py,T05
+docs/catchment/ED2_output_structure.md,markdown,HDF5 file type summary,partial,catchment_audit.py,T03
+PROJECT_SUMMARY.md,markdown,current verified status,in_progress,manual,T23
+TASK_STATUS.json,json,persistent task states,in_progress,manual,T24
+projects/fla/scripts/prepare_catchment_demo.py,python_script,generate labelled synthetic catchment,completed,manual,T10
+projects/fla/scripts/validate_catchment_data.py,python_script,validate synthetic catchment,completed,manual,T10
+projects/fla/scripts/make_catchment_config.py,python_script,make isolated ED2 pilot namelist,completed,manual,T20
+projects/fla/data/observation_templates,csv_templates,blank observation headers,partial,prepare_catchment_demo.py,T09
+projects/fla/data/synthetic/catchment_100ha,csv_dataset,100 ha synthetic observations and staging,partial,prepare_catchment_demo.py,T10
+projects/fla/config/ED2IN-fla-catchment-100ha-pilot,ED2_namelist,one-day isolated pilot,completed,make_catchment_config.py,T20
+scratch/fla/inputs/catchment_100ha,ED2_native_inputs,native ED2.2 site patch cohort initialization,completed,build_ed2_inputs_from_staged.py,T13
+scratch/fla/outputs/catchment-100ha-pilot,ED2_HDF5_output,one-day pilot outputs,completed,run_ed2.sh,T20
+docs/catchment/pilot.log,text_log,ED2 pilot execution evidence,completed,run_ed2.sh,T20
+projects/fla/config/ED2IN-fla-catchment-100ha-nofusion,ED2_namelist,one-day no-fusion pilot,completed,make_catchment_config.py,T20
+scratch/fla/outputs/catchment-100ha-nofusion,ED2_HDF5_output,one-day no-fusion output,completed,run_ed2.sh,T20
+docs/catchment/nofusion.log,text_log,no-fusion pilot execution evidence,completed,run_ed2.sh,T20
+docs/catchment/PUBLIC_DATA_CANDIDATES.md,markdown,public source candidates,in_progress,manual,T08
+run.sh,shell_script,synthetic pilot interface,partial,manual,T22
+projects/fla/scripts/generate_synthetic_timeseries.py,python_script,generate independent flux and water observations,completed,manual,T11
+projects/fla/data/synthetic/catchment_100ha/observations/eddy_flux.csv,csv,synthetic hourly flux,completed,generate_synthetic_timeseries.py,T11
+projects/fla/data/synthetic/catchment_100ha/observations/catchment_discharge.csv,csv,synthetic daily discharge,completed,generate_synthetic_timeseries.py,T11
+projects/fla/data/synthetic/catchment_100ha/observations/soil_monitoring.csv,csv,synthetic daily soil monitoring,completed,generate_synthetic_timeseries.py,T11
+projects/fla/data/synthetic/catchment_100ha/observations/synthetic_water_balance.csv,csv,synthetic daily water balance,completed,generate_synthetic_timeseries.py,T11
+projects/fla/config/ED2IN-fla-catchment-100ha-1991,ED2_namelist,isolated annual experiment,completed,make_catchment_config.py,T20
+scratch/fla/outputs/catchment-100ha-1991,ED2_HDF5_output,full-year 1991 demonstration output,completed,run_ed2.sh,T20
+docs/catchment/annual_1991.log,text_log,annual ED2 execution evidence,completed,run_ed2.sh,T20
+projects/fla/scripts/analyze_catchment_year.py,python_script,annual flux and cohort analysis,completed,manual,T04
+projects/fla/scripts/plot_catchment_year.R,R_script,diagnostic figure generation,completed,manual,T05
+docs/catchment/ED2_1991_monthly_fluxes.csv,csv,monthly polygon flux integrals,completed,analyze_catchment_year.py,T04
+docs/catchment/ED2_1991_cohort_diagnostics.csv,csv,daily hierarchy and PFT counts,completed,analyze_catchment_year.py,T05
+docs/catchment/ED2_1991_flux_diagnostics.md,markdown,carbon identity and water flux diagnostics,partial,analyze_catchment_year.py,T20
+docs/catchment/ED2_1991_diagnostics.png,image,cohort and carbon diagnostic figure,completed,plot_catchment_year.R,T05
+projects/fla/data/observation_templates/data_dictionary.csv,csv,all observation column definitions and ranges,completed,manual,T09
+projects/fla/scripts/validate_observation_mode.py,python_script,mode-aware observation validation,partial,manual,T09
+docs/catchment/Spinup_Strategy.md,markdown,vegetation and soil spin-up strategy,partial,manual,T14
+docs/catchment/Hydrological_Routing_Assessment.md,markdown,source-backed routing limitation assessment,partial,manual,T17

@@ -1,0 +1,2 @@
+stand_id,event_date,event_type,harvest_fraction,removed_basal_area_m2_ha,removed_biomass_Mg_ha,target_species,notes
+S2,1985-03-01,synthetic_thinning,0.2,4,10,Scots pine,illustrative pre-1991 event

@@ -4,6 +4,12 @@
 downloads ERA5-Land or reads monthly NetCDF files already on disk, then writes
 the HDF5 meteorology files and driver header that ED2 reads.
 
+The three Python implementation files live in `src/`:
+`prepare_ed2_inputs.py` coordinates processing, `download_ed2_meteorology.py`
+retrieves or reads ERA5-Land data, and `csv_to_ed2_met.py` writes ED2 HDF5
+files and the driver header. Run `ed2_met_download.sh` from this directory;
+it calls these Python files automatically. `src` means source code.
+
 The relative links `downloads/` and `outputs/` store the raw weather cache
 and generated forcing under `scratch/shared/ecmwf/` in the repository.
 On a fresh checkout, pull the data with `scripts/sync-data.sh pull` from the

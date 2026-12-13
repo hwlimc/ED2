@@ -1,0 +1,2 @@
+run_name,mode,start_time,end_time,grid_type,n_ed_region,grid_res,lat_min,lat_max,lon_min,lon_max,n_poi,poi_lat,poi_lon,poi_res,met_prefix
+synthetic_catchment_100ha,point,1991-01-01T00:00:00Z,1991-01-03T00:00:00Z,1,0,1,64.1667,64.1667,19.75,19.75,1,64.1667,19.75,1,ED_MET_

@@ -3,7 +3,7 @@ set -eu
 
 script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
 repo_root=$(CDPATH= cd -- "$script_dir/.." && pwd -P)
-pipeline="$script_dir/prepare_ed2_inputs.py"
+pipeline="$script_dir/src/prepare_ed2_inputs.py"
 venv_dir=${ED2_MET_VENV:-"$repo_root/.venv-met"}
 python=${ED2_MET_PYTHON:-python3}
 

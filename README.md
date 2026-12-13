@@ -74,3 +74,9 @@ docker run -ti --rm --ulimit stack=-1 --volume ${PWD}:/data edmodel/ed2:gnu
 `--volume ${PWD}:/data` : mounts the current folder to the /data folder. This is where the container starts
 
 If no arguments are given it will run `ed2` in the /data folder. Otherwise you can pass in any arguments, for example you can use `ed2 -f Templates/ED2IN-tonzi.harvest` to run ed2 with the input file Templates/ED2IN-tonzi.harvest.
+
+## Northern Sweden catchment research work
+
+An in-progress synthetic 100 ha ED2.2 catchment demonstration is documented in [docs/catchment/README.md](docs/catchment/README.md). Run `./run.sh demo` for the currently implemented pilot workflow. See [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md) and [TASK_STATUS.json](TASK_STATUS.json) for verified results and unfinished research tasks. The synthetic pilot is not validation of the actual catchment.
+
+The isolated full-year 1991 run can be inspected with `./run.sh analyse`; its carbon flux summary is in [docs/catchment/ED2_1991_flux_diagnostics.md](docs/catchment/ED2_1991_flux_diagnostics.md).

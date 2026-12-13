@@ -1,0 +1,25 @@
+plot_id,stand_id,tree_id,species,pft,dbh_cm,height_m,stems_per_ha,plot_area_m2,observation_year,record_type,data_mode
+P_S01,S01,S01_8_1,Picea abies,8,19.721,15.105,101.25,1000,1991,grouped_density,synthetic
+P_S01,S01,S01_8_2,Picea abies,8,28.799,21.46,151.875,1000,1991,grouped_density,synthetic
+P_S01,S01,S01_8_3,Picea abies,8,37.555,27.588,84.375,1000,1991,grouped_density,synthetic
+P_S01,S01,S01_9_1,Betula spp.,9,20.99,15.993,33.75,1000,1991,grouped_density,synthetic
+P_S01,S01,S01_9_2,Betula spp.,9,27.477,20.534,50.625,1000,1991,grouped_density,synthetic
+P_S01,S01,S01_9_3,Betula spp.,9,36.049,26.534,28.125,1000,1991,grouped_density,synthetic
+P_S02,S02,S02_6_1,Pinus sylvestris,6,16.597,12.918,124.8,1000,1991,grouped_density,synthetic
+P_S02,S02,S02_6_2,Pinus sylvestris,6,21.475,16.333,187.2,1000,1991,grouped_density,synthetic
+P_S02,S02,S02_6_3,Pinus sylvestris,6,27.781,20.746,104.0,1000,1991,grouped_density,synthetic
+P_S02,S02,S02_9_1,Betula spp.,9,15.703,12.292,31.2,1000,1991,grouped_density,synthetic
+P_S02,S02,S02_9_2,Betula spp.,9,20.777,15.844,46.8,1000,1991,grouped_density,synthetic
+P_S02,S02,S02_9_3,Betula spp.,9,27.082,20.257,26.0,1000,1991,grouped_density,synthetic
+P_S03,S03,S03_6_1,Pinus sylvestris,6,9.18,7.726,184.8,1000,1991,grouped_density,synthetic
+P_S03,S03,S03_6_2,Pinus sylvestris,6,12.4,9.98,277.2,1000,1991,grouped_density,synthetic
+P_S03,S03,S03_6_3,Pinus sylvestris,6,15.435,12.105,154.0,1000,1991,grouped_density,synthetic
+P_S03,S03,S03_8_1,Picea abies,8,8.744,7.421,277.2,1000,1991,grouped_density,synthetic
+P_S03,S03,S03_8_2,Picea abies,8,12.849,10.294,415.8,1000,1991,grouped_density,synthetic
+P_S03,S03,S03_8_3,Picea abies,8,16.555,12.888,231.0,1000,1991,grouped_density,synthetic
+P_S04,S04,S04_8_1,Picea abies,8,12.326,9.929,78.975,1000,1991,grouped_density,synthetic
+P_S04,S04,S04_8_2,Picea abies,8,18.338,14.137,118.463,1000,1991,grouped_density,synthetic
+P_S04,S04,S04_8_3,Picea abies,8,22.017,16.712,65.812,1000,1991,grouped_density,synthetic
+P_S04,S04,S04_9_1,Betula spp.,9,13.66,10.862,96.525,1000,1991,grouped_density,synthetic
+P_S04,S04,S04_9_2,Betula spp.,9,17.726,13.708,144.787,1000,1991,grouped_density,synthetic
+P_S04,S04,S04_9_3,Betula spp.,9,22.669,17.168,80.438,1000,1991,grouped_density,synthetic
