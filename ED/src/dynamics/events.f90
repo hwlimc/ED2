@@ -216,6 +216,8 @@ subroutine prescribed_event(year,doy,thin_event)
               !!! PROCESS FORESTRY MANAGEMENT
               call libxml2f90__ll_exist('DOWN','thin',nrep)
               if (nrep > 0) thin_event=i
+              call libxml2f90__ll_exist('DOWN','damage',nrep)
+              if (nrep > 0) thin_event=i
 
               !!! PROCESS NATURAL DISTURBANCES
               call libxml2f90__ll_exist('DOWN','wind',nrep)
@@ -297,17 +299,18 @@ end subroutine prescribed_event
 
 ! Remove whole trees by reducing stems per ground area. Biomass of removed
 ! plants is exported. Surviving individuals retain their size and biomass.
-subroutine event_thin(name,method,fraction,fate)
+subroutine event_thin(name,method,fraction,fate,stem_fraction)
   use grid_coms, only: ngrids
   use ed_misc_coms, only: frqsumi
   use ed_state_vars, only: edgrid_g, polygontype, sitetype, patchtype, allocate_patchtype, &
                            deallocate_patchtype,copy_patchtype_mask,copy_patchtype
-  use pft_coms, only: is_grass
+  use pft_coms, only: is_grass,f_labile_leaf,f_labile_stem,c2n_leaf,c2n_stem,c2n_storage,l2n_stem,agf_bs
   use update_derived_utils, only: update_cohort_extensive_props, update_patch_derived_props, update_site_derived_props
   implicit none
   character(*), intent(in) :: name
   character(*), intent(in) :: method,fate
   real(8), intent(in) :: fraction
+  real, intent(in) :: stem_fraction
   integer :: g,p,s,a,c,n
   type(polygontype), pointer :: poly
   type(sitetype), pointer :: site
@@ -315,7 +318,9 @@ subroutine event_thin(name,method,fraction,fate)
   type(patchtype) :: survivors
   logical, allocatable :: eligible(:),keep(:)
   real(8) :: initial_ba,remaining,ba
-  real :: retained,draw
+  real :: retained,removed,wood,roots,leaf,store,exported
+  integer :: ipft
+  real :: surface(2),buried(2),storage(2),fast(2),structural(2),fast_n(2)
   do g=1,ngrids
      do p=1,edgrid_g(g)%npolygons
         poly=>edgrid_g(g)%polygon(p)
@@ -331,26 +336,58 @@ subroutine event_thin(name,method,fraction,fate)
               keep=.true.
               initial_ba=sum(dble(patch%basarea)*patch%nplant,mask=eligible)
               remaining=initial_ba*fraction
-              do while (remaining>0.d0 .and. any(eligible))
+              do while (any(eligible))
+                 if (method/='random' .and. remaining<=0.d0) exit
                  if (method=='below') then
                     c=minloc(patch%dbh,dim=1,mask=eligible)
                  elseif (method=='above') then
                     c=maxloc(patch%dbh,dim=1,mask=eligible)
                  else
-                    call random_number(draw)
                     c=minloc(patch%dbh,dim=1,mask=eligible)
-                    if(draw>0.5) c=maxloc(patch%dbh,dim=1,mask=eligible)
+                    ! Apply equal inclusion probability to stems in every size class.
                  end if
                  eligible(c)=.false.
                  ba=dble(patch%basarea(c))*patch%nplant(c)
                  if (ba<=0.d0) cycle
                  retained=real(max(0.d0,1.d0-remaining/ba))
-                 if (fate=='whole_tree' .or. fate=='stem_only') then
-                    site%cbudget_loss2yield(a)=site%cbudget_loss2yield(a)+frqsumi*(1.-retained)*patch%nplant(c) &
-                       *(patch%balive(c)+patch%bdeada(c)+patch%bdeadb(c)+patch%bstorage(c))
-                 endif
-                 if (fate/='whole_tree' .and. fate/='whole_tree_no_stump' .and. fate/='stem_only') &
-                    call fatal_error('Unknown thinning fate','event_thin','events.f90')
+                 if (method=='random') retained=real(1.d0-fraction)
+                 removed=(1.-retained)*patch%nplant(c)
+                 ipft=patch%pft(c)
+                 wood=patch%bdeada(c)+patch%bsapwooda(c)+patch%bbarka(c)
+                 roots=patch%bdeadb(c)+patch%bsapwoodb(c)+patch%bbarkb(c)
+                 leaf=patch%bleaf(c)
+                 store=patch%bstorage(c)
+                 ! Each pair gives above- and below-ground residue per tree.
+                 surface=[leaf,patch%broot(c)]
+                 buried=[wood,roots]
+                 storage=store*[agf_bs(ipft),1.-agf_bs(ipft)]
+                 select case(fate)
+                 case('whole_tree','whole_tree_no_stump')
+                    surface(1)=0.
+                    buried(1)=0.
+                    storage(1)=0.
+                    if (fate=='whole_tree') buried(2)=0.
+                 case('stem_only')
+                    buried(1)=wood*(1.-stem_fraction)
+                 case('leave')
+                    ! Retain all dead tissues.
+                 end select
+                 fast=surface*f_labile_leaf(ipft)+buried*f_labile_stem(ipft)
+                 structural=removed*(surface+buried-fast)
+                 fast_n=removed*(fast/c2n_leaf(ipft)+storage/c2n_storage)
+                 fast=removed*(fast+storage)
+                 site%fast_grnd_C(a)=site%fast_grnd_C(a)+fast(1)
+                 site%fast_soil_C(a)=site%fast_soil_C(a)+fast(2)
+                 site%fast_grnd_N(a)=site%fast_grnd_N(a)+fast_n(1)
+                 site%fast_soil_N(a)=site%fast_soil_N(a)+fast_n(2)
+                 site%structural_grnd_C(a)=site%structural_grnd_C(a)+structural(1)
+                 site%structural_soil_C(a)=site%structural_soil_C(a)+structural(2)
+                 site%structural_grnd_N(a)=site%structural_grnd_N(a)+structural(1)/c2n_stem(ipft)
+                 site%structural_soil_N(a)=site%structural_soil_N(a)+structural(2)/c2n_stem(ipft)
+                 site%structural_grnd_L(a)=site%structural_grnd_L(a)+structural(1)*l2n_stem/c2n_stem(ipft)
+                 site%structural_soil_L(a)=site%structural_soil_L(a)+structural(2)*l2n_stem/c2n_stem(ipft)
+                 exported=removed*(wood+roots+leaf+patch%broot(c)+store-sum(surface+buried+storage))
+                 site%cbudget_loss2yield(a)=site%cbudget_loss2yield(a)+frqsumi*max(0.,exported)
                  if (patch%leaf_resolvable(c)) then
                     site%ebudget_hcapeffect(a)=site%ebudget_hcapeffect(a)-(1.-retained)*frqsumi*patch%leaf_energy(c)
                     site%wbudget_wcapeffect(a)=site%wbudget_wcapeffect(a)-(1.-retained)*frqsumi* &
@@ -395,7 +432,8 @@ subroutine apply_thinning_event(i)
   integer :: j,nrep,g
   character(256) :: patch_name,method,fate
   logical :: texist
-  real(8) :: fraction
+  real(8) :: fraction,stem_fraction
+  character(256) :: cause
   call libxml2f90__ll_selectlist('EVENTS')
   call libxml2f90__ll_selecttag('ACT','eventlist',1)
   call libxml2f90__ll_selecttag('DOWN','event',i)
@@ -415,7 +453,31 @@ subroutine apply_thinning_event(i)
      if (.not.texist) call fatal_error('Missing fraction','prescribed_event','events.f90')
      if (.not.(fraction>=0.d0 .and. fraction<=1.d0)) &
         call fatal_error('Invalid thinning fraction','prescribed_event','events.f90')
-     call event_thin(trim(patch_name),method,fraction,fate)
+     if (fate/='whole_tree' .and. fate/='whole_tree_no_stump' .and. fate/='stem_only') &
+        call fatal_error('Unknown harvest fate','apply_thinning_event','events.f90')
+     call getConfigREAL('stem_fraction','thin',j,stem_fraction,texist)
+     if (.not.texist) stem_fraction=0.70d0
+     if (.not.(stem_fraction>=0 .and. stem_fraction<=1)) call fatal_error('Invalid stem_fraction','thin','events.f90')
+     call event_thin(trim(patch_name),method,fraction,fate,real(stem_fraction))
+     call libxml2f90__ll_selecttag('UP','event',i)
+  end do
+  call libxml2f90__ll_exist('DOWN','damage',nrep)
+  do j=1,nrep
+     call libxml2f90__ll_selecttag('DOWN','damage',j)
+     call getConfigSTRING('patch','damage',j,patch_name,texist)
+     if (.not.texist) call fatal_error('Missing patch','damage','events.f90')
+     call getConfigSTRING('cause','damage',j,cause,texist)
+     if (.not.texist.or.(cause/='insects'.and.cause/='disease')) call fatal_error('Invalid cause','damage','events.f90')
+     call getConfigREAL('mortality','damage',j,fraction,texist)
+     if (.not.texist.or..not.(fraction>=0.and.fraction<=1)) call fatal_error('Invalid mortality','damage','events.f90')
+     call getConfigSTRING('fate','damage',j,fate,texist)
+     if (.not.texist.or.(fate/='salvage'.and.fate/='leave')) call fatal_error('Invalid fate','damage','events.f90')
+     if (fate=='salvage') fate='stem_only'
+     call getConfigREAL('stem_fraction','damage',j,stem_fraction,texist)
+     if (.not.texist) stem_fraction=0.70d0
+     if (.not.(stem_fraction>=0 .and. stem_fraction<=1)) call fatal_error('Invalid stem_fraction','damage','events.f90')
+     write(*,*) 'DAMAGE ',trim(cause),' ',trim(patch_name),' mortality ',fraction
+     call event_thin(trim(patch_name),'random',fraction,fate,real(stem_fraction))
      call libxml2f90__ll_selecttag('UP','event',i)
   end do
   call libxml2f90__ll_selecttag('UP','eventlist',1)

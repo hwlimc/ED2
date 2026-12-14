@@ -8,6 +8,11 @@ config_dir="${ED2_RUN_DIR:-${project_root}/config}"
 
 ED2_ROOT="${ED2_ROOT:-${repo_root}}"
 explicit_image="${ED2_SIF:-}${ED2_DOCKER_IMAGE:-}"
+if [[ -z "${explicit_image}" && -z "${ED2_EXECUTABLE:-}" && -s "${ED2_ROOT}/containers/ed2-fla.sif" ]] &&
+   { command -v apptainer >/dev/null || command -v singularity >/dev/null; }; then
+   ED2_SIF="${ED2_ROOT}/containers/ed2-fla.sif"
+   explicit_image="${ED2_SIF}"
+fi
 ED2_SIF="${ED2_SIF:-${ED2_ROOT}/containers/ed2-intel.sif}"
 ED2_INPUT_DEFAULT="${ED2_INPUT:-ED2IN-fla-smoke}"
 ED2_DOCKER_IMAGE="${ED2_DOCKER_IMAGE:-edmodel/ed2:gnu}"

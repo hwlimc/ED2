@@ -48,38 +48,31 @@ Current thinning format
     </thin>
   </event>
 
-The current source accepts method values below, above, and random. The random
-method currently chooses between the smallest and largest remaining DBH cohort
-at each step. It is not uniform random selection among trees. Intensity is a
-fraction from 0 to 1 of tree basal area. The legacy field name <fraction>
-is also accepted in place of <intensity>. The current FLA schedule uses
-<fraction>0.30</fraction>, with blocks 1 and 2 thinned from below and blocks
-3 and 4 from above in each treatment arm.
+Selection and residue options
+-----------------------------
+Intensity is the fraction of initial tree basal area removed (0 to 1).
+The older tag <fraction> also works. Below and above start at the smallest
+and largest DBH. Random means equal removal probability across tree sizes:
+ED2 applies the expected fraction to the stem density in each cohort.
+Grass PFTs are excluded.
 
-Thinning fate values currently accepted by the source are whole_tree,
-whole_tree_no_stump, and stem_only. Their residue accounting is still being
-developed. Review the Fortran thinning handler before using these fate choices
-for scientific simulations.
+whole_tree: export the crown, aboveground wood and belowground coarse wood.
+The coarse wood pool approximates stump extraction. Fine roots stay in soil.
+whole_tree_no_stump: export aboveground tissues and leave all roots on site.
+stem_only: export stem_fraction of aboveground wood (including bark). The
+default 0.70 is an editable assumption. Tops, branches and leaves remain
+in ground litter. Root residues enter soil litter. Storage carbon follows
+ED2's above/belowground allocation; stem-only harvest retains storage.
 
-Damage events and planned fields
---------------------------------
-
-The requested disease/insect damage choices are not implemented yet. A planned
-event can be represented as:
-
-  <event>
-    <year>2010</year><doy>180</doy>
-    <damage>
-      <patch>b2_f</patch>
-      <cause>insects</cause>
-      <mortality>0.25</mortality>
-      <fate>salvage</fate>
-    </damage>
-  </event>
-
-Planned cause values are disease or insects. Mortality is the fraction of
-trees killed. Planned fate values are salvage or leave. These fields are
-examples only and are not recognized by the current executable.
+Damage and salvage
+------------------
+See the commented scenario at the end of events.xml. Use one event per date
+and place all actions for that date inside it. Thinning runs before damage.
+mortality is the prescribed fraction of live stems killed in each tree cohort.
+cause records disease or insects. Both use the same prescribed mortality.
+leave transfers all killed biomass to ground and soil litter (no standing snag
+stage). salvage immediately exports the stem fraction of killed trees only.
+The example date and mortality are illustrative and inactive.
 
 XML editing notes
 -----------------
@@ -92,6 +85,8 @@ DOY fall within the simulation period.
 Current file and executable
 ---------------------------
 
-The namelist points to init/events.xml. The launcher selects the local FLA
-executable when available. Rebuild that executable after changing ED2 Fortran
-code. Editing an event value or date alone does not require recompilation.
+The namelist points to init/events.xml. On Linux the serial FLA launcher
+selects containers/ed2-fla.sif when available with Apptainer. From the
+repository root, rebuild with ./containers/build_fla_sif.sh. This uses the
+local GNU compilers, make, serial HDF5 development files, BLAS and LAPACK
+on Debian/Ubuntu Linux. Schedule edits alone do not require a rebuild.

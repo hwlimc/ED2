@@ -546,22 +546,22 @@
   <!-- 2008-09-16: <event><year>2008</year><doy>260</doy><irrigate>100</irrigate></event> -->
   <!-- 2008-09-30: <event><year>2008</year><doy>274</doy><irrigate>100</irrigate></event> -->
   <event><year>2008</year><doy>275</doy>
-    <thin><patch>b1_c</patch><method>below</method><fraction>0.30</fraction></thin>
-    <thin><patch>b1_f</patch><method>below</method><fraction>0.30</fraction></thin>
-    <thin><patch>b1_i</patch><method>below</method><fraction>0.30</fraction></thin>
-    <thin><patch>b1_fi</patch><method>below</method><fraction>0.30</fraction></thin>
-    <thin><patch>b2_c</patch><method>below</method><fraction>0.30</fraction></thin>
-    <thin><patch>b2_f</patch><method>below</method><fraction>0.30</fraction></thin>
-    <thin><patch>b2_i</patch><method>below</method><fraction>0.30</fraction></thin>
-    <thin><patch>b2_fi</patch><method>below</method><fraction>0.30</fraction></thin>
-    <thin><patch>b3_c</patch><method>above</method><fraction>0.30</fraction></thin>
-    <thin><patch>b3_f</patch><method>above</method><fraction>0.30</fraction></thin>
-    <thin><patch>b3_i</patch><method>above</method><fraction>0.30</fraction></thin>
-    <thin><patch>b3_fi</patch><method>above</method><fraction>0.30</fraction></thin>
-    <thin><patch>b4_c</patch><method>above</method><fraction>0.30</fraction></thin>
-    <thin><patch>b4_f</patch><method>above</method><fraction>0.30</fraction></thin>
-    <thin><patch>b4_i</patch><method>above</method><fraction>0.30</fraction></thin>
-    <thin><patch>b4_fi</patch><method>above</method><fraction>0.30</fraction></thin>
+    <thin><patch>b1_c</patch><method>below</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
+    <thin><patch>b1_f</patch><method>below</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
+    <thin><patch>b1_i</patch><method>below</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
+    <thin><patch>b1_fi</patch><method>below</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
+    <thin><patch>b2_c</patch><method>below</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
+    <thin><patch>b2_f</patch><method>below</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
+    <thin><patch>b2_i</patch><method>below</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
+    <thin><patch>b2_fi</patch><method>below</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
+    <thin><patch>b3_c</patch><method>above</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
+    <thin><patch>b3_f</patch><method>above</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
+    <thin><patch>b3_i</patch><method>above</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
+    <thin><patch>b3_fi</patch><method>above</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
+    <thin><patch>b4_c</patch><method>above</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
+    <thin><patch>b4_f</patch><method>above</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
+    <thin><patch>b4_i</patch><method>above</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
+    <thin><patch>b4_fi</patch><method>above</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
   </event>
   <!-- 2009-04-01: <event><year>2009</year><doy>91</doy><irrigate>100</irrigate></event> -->
   <!-- 2009-04-15: <event><year>2009</year><doy>105</doy><irrigate>100</irrigate></event> -->
@@ -764,4 +764,13 @@
   <!-- 2016-09-16: <event><year>2016</year><doy>260</doy><irrigate>100</irrigate></event> -->
   <!-- 2016-09-30: <event><year>2016</year><doy>274</doy><irrigate>100</irrigate></event> -->
   <!-- Thinning design: remove 30 percent of basal area from below in two replicates and from above in two replicates per arm. -->
+  <!-- Example scenario. Remove this comment wrapper to activate this date.
+  <event><year>2010</year><doy>180</doy>
+    <thin><patch>b1_c</patch><method>random</method><intensity>0.30</intensity><fate>whole_tree</fate></thin>
+    <thin><patch>b2_c</patch><method>below</method><intensity>0.30</intensity><fate>whole_tree_no_stump</fate></thin>
+    <thin><patch>b3_c</patch><method>above</method><intensity>0.30</intensity><fate>stem_only</fate><stem_fraction>0.70</stem_fraction></thin>
+    <damage><patch>b1_f</patch><cause>disease</cause><mortality>0.25</mortality><fate>leave</fate></damage>
+    <damage><patch>b2_f</patch><cause>insects</cause><mortality>0.25</mortality><fate>salvage</fate><stem_fraction>0.70</stem_fraction></damage>
+  </event>
+  -->
 </eventlist>

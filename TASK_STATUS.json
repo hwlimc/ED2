@@ -3,6 +3,7 @@
   "updated_utc": "2026-12-13T15:52:28.115688+00:00",
   "project_status": "IN_PROGRESS",
   "fla_fertilization": "June 1 schedule active in 1987–2016. Tested one application in a short pilot with eight named F/FI recipients at 65 kg N/ha each.",
+  "fla_management_image": "Built ed2-fla.sif and exercised three thinning methods, three residue fates and two damage outcomes in a two-day Apptainer pilot.",
   "fla_thinning": "Named-patch handler built locally. January pilot retained 70% of tree basal area in all 16 patches and completed. October 2008 assignment provisional.",
   "source_specification": "docs/ED2_work_inquries.txt",
   "tasks": [
